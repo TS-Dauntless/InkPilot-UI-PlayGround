@@ -483,6 +483,211 @@
         --font: "Public Sans";
       }
 
+      /* Logo concepts: the checked radio sets the colours, no JavaScript needed */
+      .logos {
+        --logo-bg: #0b0f10;
+        --logo-line: #22c5b5;
+        --logo-top: #087464;
+        --logo-l2: #22c5b5;
+        --logo-l3: #087464;
+        --logo-base: #e8f1ef;
+        --logo-ink: #e8f1ef;
+        --logo-tile: #087464;
+        --logo-tee: #e8f1ef;
+        --logo-tileTop: #22c5b5;
+        --logo-tileInk: #0b0f10;
+        --logo-topLine: none;
+        --logo-baseLine: none;
+      }
+      .logos:has(#logo-light:checked) {
+        --logo-bg: #e8f1ef;
+        --logo-line: #087464;
+        --logo-top: #22c5b5;
+        --logo-l2: #087464;
+        --logo-l3: #22c5b5;
+        --logo-base: #ffffff;
+        --logo-baseLine: #0b0f10;
+        --logo-ink: #0b0f10;
+        --logo-tile: #087464;
+        --logo-tee: #e8f1ef;
+        --logo-tileTop: #22c5b5;
+        --logo-tileInk: #0b0f10;
+        --logo-topLine: none;
+      }
+      .logos:has(#logo-mono:checked) {
+        --logo-bg: #ffffff;
+        --logo-line: #0b0f10;
+        --logo-top: none;
+        --logo-topLine: #0b0f10;
+        --logo-l2: #0b0f10;
+        --logo-l3: #0b0f10;
+        --logo-base: none;
+        --logo-baseLine: #0b0f10;
+        --logo-ink: #0b0f10;
+        --logo-tile: #0b0f10;
+        --logo-tee: #ffffff;
+        --logo-tileTop: none;
+        --logo-tileInk: #0b0f10;
+      }
+      .logo-line {
+        fill: none;
+        stroke: var(--logo-line);
+        stroke-linejoin: round;
+        stroke-linecap: round;
+      }
+      .logo-fill {
+        fill: var(--logo-line);
+        stroke: var(--logo-line);
+        stroke-linejoin: round;
+      }
+      .logo-fillonly {
+        fill: var(--logo-line);
+      }
+      .logo-top {
+        fill: var(--logo-top);
+        stroke: var(--logo-topLine);
+        stroke-width: 3;
+      }
+      .logo-l2 {
+        fill: var(--logo-l2);
+      }
+      .logo-l3 {
+        fill: var(--logo-l3);
+      }
+      .logo-base {
+        fill: var(--logo-base);
+        stroke: var(--logo-baseLine);
+        stroke-width: 2.4;
+      }
+      .logo-ink {
+        fill: var(--logo-ink);
+      }
+      .logo-tile {
+        fill: var(--logo-tile);
+      }
+      .logo-tilefill {
+        fill: var(--logo-tee);
+        stroke: var(--logo-tee);
+        stroke-linejoin: round;
+      }
+      .logo-tilelow {
+        fill: var(--logo-tile);
+      }
+      .logo-tiletop {
+        fill: var(--logo-tileTop);
+        stroke: var(--logo-topLine);
+        stroke-width: 3;
+      }
+      .logo-tileink {
+        fill: var(--logo-tileInk);
+      }
+      .logoModes {
+        margin: 0 0 14px;
+        padding: 0;
+        border: 0;
+      }
+      .logoModes .check {
+        min-height: 44px;
+        padding: 0 14px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .logoModes .check:has(:checked) {
+        border-color: var(--action);
+        background: color-mix(in srgb, var(--action) 18%, transparent);
+        font-weight: 600;
+      }
+      .logoModes input {
+        margin: 0;
+      }
+      .logoGrid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .logoCard {
+        margin: 0;
+      }
+      .logoStage {
+        display: grid;
+        justify-items: center;
+        gap: 4px;
+        padding: 18px 12px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--logo-bg);
+        transition: background 0.2s;
+      }
+      .logoStage .logo {
+        width: min(100%, 210px);
+        height: auto;
+      }
+      .wordmark {
+        color: var(--logo-ink);
+        font:
+          800 26px/1.2 var(--font-heading),
+          system-ui,
+          sans-serif;
+        letter-spacing: -1px;
+      }
+      .wordmark span {
+        color: var(--logo-line);
+      }
+      .logoCard figcaption {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 2px 10px;
+        margin-top: 8px;
+      }
+      .logoCard small {
+        color: var(--muted);
+      }
+      .logoCard figcaption .logo {
+        grid-area: 1/2 / span 3;
+        padding: 3px;
+        border-radius: 6px;
+        background: var(--logo-bg);
+      }
+      .logoCard a {
+        display: none;
+        justify-self: start;
+        padding: 4px 0;
+        font-size: 12px;
+      }
+      .logos:has(#logo-dark:checked) .file-dark,
+      .logos:has(#logo-light:checked) .file-light,
+      .logos:has(#logo-mono:checked) .file-mono {
+        display: block;
+      }
+      @media (max-width: 1000px) {
+        .logoGrid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 480px) {
+        .logoGrid {
+          gap: 18px 10px;
+        }
+        .logoStage {
+          padding: 12px 6px;
+        }
+        .wordmark {
+          font-size: 21px;
+        }
+        .logoModes .row {
+          flex-wrap: nowrap;
+          gap: 6px;
+        }
+        .logoModes .check {
+          flex: 1;
+          justify-content: center;
+          padding: 0 4px;
+          font-size: 13px;
+          white-space: nowrap;
+        }
+      }
+
       /* Preview cards */
       .preview {
         position: relative;
@@ -947,7 +1152,7 @@
     <header>
       <h1>InkPilot / Brand Playground</h1>
       <p>01 — Colour palette · Typography and logo provisional</p>
-      <span class="buildVersion" title="Playground release version">v1.0.7</span>
+      <span class="buildVersion" title="Playground release version">v1.0.8</span>
     </header>
 
     <main>
@@ -1580,6 +1785,760 @@
             <h3>Press-ready separations. <span class="accent">Without the hours.</span></h3>
             <p>Registered films for every ink: vector, halftone or continuous tone, from one upload.</p>
             <small></small>
+          </div>
+        </div>
+
+        <div class="panel logos">
+          <h2>Logo concepts</h2>
+          <p class="note">
+            Eight combinations of one idea: a tee, separation layers inside it, and ink breaking into halftone
+            dots on the top layer. The small version beside each name shows how it holds up at icon size.
+          </p>
+          <fieldset class="logoModes" aria-label="Logo colours">
+            <div class="row">
+              <label class="check"><input type="radio" name="logo-mode" id="logo-dark" checked /> Dark</label
+              ><label class="check"><input type="radio" name="logo-mode" id="logo-light" /> Light</label
+              ><label class="check"><input type="radio" name="logo-mode" id="logo-mono" /> One colour</label>
+            </div>
+          </fieldset>
+          <div class="logoGrid">
+            <!-- Halftone drop -->
+            <figure class="logoCard">
+              <div class="logoStage">
+                <svg
+                  class="logo"
+                  viewBox="0 0 240 240"
+                  width="210"
+                  height="210"
+                  role="img"
+                  aria-label="Halftone drop logo concept"
+                >
+                  <g id="mark-halftone-drop">
+                    <path
+                      class="logo-line"
+                      d="M93 34C97 53 143 53 147 34L170 41Q178 44 183 51L213 91Q216 96 211 100L193 113Q189 116 185 111L175 98V199Q175 208 166 208H74Q65 208 65 199V98L55 111Q51 116 47 113L29 100Q24 96 27 91L57 51Q62 44 70 41Z"
+                      stroke-width="8"
+                    />
+                    <path
+                      class="logo-l3"
+                      d="M79.2 177.19Q77 176 79.2 174.81L84.99 171.69Q87.19 170.5 89.38 171.69L117.8 187.03Q120 188.22 122.2 187.03L150.62 171.69Q152.81 170.5 155.01 171.69L160.8 174.81Q163 176 160.8 177.19L122.2 198.03Q120 199.22 117.8 198.03Z"
+                    />
+                    <path
+                      class="logo-l2"
+                      d="M79.2 161.19Q77 160 79.2 158.81L84.99 155.69Q87.19 154.5 89.38 155.69L117.8 171.03Q120 172.22 122.2 171.03L150.62 155.69Q152.81 154.5 155.01 155.69L160.8 158.81Q163 160 160.8 161.19L122.2 182.03Q120 183.22 117.8 182.03Z"
+                    />
+                    <path
+                      class="logo-top"
+                      d="M115.6 123.16Q120 120.78 124.4 123.16L158.6 141.62Q163 144 158.6 146.38L124.4 164.84Q120 167.22 115.6 164.84L81.4 146.38Q77 144 81.4 141.62Z"
+                    />
+                    <path
+                      class="logo-ink"
+                      d="M120 80C127.94 97.95 141.79 112.07 142.93 129.7H97.07C98.21 112.07 112.06 97.95 120 80Z"
+                    />
+                    <g class="logo-ink">
+                      <circle cx="100.97" cy="129.7" r="3.9" />
+                      <circle cx="108.58" cy="129.7" r="3.9" />
+                      <circle cx="116.19" cy="129.7" r="3.9" />
+                      <circle cx="123.81" cy="129.7" r="3.9" />
+                      <circle cx="131.42" cy="129.7" r="3.9" />
+                      <circle cx="139.03" cy="129.7" r="3.9" />
+                      <circle cx="100.69" cy="135.47" r="3.42" />
+                      <circle cx="110.34" cy="135.47" r="3.42" />
+                      <circle cx="120" cy="135.47" r="3.42" />
+                      <circle cx="129.66" cy="135.47" r="3.42" />
+                      <circle cx="139.31" cy="135.47" r="3.42" />
+                      <circle cx="101.89" cy="141.25" r="2.95" />
+                      <circle cx="113.96" cy="141.25" r="2.95" />
+                      <circle cx="126.04" cy="141.25" r="2.95" />
+                      <circle cx="138.11" cy="141.25" r="2.95" />
+                      <circle cx="105.06" cy="147.03" r="2.48" />
+                      <circle cx="120" cy="147.03" r="2.48" />
+                      <circle cx="134.94" cy="147.03" r="2.48" />
+                      <circle cx="112.18" cy="152.8" r="2" />
+                      <circle cx="127.82" cy="152.8" r="2" />
+                    </g>
+                  </g>
+                </svg>
+                <div class="wordmark">Ink<span>Pilot</span></div>
+              </div>
+              <figcaption>
+                <strong>01 Halftone drop</strong
+                ><small>The full idea: tee, three layers, dissolving ink</small
+                ><a
+                  class="file-dark"
+                  href="logos/halftone-drop-dark.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Halftone drop SVG file"
+                  >Open SVG</a
+                ><a
+                  class="file-light"
+                  href="logos/halftone-drop-light.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Halftone drop SVG file"
+                  >Open SVG</a
+                ><a
+                  class="file-mono"
+                  href="logos/halftone-drop-mono.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Halftone drop SVG file"
+                  >Open SVG</a
+                ><svg class="logo" viewBox="0 0 240 240" width="38" height="38" aria-hidden="true">
+                  <use href="#mark-halftone-drop" />
+                </svg>
+              </figcaption>
+            </figure>
+            <!-- Ink landing -->
+            <figure class="logoCard">
+              <div class="logoStage">
+                <svg
+                  class="logo"
+                  viewBox="0 0 240 240"
+                  width="210"
+                  height="210"
+                  role="img"
+                  aria-label="Ink landing logo concept"
+                >
+                  <g id="mark-ink-landing">
+                    <path
+                      class="logo-line"
+                      d="M93 34C97 53 143 53 147 34L170 41Q178 44 183 51L213 91Q216 96 211 100L193 113Q189 116 185 111L175 98V199Q175 208 166 208H74Q65 208 65 199V98L55 111Q51 116 47 113L29 100Q24 96 27 91L57 51Q62 44 70 41Z"
+                      stroke-width="8"
+                    />
+                    <path
+                      class="logo-l3"
+                      d="M77.2 177.19Q75 176 77.2 174.81L82.06 172.19Q84.26 171 86.46 172.19L117.8 189.11Q120 190.3 122.2 189.11L153.54 172.19Q155.74 171 157.94 172.19L162.8 174.81Q165 176 162.8 177.19L122.2 199.11Q120 200.3 117.8 199.11Z"
+                    />
+                    <path
+                      class="logo-l2"
+                      d="M77.2 162.19Q75 161 77.2 159.81L82.06 157.19Q84.26 156 86.46 157.19L117.8 174.11Q120 175.3 122.2 174.11L153.54 157.19Q155.74 156 157.94 157.19L162.8 159.81Q165 161 162.8 162.19L122.2 184.11Q120 185.3 117.8 184.11Z"
+                    />
+                    <path
+                      class="logo-top"
+                      d="M115.6 124.08Q120 121.7 124.4 124.08L160.6 143.62Q165 146 160.6 148.38L124.4 167.92Q120 170.3 115.6 167.92L79.4 148.38Q75 146 79.4 143.62Z"
+                    />
+                    <g class="logo-ink" transform="matrix(.7071 0.38 -.7071 0.38 120 146)">
+                      <circle cx="-33.6" cy="0" r="1.47" />
+                      <circle cx="-33.6" cy="8.4" r="1.4" />
+                      <circle cx="-25.2" cy="8.4" r="1.98" />
+                      <circle cx="-25.2" cy="16.8" r="1.71" />
+                      <circle cx="-16.8" cy="8.4" r="2.54" />
+                      <circle cx="-16.8" cy="16.8" r="2.18" />
+                      <circle cx="-16.8" cy="25.2" r="1.71" />
+                      <circle cx="-8.4" cy="8.4" r="3.04" />
+                      <circle cx="-8.4" cy="16.8" r="2.54" />
+                      <circle cx="-8.4" cy="25.2" r="1.98" />
+                      <circle cx="-8.4" cy="33.6" r="1.4" />
+                      <circle cx="0" cy="-33.6" r="1.47" />
+                      <circle cx="0" cy="8.4" r="3.29" />
+                      <circle cx="0" cy="16.8" r="2.69" />
+                      <circle cx="0" cy="25.2" r="2.08" />
+                      <circle cx="0" cy="33.6" r="1.47" />
+                      <circle cx="8.4" cy="-33.6" r="1.4" />
+                      <circle cx="8.4" cy="-25.2" r="1.98" />
+                      <circle cx="8.4" cy="-16.8" r="2.54" />
+                      <circle cx="8.4" cy="-8.4" r="3.04" />
+                      <circle cx="8.4" cy="0" r="3.29" />
+                      <circle cx="8.4" cy="8.4" r="3.04" />
+                      <circle cx="8.4" cy="16.8" r="2.54" />
+                      <circle cx="8.4" cy="25.2" r="1.98" />
+                      <circle cx="8.4" cy="33.6" r="1.4" />
+                      <circle cx="16.8" cy="-25.2" r="1.71" />
+                      <circle cx="16.8" cy="-16.8" r="2.18" />
+                      <circle cx="16.8" cy="-8.4" r="2.54" />
+                      <circle cx="16.8" cy="0" r="2.69" />
+                      <circle cx="16.8" cy="8.4" r="2.54" />
+                      <circle cx="16.8" cy="16.8" r="2.18" />
+                      <circle cx="16.8" cy="25.2" r="1.71" />
+                      <circle cx="25.2" cy="-16.8" r="1.71" />
+                      <circle cx="25.2" cy="-8.4" r="1.98" />
+                      <circle cx="25.2" cy="0" r="2.08" />
+                      <circle cx="25.2" cy="8.4" r="1.98" />
+                      <circle cx="25.2" cy="16.8" r="1.71" />
+                      <circle cx="33.6" cy="-8.4" r="1.4" />
+                      <circle cx="33.6" cy="0" r="1.47" />
+                      <circle cx="33.6" cy="8.4" r="1.4" />
+                    </g>
+                    <path
+                      class="logo-ink"
+                      d="M120 89C126.12 103.4 137 114.6 137 129A17 17 0 0 1 103 129C103 114.6 113.88 103.4 120 89Z"
+                    />
+                  </g>
+                </svg>
+                <div class="wordmark">Ink<span>Pilot</span></div>
+              </div>
+              <figcaption>
+                <strong>02 Ink landing</strong><small>A solid drop spreads into dots across the layer</small
+                ><a
+                  class="file-dark"
+                  href="logos/ink-landing-dark.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Ink landing SVG file"
+                  >Open SVG</a
+                ><a
+                  class="file-light"
+                  href="logos/ink-landing-light.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Ink landing SVG file"
+                  >Open SVG</a
+                ><a
+                  class="file-mono"
+                  href="logos/ink-landing-mono.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Ink landing SVG file"
+                  >Open SVG</a
+                ><svg class="logo" viewBox="0 0 240 240" width="38" height="38" aria-hidden="true">
+                  <use href="#mark-ink-landing" />
+                </svg>
+              </figcaption>
+            </figure>
+            <!-- Solid garment -->
+            <figure class="logoCard">
+              <div class="logoStage">
+                <svg
+                  class="logo"
+                  viewBox="0 0 240 240"
+                  width="210"
+                  height="210"
+                  role="img"
+                  aria-label="Solid garment logo concept"
+                >
+                  <g id="mark-solid-tee">
+                    <defs>
+                      <clipPath id="mark-solid-tee-c">
+                        <path
+                          d="M115.6 120.62Q120 118.24 124.4 120.62L159.6 139.62Q164 142 159.6 144.38L124.4 163.38Q120 165.76 115.6 163.38L80.4 144.38Q76 142 80.4 139.62Z"
+                        />
+                      </clipPath>
+                      <mask
+                        id="mark-solid-tee-m"
+                        maskUnits="userSpaceOnUse"
+                        x="0"
+                        y="0"
+                        width="240"
+                        height="240"
+                      >
+                        <path fill="#fff" d="M0 0H240V240H0Z" />
+                        <path
+                          d="M78.2 175.19Q76 174 78.2 172.81L83.06 170.19Q85.26 169 87.46 170.19L117.8 186.57Q120 187.76 122.2 186.57L152.54 170.19Q154.74 169 156.94 170.19L161.8 172.81Q164 174 161.8 175.19L122.2 196.57Q120 197.76 117.8 196.57Z"
+                        />
+                        <path
+                          d="M78.2 159.19Q76 158 78.2 156.81L83.06 154.19Q85.26 153 87.46 154.19L117.8 170.57Q120 171.76 122.2 170.57L152.54 154.19Q154.74 153 156.94 154.19L161.8 156.81Q164 158 161.8 159.19L122.2 180.57Q120 181.76 117.8 180.57Z"
+                        />
+                        <path
+                          d="M115.6 120.62Q120 118.24 124.4 120.62L159.6 139.62Q164 142 159.6 144.38L124.4 163.38Q120 165.76 115.6 163.38L80.4 144.38Q76 142 80.4 139.62Z"
+                        />
+                        <path
+                          d="M120 78C127.94 95.95 141.79 110.07 142.93 127.7H97.07C98.21 110.07 112.06 95.95 120 78Z"
+                        />
+                      </mask>
+                    </defs>
+                    <g mask="url(#mark-solid-tee-m)">
+                      <path
+                        class="logo-fill"
+                        d="M93 34C97 53 143 53 147 34L170 41Q178 44 183 51L213 91Q216 96 211 100L193 113Q189 116 185 111L175 98V199Q175 208 166 208H74Q65 208 65 199V98L55 111Q51 116 47 113L29 100Q24 96 27 91L57 51Q62 44 70 41Z"
+                        stroke-width="8"
+                      />
+                    </g>
+                    <g clip-path="url(#mark-solid-tee-c)">
+                      <path
+                        class="logo-fillonly"
+                        d="M120 78C127.94 95.95 141.79 110.07 142.93 127.7H97.07C98.21 110.07 112.06 95.95 120 78Z"
+                      />
+                      <g class="logo-fillonly">
+                        <circle cx="100.87" cy="127.7" r="3.8" />
+                        <circle cx="108.52" cy="127.7" r="3.8" />
+                        <circle cx="116.17" cy="127.7" r="3.8" />
+                        <circle cx="123.83" cy="127.7" r="3.8" />
+                        <circle cx="131.48" cy="127.7" r="3.8" />
+                        <circle cx="139.13" cy="127.7" r="3.8" />
+                        <circle cx="100.61" cy="133.47" r="3.35" />
+                        <circle cx="110.31" cy="133.47" r="3.35" />
+                        <circle cx="120" cy="133.47" r="3.35" />
+                        <circle cx="129.69" cy="133.47" r="3.35" />
+                        <circle cx="139.39" cy="133.47" r="3.35" />
+                        <circle cx="101.84" cy="139.25" r="2.9" />
+                        <circle cx="113.95" cy="139.25" r="2.9" />
+                        <circle cx="126.05" cy="139.25" r="2.9" />
+                        <circle cx="138.16" cy="139.25" r="2.9" />
+                        <circle cx="105.04" cy="145.03" r="2.45" />
+                        <circle cx="120" cy="145.03" r="2.45" />
+                        <circle cx="134.96" cy="145.03" r="2.45" />
+                        <circle cx="112.18" cy="150.8" r="2" />
+                        <circle cx="127.82" cy="150.8" r="2" />
+                      </g>
+                    </g>
+                  </g>
+                </svg>
+                <div class="wordmark">Ink<span>Pilot</span></div>
+              </div>
+              <figcaption>
+                <strong>03 Solid garment</strong><small>One flat shape; everything else is cut out</small
+                ><a
+                  class="file-dark"
+                  href="logos/solid-tee-dark.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Solid garment SVG file"
+                  >Open SVG</a
+                ><a
+                  class="file-light"
+                  href="logos/solid-tee-light.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Solid garment SVG file"
+                  >Open SVG</a
+                ><a
+                  class="file-mono"
+                  href="logos/solid-tee-mono.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Solid garment SVG file"
+                  >Open SVG</a
+                ><svg class="logo" viewBox="0 0 240 240" width="38" height="38" aria-hidden="true">
+                  <use href="#mark-solid-tee" />
+                </svg>
+              </figcaption>
+            </figure>
+            <!-- Layered hem -->
+            <figure class="logoCard">
+              <div class="logoStage">
+                <svg
+                  class="logo"
+                  viewBox="0 0 240 240"
+                  width="210"
+                  height="210"
+                  role="img"
+                  aria-label="Layered hem logo concept"
+                >
+                  <g id="mark-layered-hem">
+                    <path
+                      class="logo-line"
+                      stroke-width="8"
+                      d="M65 135V98L55 111Q51 116 47 113L29 100Q24 96 27 91L57 51Q62 44 70 41L93 34C97 53 143 53 147 34L170 41Q178 44 183 51L213 91Q216 96 211 100L193 113Q189 116 185 111L175 98V135"
+                    />
+                    <path
+                      class="logo-l3"
+                      d="M63.2 185.19Q61 184 63.2 182.81L68.99 179.69Q71.19 178.5 73.38 179.69L117.8 203.67Q120 204.86 122.2 203.67L166.62 179.69Q168.81 178.5 171.01 179.69L176.8 182.81Q179 184 176.8 185.19L122.2 214.67Q120 215.86 117.8 214.67Z"
+                    />
+                    <path
+                      class="logo-l2"
+                      d="M63.2 168.19Q61 167 63.2 165.81L68.99 162.69Q71.19 161.5 73.38 162.69L117.8 186.67Q120 187.86 122.2 186.67L166.62 162.69Q168.81 161.5 171.01 162.69L176.8 165.81Q179 167 176.8 168.19L122.2 197.67Q120 198.86 117.8 197.67Z"
+                    />
+                    <path
+                      class="logo-top"
+                      d="M115.6 120.52Q120 118.14 124.4 120.52L174.6 147.62Q179 150 174.6 152.38L124.4 179.48Q120 181.86 115.6 179.48L65.4 152.38Q61 150 65.4 147.62Z"
+                    />
+                    <path
+                      class="logo-ink"
+                      d="M120 78C128.98 98.73 144.66 115.03 145.92 135.4H94.08C95.34 115.03 111.02 98.73 120 78Z"
+                    />
+                    <g class="logo-ink">
+                      <circle cx="98.28" cy="135.4" r="4.2" />
+                      <circle cx="105.52" cy="135.4" r="4.2" />
+                      <circle cx="112.76" cy="135.4" r="4.2" />
+                      <circle cx="120" cy="135.4" r="4.2" />
+                      <circle cx="127.24" cy="135.4" r="4.2" />
+                      <circle cx="134.48" cy="135.4" r="4.2" />
+                      <circle cx="141.72" cy="135.4" r="4.2" />
+                      <circle cx="98" cy="141.94" r="3.7" />
+                      <circle cx="106.8" cy="141.94" r="3.7" />
+                      <circle cx="115.6" cy="141.94" r="3.7" />
+                      <circle cx="124.4" cy="141.94" r="3.7" />
+                      <circle cx="133.2" cy="141.94" r="3.7" />
+                      <circle cx="142" cy="141.94" r="3.7" />
+                      <circle cx="99.41" cy="148.49" r="3.2" />
+                      <circle cx="109.71" cy="148.49" r="3.2" />
+                      <circle cx="120" cy="148.49" r="3.2" />
+                      <circle cx="130.29" cy="148.49" r="3.2" />
+                      <circle cx="140.59" cy="148.49" r="3.2" />
+                      <circle cx="103.06" cy="155.03" r="2.7" />
+                      <circle cx="114.35" cy="155.03" r="2.7" />
+                      <circle cx="125.65" cy="155.03" r="2.7" />
+                      <circle cx="136.94" cy="155.03" r="2.7" />
+                      <circle cx="111.25" cy="161.58" r="2.2" />
+                      <circle cx="120" cy="161.58" r="2.2" />
+                      <circle cx="128.75" cy="161.58" r="2.2" />
+                    </g>
+                  </g>
+                </svg>
+                <div class="wordmark">Ink<span>Pilot</span></div>
+              </div>
+              <figcaption>
+                <strong>04 Layered hem</strong><small>The body of the tee turns into the layer stack</small
+                ><a
+                  class="file-dark"
+                  href="logos/layered-hem-dark.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Layered hem SVG file"
+                  >Open SVG</a
+                ><a
+                  class="file-light"
+                  href="logos/layered-hem-light.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Layered hem SVG file"
+                  >Open SVG</a
+                ><a
+                  class="file-mono"
+                  href="logos/layered-hem-mono.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Layered hem SVG file"
+                  >Open SVG</a
+                ><svg class="logo" viewBox="0 0 240 240" width="38" height="38" aria-hidden="true">
+                  <use href="#mark-layered-hem" />
+                </svg>
+              </figcaption>
+            </figure>
+            <!-- Printed film -->
+            <figure class="logoCard">
+              <div class="logoStage">
+                <svg
+                  class="logo"
+                  viewBox="0 0 240 240"
+                  width="210"
+                  height="210"
+                  role="img"
+                  aria-label="Printed film logo concept"
+                >
+                  <g id="mark-printed-film">
+                    <path
+                      class="logo-line"
+                      d="M93 34C97 53 143 53 147 34L170 41Q178 44 183 51L213 91Q216 96 211 100L193 113Q189 116 185 111L175 98V199Q175 208 166 208H74Q65 208 65 199V98L55 111Q51 116 47 113L29 100Q24 96 27 91L57 51Q62 44 70 41Z"
+                      stroke-width="8"
+                    />
+                    <path
+                      class="logo-l3"
+                      d="M75.2 171.19Q73 170 75.2 168.81L82.84 164.69Q85.04 163.5 87.24 164.69L117.8 181.19Q120 182.38 122.2 181.19L152.76 164.69Q154.96 163.5 157.16 164.69L164.8 168.81Q167 170 164.8 171.19L122.2 194.19Q120 195.38 117.8 194.19Z"
+                    />
+                    <path
+                      class="logo-l2"
+                      d="M75.2 151.19Q73 150 75.2 148.81L82.84 144.69Q85.04 143.5 87.24 144.69L117.8 161.19Q120 162.38 122.2 161.19L152.76 144.69Q154.96 143.5 157.16 144.69L164.8 148.81Q167 150 164.8 151.19L122.2 174.19Q120 175.38 117.8 174.19Z"
+                    />
+                    <path
+                      class="logo-top"
+                      d="M115.6 107Q120 104.62 124.4 107L162.6 127.62Q167 130 162.6 132.38L124.4 153Q120 155.38 115.6 153L77.4 132.38Q73 130 77.4 127.62Z"
+                    />
+                    <g transform="matrix(1 0 0 0.54 120 130)">
+                      <path
+                        class="logo-ink"
+                        d="M0 -32C7.54 -17.26 20.67 -5.64 21.91 8.8H-21.91C-20.67 -5.64 -7.54 -17.26 0 -32Z"
+                      />
+                      <g class="logo-ink">
+                        <circle cx="-18.11" cy="8.8" r="3.8" />
+                        <circle cx="-10.86" cy="8.8" r="3.8" />
+                        <circle cx="-3.62" cy="8.8" r="3.8" />
+                        <circle cx="3.62" cy="8.8" r="3.8" />
+                        <circle cx="10.86" cy="8.8" r="3.8" />
+                        <circle cx="18.11" cy="8.8" r="3.8" />
+                        <circle cx="-18.38" cy="14.27" r="3.38" />
+                        <circle cx="-9.19" cy="14.27" r="3.38" />
+                        <circle cx="0" cy="14.27" r="3.38" />
+                        <circle cx="9.19" cy="14.27" r="3.38" />
+                        <circle cx="18.38" cy="14.27" r="3.38" />
+                        <circle cx="-17.24" cy="19.75" r="2.95" />
+                        <circle cx="-5.75" cy="19.75" r="2.95" />
+                        <circle cx="5.75" cy="19.75" r="2.95" />
+                        <circle cx="17.24" cy="19.75" r="2.95" />
+                        <circle cx="-14.26" cy="25.22" r="2.52" />
+                        <circle cx="0" cy="25.22" r="2.52" />
+                        <circle cx="14.26" cy="25.22" r="2.52" />
+                        <circle cx="-7.71" cy="30.69" r="2.1" />
+                        <circle cx="7.71" cy="30.69" r="2.1" />
+                      </g>
+                    </g>
+                  </g>
+                </svg>
+                <div class="wordmark">Ink<span>Pilot</span></div>
+              </div>
+              <figcaption>
+                <strong>05 Printed film</strong><small>The drop is printed flat on the top layer</small
+                ><a
+                  class="file-dark"
+                  href="logos/printed-film-dark.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Printed film SVG file"
+                  >Open SVG</a
+                ><a
+                  class="file-light"
+                  href="logos/printed-film-light.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Printed film SVG file"
+                  >Open SVG</a
+                ><a
+                  class="file-mono"
+                  href="logos/printed-film-mono.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Printed film SVG file"
+                  >Open SVG</a
+                ><svg class="logo" viewBox="0 0 240 240" width="38" height="38" aria-hidden="true">
+                  <use href="#mark-printed-film" />
+                </svg>
+              </figcaption>
+            </figure>
+            <!-- Stacked sheets -->
+            <figure class="logoCard">
+              <div class="logoStage">
+                <svg
+                  class="logo"
+                  viewBox="0 0 240 240"
+                  width="210"
+                  height="210"
+                  role="img"
+                  aria-label="Stacked sheets logo concept"
+                >
+                  <g id="mark-stacked-sheets">
+                    <path
+                      class="logo-line"
+                      d="M93 34C97 53 143 53 147 34L170 41Q178 44 183 51L213 91Q216 96 211 100L193 113Q189 116 185 111L175 98V199Q175 208 166 208H74Q65 208 65 199V98L55 111Q51 116 47 113L29 100Q24 96 27 91L57 51Q62 44 70 41Z"
+                      stroke-width="8"
+                    />
+                    <path
+                      class="logo-l3"
+                      d="M154.5 109.5Q154.5 106 158 106L158.5 106Q162 106 162 109.5L162 174.5Q162 178 158.5 178L107.5 178Q104 178 104 174.5L104 174Q104 170.5 107.5 170.5L151 170.5Q154.5 170.5 154.5 167Z"
+                    />
+                    <path
+                      class="logo-l2"
+                      d="M141.5 96.5Q141.5 93 145 93L145.5 93Q149 93 149 96.5L149 161.5Q149 165 145.5 165L94.5 165Q91 165 91 161.5L91 161Q91 157.5 94.5 157.5L138 157.5Q141.5 157.5 141.5 154Z"
+                    />
+                    <path
+                      class="logo-top"
+                      d="M78 88Q78 80 86 80L128 80Q136 80 136 88L136 144Q136 152 128 152L86 152Q78 152 78 144Z"
+                    />
+                    <path
+                      class="logo-ink"
+                      d="M107 88C113.19 100.71 123.96 110.73 124.93 123.2H89.07C90.04 110.73 100.81 100.71 107 88Z"
+                    />
+                    <g class="logo-ink">
+                      <circle cx="92.27" cy="123.2" r="3.2" />
+                      <circle cx="98.16" cy="123.2" r="3.2" />
+                      <circle cx="104.05" cy="123.2" r="3.2" />
+                      <circle cx="109.95" cy="123.2" r="3.2" />
+                      <circle cx="115.84" cy="123.2" r="3.2" />
+                      <circle cx="121.73" cy="123.2" r="3.2" />
+                      <circle cx="92.03" cy="127.68" r="2.83" />
+                      <circle cx="99.51" cy="127.68" r="2.83" />
+                      <circle cx="107" cy="127.68" r="2.83" />
+                      <circle cx="114.49" cy="127.68" r="2.83" />
+                      <circle cx="121.97" cy="127.68" r="2.83" />
+                      <circle cx="92.94" cy="132.16" r="2.45" />
+                      <circle cx="102.31" cy="132.16" r="2.45" />
+                      <circle cx="111.69" cy="132.16" r="2.45" />
+                      <circle cx="121.06" cy="132.16" r="2.45" />
+                      <circle cx="95.35" cy="136.65" r="2.08" />
+                      <circle cx="107" cy="136.65" r="2.08" />
+                      <circle cx="118.65" cy="136.65" r="2.08" />
+                      <circle cx="100.71" cy="141.13" r="1.7" />
+                      <circle cx="113.29" cy="141.13" r="1.7" />
+                    </g>
+                  </g>
+                </svg>
+                <div class="wordmark">Ink<span>Pilot</span></div>
+              </div>
+              <figcaption>
+                <strong>06 Stacked sheets</strong><small>Front view of the separations, easy to read</small
+                ><a
+                  class="file-dark"
+                  href="logos/stacked-sheets-dark.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Stacked sheets SVG file"
+                  >Open SVG</a
+                ><a
+                  class="file-light"
+                  href="logos/stacked-sheets-light.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Stacked sheets SVG file"
+                  >Open SVG</a
+                ><a
+                  class="file-mono"
+                  href="logos/stacked-sheets-mono.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Stacked sheets SVG file"
+                  >Open SVG</a
+                ><svg class="logo" viewBox="0 0 240 240" width="38" height="38" aria-hidden="true">
+                  <use href="#mark-stacked-sheets" />
+                </svg>
+              </figcaption>
+            </figure>
+            <!-- White underbase -->
+            <figure class="logoCard">
+              <div class="logoStage">
+                <svg
+                  class="logo"
+                  viewBox="0 0 240 240"
+                  width="210"
+                  height="210"
+                  role="img"
+                  aria-label="White underbase logo concept"
+                >
+                  <g id="mark-underbase">
+                    <path
+                      class="logo-line"
+                      d="M93 34C97 53 143 53 147 34L170 41Q178 44 183 51L213 91Q216 96 211 100L193 113Q189 116 185 111L175 98V199Q175 208 166 208H74Q65 208 65 199V98L55 111Q51 116 47 113L29 100Q24 96 27 91L57 51Q62 44 70 41Z"
+                      stroke-width="8"
+                    />
+                    <path
+                      class="logo-base"
+                      d="M80.2 178.19Q78 177 80.2 175.81L83.67 173.94Q85.87 172.75 88.07 173.94L117.8 189.99Q120 191.18 122.2 189.99L151.93 173.94Q154.13 172.75 156.33 173.94L159.8 175.81Q162 177 159.8 178.19L122.2 198.49Q120 199.68 117.8 198.49Z"
+                    />
+                    <path
+                      class="logo-l3"
+                      d="M80.2 165.19Q78 164 80.2 162.81L83.67 160.94Q85.87 159.75 88.07 160.94L117.8 176.99Q120 178.18 122.2 176.99L151.93 160.94Q154.13 159.75 156.33 160.94L159.8 162.81Q162 164 159.8 165.19L122.2 185.49Q120 186.68 117.8 185.49Z"
+                    />
+                    <path
+                      class="logo-l2"
+                      d="M80.2 152.19Q78 151 80.2 149.81L83.67 147.94Q85.87 146.75 88.07 147.94L117.8 163.99Q120 165.18 122.2 163.99L151.93 147.94Q154.13 146.75 156.33 147.94L159.8 149.81Q162 151 159.8 152.19L122.2 172.49Q120 173.68 117.8 172.49Z"
+                    />
+                    <path
+                      class="logo-top"
+                      d="M115.6 117.7Q120 115.32 124.4 117.7L157.6 135.62Q162 138 157.6 140.38L124.4 158.3Q120 160.68 115.6 158.3L82.4 140.38Q78 138 82.4 135.62Z"
+                    />
+                    <path
+                      class="logo-ink"
+                      d="M120 79C127.58 95.54 140.81 108.56 141.92 124.8H98.08C99.19 108.56 112.42 95.54 120 79Z"
+                    />
+                    <g class="logo-ink">
+                      <circle cx="101.88" cy="124.8" r="3.8" />
+                      <circle cx="109.13" cy="124.8" r="3.8" />
+                      <circle cx="116.38" cy="124.8" r="3.8" />
+                      <circle cx="123.62" cy="124.8" r="3.8" />
+                      <circle cx="130.87" cy="124.8" r="3.8" />
+                      <circle cx="138.12" cy="124.8" r="3.8" />
+                      <circle cx="101.6" cy="130.3" r="3.35" />
+                      <circle cx="110.8" cy="130.3" r="3.35" />
+                      <circle cx="120" cy="130.3" r="3.35" />
+                      <circle cx="129.2" cy="130.3" r="3.35" />
+                      <circle cx="138.4" cy="130.3" r="3.35" />
+                      <circle cx="102.74" cy="135.8" r="2.9" />
+                      <circle cx="114.25" cy="135.8" r="2.9" />
+                      <circle cx="125.75" cy="135.8" r="2.9" />
+                      <circle cx="137.26" cy="135.8" r="2.9" />
+                      <circle cx="105.73" cy="141.3" r="2.45" />
+                      <circle cx="120" cy="141.3" r="2.45" />
+                      <circle cx="134.27" cy="141.3" r="2.45" />
+                      <circle cx="112.41" cy="146.8" r="2" />
+                      <circle cx="127.59" cy="146.8" r="2" />
+                    </g>
+                  </g>
+                </svg>
+                <div class="wordmark">Ink<span>Pilot</span></div>
+              </div>
+              <figcaption>
+                <strong>07 White underbase</strong><small>Three ink colours with the white base below</small
+                ><a
+                  class="file-dark"
+                  href="logos/underbase-dark.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open White underbase SVG file"
+                  >Open SVG</a
+                ><a
+                  class="file-light"
+                  href="logos/underbase-light.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open White underbase SVG file"
+                  >Open SVG</a
+                ><a
+                  class="file-mono"
+                  href="logos/underbase-mono.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open White underbase SVG file"
+                  >Open SVG</a
+                ><svg class="logo" viewBox="0 0 240 240" width="38" height="38" aria-hidden="true">
+                  <use href="#mark-underbase" />
+                </svg>
+              </figcaption>
+            </figure>
+            <!-- App icon -->
+            <figure class="logoCard">
+              <div class="logoStage">
+                <svg
+                  class="logo"
+                  viewBox="0 0 240 240"
+                  width="210"
+                  height="210"
+                  role="img"
+                  aria-label="App icon logo concept"
+                >
+                  <g id="mark-app-icon">
+                    <rect class="logo-tile" x="8" y="8" width="224" height="224" rx="52" />
+                    <g transform="translate(120 122) scale(.84) translate(-120 -121)">
+                      <path
+                        class="logo-tilefill"
+                        d="M93 34C97 53 143 53 147 34L170 41Q178 44 183 51L213 91Q216 96 211 100L193 113Q189 116 185 111L175 98V199Q175 208 166 208H74Q65 208 65 199V98L55 111Q51 116 47 113L29 100Q24 96 27 91L57 51Q62 44 70 41Z"
+                        stroke-width="8"
+                      />
+                      <path
+                        class="logo-tilelow"
+                        d="M75.2 171.19Q73 170 75.2 168.81L83.76 164.19Q85.96 163 88.16 164.19L117.8 180.19Q120 181.38 122.2 180.19L151.84 164.19Q154.04 163 156.24 164.19L164.8 168.81Q167 170 164.8 171.19L122.2 194.19Q120 195.38 117.8 194.19Z"
+                      />
+                      <path
+                        class="logo-tiletop"
+                        d="M115.6 125Q120 122.62 124.4 125L162.6 145.62Q167 148 162.6 150.38L124.4 171Q120 173.38 115.6 171L77.4 150.38Q73 148 77.4 145.62Z"
+                      />
+                      <path
+                        class="logo-tileink"
+                        d="M120 76C129.85 96.41 147.2 112.39 147.97 132.6H92.03C92.8 112.39 110.15 96.41 120 76Z"
+                      />
+                      <g class="logo-tileink">
+                        <circle cx="98.63" cy="132.6" r="6.6" />
+                        <circle cx="112.88" cy="132.6" r="6.6" />
+                        <circle cx="127.12" cy="132.6" r="6.6" />
+                        <circle cx="141.37" cy="132.6" r="6.6" />
+                        <circle cx="99.75" cy="144.77" r="5.6" />
+                        <circle cx="120" cy="144.77" r="5.6" />
+                        <circle cx="140.25" cy="144.77" r="5.6" />
+                        <circle cx="108.55" cy="156.94" r="4.6" />
+                        <circle cx="131.45" cy="156.94" r="4.6" />
+                      </g>
+                    </g>
+                  </g>
+                </svg>
+                <div class="wordmark">Ink<span>Pilot</span></div>
+              </div>
+              <figcaption>
+                <strong>08 App icon</strong><small>Fewer, larger dots for small sizes</small
+                ><a
+                  class="file-dark"
+                  href="logos/app-icon-dark.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open App icon SVG file"
+                  >Open SVG</a
+                ><a
+                  class="file-light"
+                  href="logos/app-icon-light.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open App icon SVG file"
+                  >Open SVG</a
+                ><a
+                  class="file-mono"
+                  href="logos/app-icon-mono.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open App icon SVG file"
+                  >Open SVG</a
+                ><svg class="logo" viewBox="0 0 240 240" width="38" height="38" aria-hidden="true">
+                  <use href="#mark-app-icon" />
+                </svg>
+              </figcaption>
+            </figure>
           </div>
         </div>
 
