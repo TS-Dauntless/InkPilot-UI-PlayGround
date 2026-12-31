@@ -1,34 +1,2295 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>InkPilot Brand Playground</title><style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-*{box-sizing:border-box}body{margin:0;background:#e9eeec;color:#18221f;font:14px system-ui}header{padding:24px max(20px,calc((100vw - 1400px)/2));background:#fff;border-bottom:1px solid #d4ded9}header h1{margin:0;font-size:24px}header p{margin:6px 0;color:#52635c}main{max-width:1440px;margin:auto;padding:20px;display:grid;grid-template-columns:290px 1fr;gap:20px}aside,.panel{background:white;border:1px solid #d4ded9;border-radius:14px;padding:20px}aside{align-self:start;position:sticky;top:12px}h2{font-size:18px;margin:0 0 14px}h3{font-size:15px;margin:20px 0 10px}label{display:block;margin:10px 0 5px}button,select,input{font:inherit}button,select,input[type=text]{border:1px solid #aab9b2;border-radius:8px;padding:10px;background:white;color:#18221f}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #5299e8;outline-offset:3px}button:disabled{opacity:.45;cursor:not-allowed}.choices{display:grid;gap:7px}.choices button{text-align:left;display:flex;align-items:center;gap:9px}.choices button[aria-pressed=true]{border:2px solid #087464;background:#e8f4f0}.dot{width:22px;height:22px;border-radius:6px;display:inline-block}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.custom{display:grid;grid-template-columns:1fr 85px 35px;align-items:center;gap:5px;margin:8px 0}.custom input[type=text]{width:100%;padding:6px}.custom input[type=color]{width:35px;height:34px;border:0;background:none}.preview{font-family:var(--font),sans-serif;background:var(--bg);color:var(--fg);border:1px solid var(--border);border-radius:14px;padding:24px;transition:background .25s,color .25s}.preview h1{font-size:clamp(30px,4vw,49px);line-height:1.06;letter-spacing:-.04em;margin:25px 0 12px}.preview p{color:var(--muted);line-height:1.6}.preview button,.preview input,.preview select{font-family:inherit}.brand{font-size:24px;font-weight:800;letter-spacing:-1px}.accent{color:var(--action)}.primary{background:var(--action);color:var(--on-action);border:1px solid transparent;font-weight:700;transition:background .18s,transform .15s}.primary:hover,.hover{background:var(--hover)!important;color:var(--on-hover)!important}.primary:active,.pressed{background:var(--pressed)!important;color:var(--on-pressed)!important;transform:scale(.97)}.secondary{background:var(--surface);color:var(--fg);border-color:var(--border)}.secondary:hover{border-color:var(--action)}.preview :focus-visible{outline-color:var(--action)}.surface{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;margin-top:16px}.preview input[type=text]{background:var(--bg);color:var(--fg);border-color:var(--border);width:100%}.preview input[type=range],.preview input[type=checkbox]{accent-color:var(--action)}.track{height:9px;border-radius:9px;background:var(--border);overflow:hidden;margin:12px 0}.bar{height:100%;background:var(--action);width:0;transition:width .15s linear}.alert{padding:11px 12px;border-radius:8px;margin:8px 0;border-left:4px solid currentColor;animation:appear .25s ease}.alert small{display:block;margin-top:3px}.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:9px}.swatch i{display:block;height:48px;border:1px solid #8885;border-radius:7px;margin-bottom:5px}.swatch small{display:block;color:#52635c}.previews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.panel{margin-bottom:14px}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid #e0e7e3}.pass{color:#146b39}.fail{color:#b42318}textarea{width:100%;height:130px;font:12px monospace;border:1px solid #aab9b2;border-radius:8px;padding:10px}.note{font-size:12px;color:#52635c;line-height:1.5}.spinner{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle}@keyframes spin{to{transform:rotate(360deg)}}@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@media(max-width:1000px){main{grid-template-columns:1fr}aside{position:static}}@media(max-width:650px){.previews{grid-template-columns:1fr}main{padding:10px}.preview{padding:16px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-body{background:var(--canvas);color:var(--fg);font-family:var(--font),sans-serif;transition:background .2s,color .2s}header,aside,.panel{background:var(--bg);color:var(--fg);border-color:var(--border)}header p,.note,.swatch small{color:var(--muted)}button,select,input:not([type=color]):not([type=range]):not([type=checkbox]):not([type=radio]):not([type=file]),textarea{background:var(--surface);color:var(--fg);border-color:var(--border)}.preview .primary{background:var(--action);color:var(--on-action)}.choices button[aria-pressed=true]{border-color:var(--action);background:var(--canvas)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline-color:var(--action)}input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--action)}td,th{border-color:var(--border)}.pass{color:var(--fg)}.fail{color:var(--fg);font-weight:bold}.formulaRange{width:100%}details{margin:16px 0;border-top:1px solid var(--border);padding-top:12px}summary{cursor:pointer;font-weight:600}.override{display:grid;grid-template-columns:1fr 40px 64px;gap:5px;align-items:center}.override button{padding:5px}.override input{width:38px}.preview textarea,.preview select,.preview input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]){max-width:100%;padding:9px;border:1px solid var(--border);border-radius:7px;background:var(--bg);color:var(--fg)}.preview textarea{height:65px}.preview .chip{display:inline-block;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 10px}.preview a{color:var(--action)}.preview .tab[aria-selected=true]{border-bottom:3px solid var(--action)}.preview dialog{max-width:90%;background:var(--bg);color:var(--fg);border:1px solid var(--border);border-radius:12px;padding:20px}.preview dialog::backdrop{background:#0008}.preview .switch{appearance:none;width:42px;height:24px;background:var(--border);border-radius:20px;vertical-align:middle;position:relative;cursor:pointer}.preview .switch:checked{background:var(--action)}.preview .switch:before{content:'';position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--on-action);transition:transform .2s}.preview .switch:checked:before{transform:translateX(18px)}.preview .sampleTable{width:100%}.preview .skeleton{height:12px;border-radius:8px;background:var(--border);animation:pulse 1.4s infinite alternate}@keyframes pulse{to{opacity:.4}}aside{position:static}header{position:relative;padding-right:110px}.buildVersion{position:absolute;right:24px;top:24px;border:1px solid var(--border);color:var(--muted);background:var(--surface);border-radius:6px;padding:5px 9px;font-size:12px;font-variant-numeric:tabular-nums;font-weight:600}
-/* Brand backdrop: every colour comes from the live tokens, so it follows the palette and theme */
-body{min-height:100vh;position:relative}main{padding-bottom:min(300px,30vw)}
-.backdrop{--glow:26%;--dots:.85;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;color:var(--action);background:radial-gradient(60% 45% at 38% -8%,color-mix(in srgb,var(--action) var(--glow),transparent),transparent 70%),radial-gradient(45% 50% at 104% 30%,color-mix(in srgb,var(--action) calc(var(--glow)*.5),transparent),transparent 70%),radial-gradient(55% 42% at 88% 108%,color-mix(in srgb,var(--action) calc(var(--glow)*1.5),transparent),transparent 72%)}
-.backdrop svg,.previewDots{position:absolute;fill:currentColor}
-.backdrop .corner{top:0;right:0;width:min(300px,45vw);opacity:calc(var(--dots)*.7)}
-.wave{right:0;bottom:0;width:max(520px,min(1000px,68vw));opacity:var(--dots)}
-/* Same box as the wave, but anchored to the page end, so the two line up in the open space there */
-.pageEnd{position:absolute;inset:auto 0 0;height:420px;z-index:-1;overflow:hidden;pointer-events:none;color:var(--action)}
-.pageEnd svg{position:absolute;opacity:.85}.pageEnd path{fill:none;stroke:url(#horizonFade)}
-[data-shell=light] .pageEnd svg{opacity:.4}
-[data-shell=light] .backdrop{--glow:12%;--dots:.28}
-header{background:transparent}
-aside,.panel{background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
-.preview{color-scheme:light;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(90% 420px at 25% -60px,color-mix(in srgb,var(--action) 9%,transparent),transparent),var(--bg)}
-.preview[data-dark=true]{color-scheme:dark;background:radial-gradient(90% 460px at 25% -60px,color-mix(in srgb,var(--action) 20%,transparent),transparent),radial-gradient(80% 420px at 100% 100%,color-mix(in srgb,var(--action) 14%,transparent),transparent),var(--bg)}
-.previewDots{top:0;right:0;width:190px;z-index:-1;color:var(--action);opacity:.16}
-.preview[data-dark=true] .previewDots{opacity:.4}
-.preview[data-dark=true] .primary:not(:disabled){box-shadow:0 4px 22px -6px color-mix(in srgb,var(--action) 60%,transparent)}
-/* Phones: show the brand preview only */
-@media(max-width:767px){aside{display:none}}
-</style><div class="backdrop" id="backdrop" aria-hidden="true"></div><div class="pageEnd" id="pageEnd" aria-hidden="true"></div><header><span class="buildVersion" title="Playground release version">v1.0.3</span><h1>InkPilot / Brand Playground</h1><p>01 — Colour exploration · Typography and logo provisional</p></header><main><aside><h2>Design controls</h2><div class="choices" id="choices"></div><h3>Custom core colours</h3><p class="note">Accent is generated automatically from primary using OKLCH.</p><div id="custom"></div><button id="reset">Reset selected palette</button><details open><summary>OKLCH formula controls</summary><div id="formula"></div><button id="resetFormula">Reset formula</button></details><details><summary>Light and dark token overrides</summary><p class="note">Optional manual overrides. Clear any override to return to the formula.</p><div id="overrides"></div><button id="resetOverrides">Clear all overrides</button></details><h3>Playground theme</h3><select id="shell" aria-label="Playground theme"><option value="light">Light</option><option value="dark" selected>Dark</option></select><h3>Typography</h3><select id="font" aria-label="Preview font"><option>Inter</option><option>Manrope</option><option>Space Grotesk</option><option>system-ui</option></select><p class="note" id="fontStatus" aria-live="polite">Checking font…</p><h3>Preview mode</h3><select id="mode" aria-label="Preview mode"><option value="both">Light + dark</option><option value="light">Light only</option><option value="dark">Dark only</option></select><p class="note">Changes stay in this page. Export your chosen tokens or copy a share link after hosting the file.</p><button id="share">Copy settings link</button><p id="message" class="note" aria-live="polite"></p></aside><section><div class="panel"><h2 id="paletteName">Palette</h2><div id="swatches" class="swatches"></div><p class="note">Five core brand colours. Accent, hover and pressed shades are generated in OKLCH from the primary hue, with chroma reduced when needed to fit sRGB. Functional colours remain fixed.</p></div><div id="previews" class="previews"></div><div class="panel" style="margin-top:14px"><h2>Contrast audit</h2><p class="note">Calculated using WCAG relative luminance. AA normal text ≥ 4.5:1; large text ≥ 3:1. This checks listed pairs, not full accessibility compliance.</p><div style="overflow:auto"><table><thead><tr><th>Theme / pair</th><th>Ratio</th><th>AA normal</th><th>AA large</th></tr></thead><tbody id="audit"></tbody></table></div></div><div class="panel"><h2>Export design tokens</h2><div class="row"><button id="css">Download CSS</button><button id="json">Download JSON</button><button id="copy">Copy CSS</button><span id="copyMessage" class="note" aria-live="polite"></span></div><textarea id="output" readonly aria-label="CSS token preview"></textarea></div></section></main><script>
-function halftoneCorner(){let dots='';const step=13;for(let row=0;row<20;row++)for(let col=0;col<20;col++){const x=300-col*step-(row%2?step/2:0),y=row*step*.87,r=5*(1-Math.hypot(300-x,y)/230);if(r>.4)dots+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(1)+'"/>'}return dots}
-function halftoneWave(){let dots='';for(let row=0;row<17;row++){const depth=row/16,step=11+depth*9;for(let x=1000-(row%2?step/2:0);x>150;x-=step){const across=(x-150)/850,y=150+depth**1.25*265-Math.sin(across*Math.PI*1.35+depth*1.3-.5)*62*(1-depth*.45),r=(1+depth*5.6)*across**1.15;if(r>.45)dots+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(1)+'" opacity="'+Math.min(1,.15+across*.75).toFixed(2)+'"/>'}}return dots}
-const cornerDots=halftoneCorner();
-document.getElementById('backdrop').innerHTML='<svg class="corner" viewBox="0 0 300 220">'+cornerDots+'</svg><svg class="wave" viewBox="0 0 1000 420">'+halftoneWave()+'</svg>';
-document.getElementById('pageEnd').innerHTML='<svg class="wave" viewBox="0 0 1000 420"><defs><linearGradient id="horizonFade" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="900" y2="0"><stop offset="0" stop-color="currentColor" stop-opacity="0"/><stop offset=".45" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient><filter id="horizonBlur" x="-20%" y="-100%" width="140%" height="300%"><feGaussianBlur stdDeviation="13"/></filter></defs><path d="M60 262Q440 -8 900 170" stroke-width="22" opacity=".55" filter="url(#horizonBlur)"/><path d="M60 262Q440 -8 900 170" stroke-width="1.6"/></svg>';
-const $=id=>document.getElementById(id);function toLch(hex){const [r,g,b]=hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),n=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);const L=.2104542553*l+.793617785*m-.0040720468*n,A=1.9779984951*l-2.428592205*m+.4505937099*n,B=.0259040371*l+.7827717662*m-.808675766*n;return [L,Math.hypot(A,B),Math.atan2(B,A)]}function fromLch(L,C,H){L=Math.max(0,Math.min(1,L));function linear(c){const a=c*Math.cos(H),b=c*Math.sin(H),l=(L+.3963377774*a+.2158037573*b)**3,m=(L-.1055613458*a-.0638541728*b)**3,n=(L-.0894841775*a-1.291485548*b)**3;return [4.0767416621*l-3.3077115913*m+.2309699292*n,-1.2684380046*l+2.6097574011*m-.3413193965*n,-.0041960863*l-.7034186147*m+1.707614701*n]}const fits=v=>v.every(x=>x>=-1e-7&&x<=1+1e-7);let v=linear(C);if(!fits(v)){let lo=0,hi=C;for(let i=0;i<24;i++){let mid=(lo+hi)/2;if(fits(linear(mid)))lo=mid;else hi=mid}v=linear(lo)}return '#'+v.map(x=>{x=Math.max(0,Math.min(1,x));return Math.round(255*(x<=.0031308?12.92*x:1.055*x**(1/2.4)-.055)).toString(16).padStart(2,'0')}).join('')}function shade(hex,delta){const [l,c,h]=toLch(hex);return fromLch(l+delta,c,h)}const specs={accentDelta:['Accent lightness change',-.4,.5,.001,0.241517],accentMin:['Accent minimum lightness',0,1,.001,.65],accentMax:['Accent maximum lightness',0,1,.01,.90],chroma:['Accent chroma multiplier',0,2,.001,1.398468],hue:['Accent hue shift (degrees)',-180,180,.001,5.831015],hoverLight:['Light hover change',-.3,.3,.005,-.055],hoverDark:['Dark hover change',-.3,.3,.005,.045],pressed:['Pressed lightness change',-.4,.3,.01,-.10],surface:['Dark surface blend',0,1,.01,.07],border:['Border blend',0,1,.01,.23],muted:['Muted text blend',0,1,.01,.35],canvas:['Page background tint',0,1,.01,.04]};const defaults=()=>Object.fromEntries(Object.entries(specs).map(([k,v])=>[k,v[4]]));const presetOverrides=i=>({light:{},dark:i===0?{surface:'#1A2326',pressed:'#065C50',canvas:'#0B0F10'}:{}});let formula=defaults(),overrides=presetOverrides(0);function accentFor(hex){const [l,c,h]=toLch(hex);return fromLch(Math.max(Math.min(formula.accentMin,formula.accentMax),Math.min(Math.max(formula.accentMin,formula.accentMax),l+formula.accentDelta)),c*formula.chroma,h+formula.hue*Math.PI/180)}const presets=[['Pilot Teal','#087464'],['Emerald','#059669'],['Forest','#166534'],['Electric Mint','#10B981']];const keys=['primary','ink','white','mist'];const base=i=>({primary:presets[i][1],accent:accentFor(presets[i][1]),ink:i===0?'#0B0F10':'#141818',white:i===0?'#E8F1EF':'#FFFFFF',mist:'#F3F7F6'});let selected=0,core=base(0);const valid=x=>/^#[0-9a-f]{6}$/i.test(x);try{let s=JSON.parse(decodeURIComponent(location.hash.slice(1)));if(Number.isInteger(s.selected)&&presets[s.selected]){selected=s.selected;core=base(selected);overrides=s.overrides?{light:{},dark:{}}:presetOverrides(selected);for(let k of keys)if(valid(s.core?.[k]))core[k]=s.core[k];for(const [k,v] of Object.entries(specs)){if(typeof s.formula?.[k]==='number'&&Number.isFinite(s.formula[k]))formula[k]=Math.max(v[1],Math.min(v[2],s.formula[k]))}for(const theme of ['light','dark'])for(const k of ['bg','fg','surface','border','muted','action','hover','pressed','on-action','on-hover','on-pressed','canvas'])if(valid(s.overrides?.[theme]?.[k]))overrides[theme][k]=s.overrides[theme][k];if(['light','dark'].includes(s.shell))$('shell').value=s.shell;if([...$('font').options].some(o=>o.value===s.font))$('font').value=s.font;if(['both','light','dark'].includes(s.mode))$('mode').value=s.mode}}catch{}const rgb=h=>h.slice(1).match(/../g).map(x=>parseInt(x,16));const mix=(a,b,t)=>'#'+rgb(a).map((v,i)=>Math.round(v*(1-t)+rgb(b)[i]*t).toString(16).padStart(2,'0')).join('');const lum=h=>rgb(h).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);const ratio=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);const on=a=>ratio(a,'#FFFFFF')>=ratio(a,'#000000')?'#FFFFFF':'#000000';const semantic={success:'#16A34A',warning:'#D97706',error:'#DC2626',info:'#2563EB'};function tokens(d){const o=overrides[d?'dark':'light'];let bg=o.bg||(d?core.ink:core.white),fg=o.fg||(d?core.white:core.ink),action=o.action||(d?core.accent:core.primary),hover=o.hover||shade(action,d?formula.hoverDark:formula.hoverLight),pressed=o.pressed||shade(action,formula.pressed);return {bg,fg,surface:o.surface||(d?mix(bg,fg,formula.surface):core.mist),border:o.border||mix(bg,fg,formula.border),muted:o.muted||mix(fg,bg,formula.muted),canvas:o.canvas||mix(bg,action,formula.canvas),action,hover,pressed,'on-action':o['on-action']||on(action),'on-hover':o['on-hover']||on(hover),'on-pressed':o['on-pressed']||on(pressed)}}function alerts(d){return Object.entries(semantic).map(([k,c])=>({k,b:mix(tokens(d).bg,c,d?.17:.12),f:mix(c,d?'#FFFFFF':'#000000',d?.45:.48)}))}function styles(t){return Object.entries(t).map(([k,v])=>'--'+k+':'+v).join(';')}function controls(){ $('choices').innerHTML=presets.map((p,i)=>'<button data-i="'+i+'" aria-pressed="'+(i===selected)+'"><span class="dot" style="background:'+p[1]+'"></span>'+p[0]+' · '+p[1]+'</button>').join('');$('choices').querySelectorAll('button').forEach(b=>b.onclick=()=>{selected=+b.dataset.i;core=base(selected);overrides=presetOverrides(selected);controls();render()});$('custom').innerHTML=keys.map(k=>'<div class="custom"><label for="hex-'+k+'">'+k+'</label><input id="hex-'+k+'" type="text" maxlength="7" value="'+core[k]+'"><input type="color" aria-label="'+k+' colour" id="pick-'+k+'" value="'+core[k]+'"></div>').join('');keys.forEach(k=>{let h=$('hex-'+k),p=$('pick-'+k);h.oninput=()=>{if(valid(h.value)){core[k]=h.value;p.value=h.value;h.setCustomValidity('');render()}else h.setCustomValidity('Enter a six-digit HEX colour')};p.oninput=()=>{core[k]=p.value;h.value=p.value;h.setCustomValidity('');render()}})}
-function formulaControls(){ $('formula').innerHTML=Object.entries(specs).map(([k,v])=>'<label for="f-'+k+'">'+v[0]+' <output id="v-'+k+'">'+formula[k]+'</output></label><input class="formulaRange" id="f-'+k+'" type="range" min="'+v[1]+'" max="'+v[2]+'" step="'+v[3]+'" value="'+formula[k]+'">').join('');Object.keys(specs).forEach(k=>{$('f-'+k).oninput=e=>{formula[k]=Number(e.target.value);$('v-'+k).value=formula[k];render()}})}function overrideControls(){ $('overrides').innerHTML=['light','dark'].map(theme=>'<h3>'+theme+'</h3>'+Object.keys(tokens(theme==='dark')).map(k=>'<div class="override"><label for="o-'+theme+'-'+k+'">'+k+'</label><input type="color" id="o-'+theme+'-'+k+'" value="'+tokens(theme==='dark')[k]+'"><button type="button" id="clear-'+theme+'-'+k+'">Auto</button></div>').join('')).join('');for(const theme of ['light','dark'])for(const k of Object.keys(tokens(theme==='dark'))){$('o-'+theme+'-'+k).oninput=e=>{overrides[theme][k]=e.target.value;render()};$('clear-'+theme+'-'+k).onclick=()=>{delete overrides[theme][k];render()}}}function syncOverrides(){for(const theme of ['light','dark'])for(const [k,v] of Object.entries(tokens(theme==='dark'))){let el=$('o-'+theme+'-'+k),b=$('clear-'+theme+'-'+k);if(el)el.value=v;if(b){b.disabled=!overrides[theme][k];b.textContent=overrides[theme][k]?'Clear':'Auto'}}}function preview(d){let t=tokens(d),a=alerts(d);return '<article class="preview" data-dark="'+d+'" style="'+styles(t)+';--font:'+$('font').value+'"><svg class="previewDots" viewBox="0 0 300 220" aria-hidden="true">'+cornerDots+'</svg><div class="row" style="justify-content:space-between"><span class="brand">Ink<span class="accent">Pilot</span></span><small class="chip">'+(d?'Dark':'Light')+' theme</small></div><h1>Press-ready separations.<br><span class="accent">Without the hours.</span></h1><p>Registered films for every ink: vector, halftone or continuous tone, from one upload.</p><div class="row"><button class="primary run">Try a free sample</button><button class="secondary details">See the process</button></div><p class="process" hidden>Upload → Separate → Download</p><div class="surface"><h2>Separation settings</h2><label>Project name<input type="text" placeholder="My artwork"></label><label><input type="checkbox" class="toggle" checked> Enable halftone</label><label>Lines per inch: <output>47</output></label><input type="range" min="20" max="85" value="47" aria-label="Lines per inch"><label>Artwork (local demo)</label><input type="file" accept="image/*"><div class="track" role="progressbar" aria-label="Processing" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar"></div></div><div class="status" aria-live="polite">Ready to process</div></div><div class="surface"><h2>Form controls</h2><label>Email <input type="email" placeholder="name@example.com"></label><label>Password <input type="password" placeholder="Password"></label><label>Search <input type="search" placeholder="Search projects"></label><label>Number of colours <input type="number" min="1" max="16" value="6"></label><label>Output method <select><option>Halftone</option><option>Vector</option><option>Continuous tone</option></select></label><label>Notes <textarea placeholder="Production notes"></textarea></label><label>Delivery date <input type="date"></label><label>Print time <input type="time"></label><label>Ink colour <input type="color" value="#087464"></label><label>Website <input type="url" placeholder="https://example.com"></label><label>Phone <input type="tel" placeholder="+91"></label><label><input type="checkbox" checked> Include underbase</label><label><input type="radio" checked name="quality-'+d+'"> Standard quality</label><label><input type="radio" name="quality-'+d+'"> High quality</label><label><input class="switch" type="checkbox" checked> Auto processing</label><label>Disabled field <input type="text" disabled value="Unavailable"></label><label>Read-only field <input type="text" readonly value="IP-001"></label><label>Invalid field <input type="text" aria-invalid="true" style="border-color:#DC2626" value="Invalid value"></label><small style="color:var(--muted)">Please enter a valid value.</small></div><div class="surface"><h2>Navigation and data</h2><p><a href="#paletteName">Home</a> / Projects / Artwork</p><div class="row" role="tablist"><button class="secondary tab" role="tab" aria-selected="true">Overview</button><button class="secondary tab" role="tab" aria-selected="false">Layers</button></div><p class="tabContent">Artwork overview</p><div class="row"><span class="chip">Halftone</span><span class="chip">6 colours</span><span class="chip">Draft</span></div><table class="sampleTable"><thead><tr><th>Layer</th><th>Status</th></tr></thead><tbody><tr><td>Underbase</td><td>Ready</td></tr><tr><td>Colour 1</td><td>Queued</td></tr></tbody></table><details><summary>Advanced settings</summary><p>Additional production settings.</p></details><div class="row"><button class="secondary modalOpen">Open dialog</button><button class="secondary toastOpen">Show toast</button><button class="secondary" title="Example tooltip">Tooltip</button></div><dialog><h2>Confirm processing</h2><p>Start this local demonstration?</p><form method="dialog"><button class="primary">Confirm</button> <button class="secondary">Cancel</button></form></dialog><div class="toastSlot" aria-live="polite"></div><h3>Loading states</h3><span class="spinner"></span> Loading preview<div class="skeleton" style="margin-top:12px"></div><div class="skeleton" style="width:65%;margin-top:8px"></div></div><h3>Button states</h3><div class="row"><button class="primary">Default</button><button class="primary hover">Hover</button><button class="primary pressed">Pressed</button><button class="primary" disabled>Disabled</button></div><h3>Notifications</h3>'+a.map((x,i)=>'<div class="alert" style="background:'+x.b+';color:'+x.f+'"><strong>'+['✓ Processing complete','⚠ Low resolution','× Processing failed','ⓘ Artwork queued'][i]+'</strong><small>'+['Your layers are ready to download.','Higher DPI is recommended.','Please try again.','Your job is waiting to start.'][i]+'</small></div>').join('')+'</article>'}
-let timers=[];function render(){core.accent=accentFor(core.primary);const shellDark=$('mode').value==='dark'||($('mode').value==='both'&&$('shell').value==='dark');document.documentElement.style.cssText=styles(tokens(shellDark))+';--font:'+$('font').value;document.documentElement.dataset.shell=shellDark?'dark':'light';document.documentElement.style.colorScheme=shellDark?'dark':'light';syncOverrides();timers.forEach(clearInterval);timers=[];$('paletteName').textContent=presets[selected][0]+' / colour tokens';$('swatches').innerHTML=Object.entries(core).map(([k,v])=>'<div class="swatch"><i style="background:'+v+'"></i><strong>'+k+'</strong><small>'+v.toUpperCase()+'</small></div>').join('');let m=$('mode').value;$('previews').style.gridTemplateColumns=m==='both'?'':'1fr';$('previews').innerHTML=(m==='both'?[false,true]:[m==='dark']).map(preview).join('');document.querySelectorAll('.preview').forEach(el=>{let r=el.querySelector('[type=range]'),o=el.querySelector('output');r.oninput=()=>o.value=r.value;el.querySelector('.toggle').onchange=e=>r.disabled=!e.target.checked;el.querySelectorAll('.tab').forEach((b,i)=>b.onclick=()=>{el.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',String(x===b)));el.querySelector('.tabContent').textContent=i?'Separated layers':'Artwork overview'});el.querySelector('.modalOpen').onclick=()=>el.querySelector('dialog').showModal();el.querySelector('.toastOpen').onclick=()=>{el.querySelector('.toastSlot').innerHTML='<div class="alert" style="background:var(--surface);color:var(--fg)">✓ Settings saved (demo)</div>'};el.querySelector('.details').onclick=()=>{let p=el.querySelector('.process');p.hidden=!p.hidden};el.querySelector('.run').onclick=()=>{let b=el.querySelector('.run'),s=el.querySelector('.status'),bar=el.querySelector('.bar'),track=el.querySelector('.track');b.disabled=true;s.innerHTML='<span class="spinner"></span> Processing demo…';let n=0;bar.style.width='0%';let id=setInterval(()=>{n=Math.min(100,n+5);bar.style.width=n+'%';track.setAttribute('aria-valuenow',n);if(n===100){clearInterval(id);s.textContent='✓ Demo complete — no file uploaded';b.disabled=false}},100);timers.push(id)}});let rows=[];for(let d of [false,true]){let t=tokens(d),pairs=[['Body',t.fg,t.bg],['Muted',t.muted,t.bg],['Heading accent',t.action,t.bg],['Primary button',t['on-action'],t.action],['Hover button',t['on-hover'],t.hover],['Pressed button',t['on-pressed'],t.pressed],['Surface text',t.fg,t.surface],['Page text',t.fg,t.canvas],['Muted on surface',t.muted,t.surface],['Control border',t.border,t.bg],...alerts(d).map(a=>[a.k+' alert',a.f,a.b])];for(let [n,f,b] of pairs){let r=ratio(f,b);rows.push('<tr><td>'+(d?'Dark':'Light')+' / '+n+'</td><td>'+r.toFixed(2)+':1</td>'+[4.5,3].map(v=>'<td class="'+(r>=v?'pass':'fail')+'">'+(r>=v?'Pass':'Fail')+'</td>').join('')+'</tr>')}}$('audit').innerHTML=rows.join('');$('output').value=cssText()}
-function data(){return {formula:{...formula},overrides,shell:$('shell').value,name:presets[selected][0],core,semantic,neutral:Array.from({length:10},(_,i)=>mix(core.white,core.ink,i/9)),light:tokens(false),dark:tokens(true),alerts:{light:alerts(false),dark:alerts(true)},font:$('font').value}}function cssText(){let d=data(),block=(sel,obj)=>sel+' {\n'+Object.entries(obj).map(([k,v])=>'  --'+k+': '+v+';').join('\n')+'\n}';return block(':root',{...d.core,...d.semantic,...Object.fromEntries(d.neutral.map((v,i)=>['neutral-'+i,v])),...d.light,'font-family':'"'+d.font+'", sans-serif',...Object.fromEntries(d.alerts.light.flatMap(a=>[[a.k+'-bg',a.b],[a.k+'-fg',a.f]]))})+'\n'+block('[data-theme="dark"]',{...d.dark,...Object.fromEntries(d.alerts.dark.flatMap(a=>[[a.k+'-bg',a.b],[a.k+'-fg',a.f]]))})}function download(name,text,type){let u=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}async function copy(text,status='message'){try{await navigator.clipboard.writeText(text);$(status).textContent='Copied.'}catch{let t=$('output');t.value=text;t.select();$(status).textContent='Clipboard unavailable; selected text in export box for manual copying.'}}async function fontCheck(){let f=$('font').value;if(f==='system-ui'){$('fontStatus').textContent='Using system font.';return}$('fontStatus').textContent='Loading '+f+'…';try{let faces=await document.fonts.load('700 24px "'+f+'"');if($('font').value===f)$('fontStatus').textContent=faces.length?f+' loaded.':f+' web font unavailable; fallback used.'}catch{$('fontStatus').textContent='Font unavailable; fallback used.'}}$('font').onchange=()=>{render();fontCheck()};$('mode').onchange=render;$('reset').onclick=()=>{formula=defaults();overrides=presetOverrides(selected);core=base(selected);controls();formulaControls();render()};$('css').onclick=()=>download('inkpilot-tokens.css',cssText(),'text/css');$('json').onclick=()=>download('inkpilot-tokens.json',JSON.stringify(data(),null,2),'application/json');$('copy').onclick=()=>copy(cssText(),'copyMessage');$('share').onclick=()=>copy(location.href.split('#')[0]+'#'+encodeURIComponent(JSON.stringify({selected,core,formula,overrides,shell:$('shell').value,font:$('font').value,mode:$('mode').value})));$('shell').onchange=render;$('resetFormula').onclick=()=>{formula=defaults();formulaControls();render()};$('resetOverrides').onclick=()=>{overrides={light:{},dark:{}};render()};controls();formulaControls();overrideControls();render();fontCheck();</script></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>InkPilot Brand Playground</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&amp;family=Bricolage+Grotesque:wght@400..800&amp;family=DM+Sans:wght@400..800&amp;family=Figtree:wght@400..800&amp;family=IBM+Plex+Sans:wght@400..700&amp;family=Inter:wght@400..800&amp;family=Manrope:wght@400..800&amp;family=Montserrat:wght@400..800&amp;family=Outfit:wght@400..800&amp;family=Plus+Jakarta+Sans:wght@400..800&amp;family=Poppins:wght@400;500;600;700;800&amp;family=Public+Sans:wght@400..800&amp;family=Sora:wght@400..800&amp;family=Space+Grotesk:wght@400..700&amp;family=Urbanist:wght@400..800&amp;family=Work+Sans:wght@400..800&amp;display=swap"
+    />
+    <style>
+      /* Pilot Teal: the fixed InkPilot palette */
+      :root {
+        color-scheme: dark;
+        --font: "Inter";
+        --font-heading: "Inter";
+        --primary: #087464;
+        --accent: #22c5b5;
+        --ink: #0b0f10;
+        --white: #e8f1ef;
+        --mist: #f3f7f6;
+        --bg: #0b0f10;
+        --fg: #e8f1ef;
+        --surface: #1a2326;
+        --border: #3e4343;
+        --muted: #9ba2a1;
+        --canvas: #0b0f10;
+        --action: #22c5b5;
+        --hover: #3cd4c3;
+        --pressed: #065c50;
+        --on-action: #000000;
+        --on-hover: #000000;
+        --on-pressed: #ffffff;
+      }
+      .preview-light {
+        color-scheme: light;
+        --bg: #e8f1ef;
+        --fg: #0b0f10;
+        --surface: #f3f7f6;
+        --border: #b5bdbc;
+        --muted: #585e5e;
+        --canvas: #dfece9;
+        --action: #087464;
+        --hover: #006355;
+        --pressed: #005548;
+        --on-action: #ffffff;
+        --on-hover: #ffffff;
+        --on-pressed: #ffffff;
+        --success-bg: #cfe8db;
+        --success-fg: #0b5526;
+        --warning-bg: #e6e2d3;
+        --warning-fg: #713e03;
+        --error-bg: #e7d9d7;
+        --error-fg: #721414;
+        --info-bg: #d1e0ef;
+        --info-fg: #13337a;
+      }
+      .preview-dark {
+        color-scheme: dark;
+        --bg: #0b0f10;
+        --fg: #e8f1ef;
+        --surface: #1a2326;
+        --border: #3e4343;
+        --muted: #9ba2a1;
+        --canvas: #0b0f10;
+        --action: #22c5b5;
+        --hover: #3cd4c3;
+        --pressed: #065c50;
+        --on-action: #000000;
+        --on-hover: #000000;
+        --on-pressed: #ffffff;
+        --success-bg: #0d281a;
+        --success-fg: #7fcc9b;
+        --warning-bg: #2e210e;
+        --warning-fg: #eab476;
+        --error-bg: #2f1314;
+        --error-fg: #ec8888;
+        --info-bg: #0f1d35;
+        --info-fg: #87a9f4;
+      }
+
+      /* Base */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        position: relative;
+        min-height: 100vh;
+        margin: 0;
+        background: var(--canvas);
+        color: var(--fg);
+        font:
+          14px/1.4 var(--font),
+          system-ui,
+          sans-serif;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      h1,
+      h2,
+      h3,
+      .brand {
+        font-family: var(--font-heading), system-ui, sans-serif;
+      }
+      h2 {
+        margin: 0 0 14px;
+        font-size: 18px;
+      }
+      h3 {
+        margin: 20px 0 10px;
+        font-size: 15px;
+      }
+      a {
+        color: var(--action);
+      }
+      button,
+      select,
+      input,
+      textarea {
+        font: inherit;
+      }
+      button,
+      select,
+      textarea,
+      input:not([type="color"], [type="range"], [type="checkbox"], [type="radio"], [type="file"]) {
+        max-width: 100%;
+        padding: 10px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        color: var(--fg);
+      }
+      button {
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      :focus-visible {
+        outline: 3px solid var(--action);
+        outline-offset: 3px;
+      }
+      input[type="range"],
+      input[type="checkbox"],
+      input[type="radio"] {
+        accent-color: var(--action);
+      }
+      label {
+        display: block;
+        margin: 10px 0 5px;
+      }
+      details {
+        margin: 16px 0;
+        border-top: 1px solid var(--border);
+        padding-top: 12px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      td,
+      th {
+        padding: 9px 5px;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+      }
+
+      /* Layout */
+      header {
+        position: relative;
+        padding: 24px 110px 24px max(20px, calc((100vw - 1400px) / 2));
+        border-bottom: 1px solid var(--border);
+      }
+      header h1 {
+        margin: 0;
+        font-size: 24px;
+      }
+      header p {
+        margin: 6px 0;
+        color: var(--muted);
+      }
+      .buildVersion {
+        position: absolute;
+        top: 24px;
+        right: 24px;
+        padding: 5px 9px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--surface);
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        max-width: 1440px;
+        margin: auto;
+        padding: 20px 20px min(300px, 30vw);
+      }
+      .panel {
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px;
+        background: var(--bg);
+        background: color-mix(in srgb, var(--bg) 80%, transparent);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+      }
+      .panel {
+        margin-bottom: 14px;
+      }
+      .previews {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 9px;
+      }
+      .spread {
+        justify-content: space-between;
+      }
+      .scroll {
+        overflow: auto;
+      }
+      .note {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      /* Download and copy buttons need JavaScript */
+      html:not(.js) .needs-js {
+        display: none;
+      }
+
+      /* Contrast audit and export */
+      #output {
+        display: block;
+        width: 100%;
+        height: 130px;
+        margin-top: 12px;
+        font: 12px monospace;
+      }
+      .pass,
+      .fail {
+        color: var(--fg);
+      }
+      .fail {
+        font-weight: bold;
+      }
+
+      /* Palette */
+      .swatches {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+        gap: 9px;
+      }
+      .swatch i {
+        display: block;
+        height: 48px;
+        margin-bottom: 5px;
+        border: 1px solid #8885;
+        border-radius: 7px;
+      }
+      .swatch small {
+        display: block;
+        color: var(--muted);
+      }
+      .swatch-primary {
+        background: var(--primary);
+      }
+      .swatch-accent {
+        background: var(--accent);
+      }
+      .swatch-ink {
+        background: var(--ink);
+      }
+      .swatch-white {
+        background: var(--white);
+      }
+      .swatch-mist {
+        background: var(--mist);
+      }
+
+      /* Typography: the checked radios set the page fonts, no JavaScript needed */
+      .fonts {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+        gap: 12px;
+      }
+      .font {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 14px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--surface);
+      }
+      .font:has(:checked) {
+        border-color: var(--action);
+        box-shadow: 0 0 0 1px var(--action);
+      }
+      .font strong {
+        font-size: 22px;
+        line-height: 1.2;
+      }
+      .font p {
+        margin: 0;
+      }
+      .font small {
+        color: var(--muted);
+      }
+      .font .row {
+        margin-top: auto;
+        padding-top: 6px;
+        gap: 14px;
+      }
+      .font .check {
+        cursor: pointer;
+      }
+      .sample-inter {
+        font-family: "Inter", sans-serif;
+      }
+      :root:has(#heading-inter:checked) {
+        --font-heading: "Inter";
+      }
+      :root:has(#body-inter:checked) {
+        --font: "Inter";
+      }
+      .sample-spacegrotesk {
+        font-family: "Space Grotesk", sans-serif;
+      }
+      :root:has(#heading-spacegrotesk:checked) {
+        --font-heading: "Space Grotesk";
+      }
+      :root:has(#body-spacegrotesk:checked) {
+        --font: "Space Grotesk";
+      }
+      .sample-montserrat {
+        font-family: "Montserrat", sans-serif;
+      }
+      :root:has(#heading-montserrat:checked) {
+        --font-heading: "Montserrat";
+      }
+      :root:has(#body-montserrat:checked) {
+        --font: "Montserrat";
+      }
+      .sample-manrope {
+        font-family: "Manrope", sans-serif;
+      }
+      :root:has(#heading-manrope:checked) {
+        --font-heading: "Manrope";
+      }
+      :root:has(#body-manrope:checked) {
+        --font: "Manrope";
+      }
+      .sample-plusjakartasans {
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+      :root:has(#heading-plusjakartasans:checked) {
+        --font-heading: "Plus Jakarta Sans";
+      }
+      :root:has(#body-plusjakartasans:checked) {
+        --font: "Plus Jakarta Sans";
+      }
+      .sample-sora {
+        font-family: "Sora", sans-serif;
+      }
+      :root:has(#heading-sora:checked) {
+        --font-heading: "Sora";
+      }
+      :root:has(#body-sora:checked) {
+        --font: "Sora";
+      }
+      .sample-outfit {
+        font-family: "Outfit", sans-serif;
+      }
+      :root:has(#heading-outfit:checked) {
+        --font-heading: "Outfit";
+      }
+      :root:has(#body-outfit:checked) {
+        --font: "Outfit";
+      }
+      .sample-urbanist {
+        font-family: "Urbanist", sans-serif;
+      }
+      :root:has(#heading-urbanist:checked) {
+        --font-heading: "Urbanist";
+      }
+      :root:has(#body-urbanist:checked) {
+        --font: "Urbanist";
+      }
+      .sample-bricolagegrotesque {
+        font-family: "Bricolage Grotesque", sans-serif;
+      }
+      :root:has(#heading-bricolagegrotesque:checked) {
+        --font-heading: "Bricolage Grotesque";
+      }
+      :root:has(#body-bricolagegrotesque:checked) {
+        --font: "Bricolage Grotesque";
+      }
+      .sample-archivo {
+        font-family: "Archivo", sans-serif;
+      }
+      :root:has(#heading-archivo:checked) {
+        --font-heading: "Archivo";
+      }
+      :root:has(#body-archivo:checked) {
+        --font: "Archivo";
+      }
+      .sample-dmsans {
+        font-family: "DM Sans", sans-serif;
+      }
+      :root:has(#heading-dmsans:checked) {
+        --font-heading: "DM Sans";
+      }
+      :root:has(#body-dmsans:checked) {
+        --font: "DM Sans";
+      }
+      .sample-figtree {
+        font-family: "Figtree", sans-serif;
+      }
+      :root:has(#heading-figtree:checked) {
+        --font-heading: "Figtree";
+      }
+      :root:has(#body-figtree:checked) {
+        --font: "Figtree";
+      }
+      .sample-poppins {
+        font-family: "Poppins", sans-serif;
+      }
+      :root:has(#heading-poppins:checked) {
+        --font-heading: "Poppins";
+      }
+      :root:has(#body-poppins:checked) {
+        --font: "Poppins";
+      }
+      .sample-worksans {
+        font-family: "Work Sans", sans-serif;
+      }
+      :root:has(#heading-worksans:checked) {
+        --font-heading: "Work Sans";
+      }
+      :root:has(#body-worksans:checked) {
+        --font: "Work Sans";
+      }
+      .sample-ibmplexsans {
+        font-family: "IBM Plex Sans", sans-serif;
+      }
+      :root:has(#heading-ibmplexsans:checked) {
+        --font-heading: "IBM Plex Sans";
+      }
+      :root:has(#body-ibmplexsans:checked) {
+        --font: "IBM Plex Sans";
+      }
+      .sample-publicsans {
+        font-family: "Public Sans", sans-serif;
+      }
+      :root:has(#heading-publicsans:checked) {
+        --font-heading: "Public Sans";
+      }
+      :root:has(#body-publicsans:checked) {
+        --font: "Public Sans";
+      }
+
+      /* Preview cards */
+      .preview {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        padding: 24px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: var(--bg);
+        color: var(--fg);
+        transition:
+          background 0.25s,
+          color 0.25s;
+      }
+      .preview-light {
+        background:
+          radial-gradient(
+            90% 420px at 25% -60px,
+            color-mix(in srgb, var(--action) 9%, transparent),
+            transparent
+          ),
+          var(--bg);
+      }
+      .preview-dark {
+        background:
+          radial-gradient(
+            90% 460px at 25% -60px,
+            color-mix(in srgb, var(--action) 20%, transparent),
+            transparent
+          ),
+          radial-gradient(
+            80% 420px at 100% 100%,
+            color-mix(in srgb, var(--action) 14%, transparent),
+            transparent
+          ),
+          var(--bg);
+      }
+      .preview h1 {
+        margin: 25px 0 12px;
+        font-size: clamp(30px, 4vw, 49px);
+        line-height: 1.06;
+        letter-spacing: -0.04em;
+      }
+      .preview p {
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      .brand {
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -1px;
+      }
+      .accent {
+        color: var(--action);
+      }
+      .surface {
+        margin-top: 16px;
+        padding: 16px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--surface);
+      }
+      .primary {
+        border-color: transparent;
+        background: var(--action);
+        color: var(--on-action);
+        font-weight: 700;
+        transition:
+          background 0.18s,
+          transform 0.15s;
+      }
+      .primary:hover:not(:disabled),
+      .primary.hover {
+        background: var(--hover);
+        color: var(--on-hover);
+      }
+      .primary:active:not(:disabled),
+      .primary.pressed {
+        background: var(--pressed);
+        color: var(--on-pressed);
+        transform: scale(0.97);
+      }
+      .preview-dark .primary:not(:disabled) {
+        box-shadow: 0 4px 22px -6px color-mix(in srgb, var(--action) 60%, transparent);
+      }
+      .secondary:hover {
+        border-color: var(--action);
+      }
+      .chip {
+        display: inline-block;
+        padding: 4px 10px;
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        background: var(--surface);
+      }
+      .tab[aria-selected="true"] {
+        border-bottom: 3px solid var(--action);
+      }
+
+      /* Form fields: label above, control full width */
+      .fields {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 12px;
+      }
+      .field {
+        display: grid;
+        align-content: start;
+        gap: 5px;
+        margin: 0;
+        font-weight: 500;
+      }
+      .field input,
+      .field select,
+      .field textarea {
+        width: 100%;
+        font-weight: 400;
+      }
+      .field.wide {
+        grid-column: 1/-1;
+      }
+      .preview .surface .field :is(select, textarea, input:not([type="color"], [type="file"])) {
+        background: var(--bg);
+      }
+      .field textarea {
+        height: 70px;
+        resize: vertical;
+      }
+      .field input[type="color"] {
+        height: 41px;
+        padding: 4px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--bg);
+        cursor: pointer;
+      }
+      .field [aria-invalid="true"] {
+        border-color: #dc2626 !important;
+      }
+      .field small {
+        color: var(--muted);
+        font-weight: 400;
+      }
+      .checks {
+        display: grid;
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .check {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+      }
+      .lpi {
+        width: 100%;
+      }
+      .switch {
+        position: relative;
+        flex: none;
+        width: 42px;
+        height: 24px;
+        margin: 0;
+        border-radius: 20px;
+        appearance: none;
+        background: var(--border);
+        cursor: pointer;
+      }
+      .switch:checked {
+        background: var(--action);
+      }
+      .switch::before {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--on-action);
+        transition: transform 0.2s;
+      }
+      .switch:checked::before {
+        transform: translateX(18px);
+      }
+
+      /* Feedback */
+      .track {
+        height: 9px;
+        margin: 12px 0;
+        overflow: hidden;
+        border-radius: 9px;
+        background: var(--border);
+      }
+      .bar {
+        width: 0;
+        height: 100%;
+        background: var(--action);
+        transition: width 0.15s linear;
+      }
+      .alert {
+        margin: 8px 0;
+        padding: 11px 12px;
+        border-left: 4px solid currentColor;
+        border-radius: 8px;
+        animation: appear 0.25s ease;
+      }
+      .alert small {
+        display: block;
+        margin-top: 3px;
+      }
+      .alert-success {
+        background: var(--success-bg);
+        color: var(--success-fg);
+      }
+      .alert-warning {
+        background: var(--warning-bg);
+        color: var(--warning-fg);
+      }
+      .alert-error {
+        background: var(--error-bg);
+        color: var(--error-fg);
+      }
+      .alert-info {
+        background: var(--info-bg);
+        color: var(--info-fg);
+      }
+      .toast {
+        background: var(--surface);
+        color: var(--fg);
+      }
+      .spinner {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border: 2px solid currentColor;
+        border-right-color: transparent;
+        border-radius: 50%;
+        vertical-align: middle;
+        animation: spin 0.7s linear infinite;
+      }
+      .skeleton {
+        height: 12px;
+        margin-top: 12px;
+        border-radius: 8px;
+        background: var(--border);
+        animation: pulse 1.4s infinite alternate;
+      }
+      .skeleton.short {
+        width: 65%;
+        margin-top: 8px;
+      }
+      dialog {
+        max-width: 90%;
+        padding: 20px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--bg);
+        color: var(--fg);
+      }
+      dialog::backdrop {
+        background: #0008;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes appear {
+        from {
+          opacity: 0;
+          transform: translateY(5px);
+        }
+      }
+      @keyframes pulse {
+        to {
+          opacity: 0.4;
+        }
+      }
+
+      /* Brand backdrop: glows and halftone follow the palette and theme */
+      .sprite {
+        position: absolute;
+        width: 0;
+        height: 0;
+        color: var(--action);
+      }
+      .backdrop {
+        --glow: 26%;
+        --dots: 0.85;
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        overflow: hidden;
+        pointer-events: none;
+        color: var(--action);
+        background:
+          radial-gradient(
+            60% 45% at 38% -8%,
+            color-mix(in srgb, var(--action) var(--glow), transparent),
+            transparent 70%
+          ),
+          radial-gradient(
+            45% 50% at 104% 30%,
+            color-mix(in srgb, var(--action) calc(var(--glow) * 0.5), transparent),
+            transparent 70%
+          ),
+          radial-gradient(
+            55% 42% at 88% 108%,
+            color-mix(in srgb, var(--action) calc(var(--glow) * 1.5), transparent),
+            transparent 72%
+          );
+      }
+      .corner,
+      .wave,
+      .previewDots {
+        position: absolute;
+        right: 0;
+      }
+      .corner {
+        top: 0;
+        width: min(300px, 45vw);
+        opacity: calc(var(--dots) * 0.7);
+      }
+      .wave {
+        bottom: 0;
+        width: max(520px, min(1000px, 68vw));
+        opacity: var(--dots);
+      }
+      /* Same box as the wave but anchored to the page end, so the two line up in the open space there */
+      .pageEnd {
+        position: absolute;
+        inset: auto 0 0;
+        z-index: -1;
+        height: 420px;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .pageEnd .wave {
+        opacity: 0.85;
+      }
+      .previewDots {
+        top: 0;
+        z-index: -1;
+        width: 190px;
+        color: var(--action);
+        opacity: 0.16;
+      }
+      .preview-dark .previewDots {
+        opacity: 0.4;
+      }
+
+      @media (max-width: 650px) {
+        main {
+          padding: 10px 10px min(300px, 30vw);
+        }
+        .previews {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .preview {
+          padding: 16px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true">
+      <svg class="corner" viewBox="0 0 300 220"><use href="#halftoneCorner" /></svg
+      ><svg class="wave" viewBox="0 0 1000 420"><use href="#halftoneWave" /></svg>
+    </div>
+    <div class="pageEnd" aria-hidden="true">
+      <svg class="wave" viewBox="0 0 1000 420"><use href="#horizon" /></svg>
+    </div>
+
+    <header>
+      <h1>InkPilot / Brand Playground</h1>
+      <p>01 — Colour palette · Typography and logo provisional</p>
+      <span class="buildVersion" title="Playground release version">v1.0.6</span>
+    </header>
+
+    <main>
+      <section>
+        <div class="panel">
+          <h2 id="paletteName">Pilot Teal / colour tokens</h2>
+          <div class="swatches">
+            <div class="swatch">
+              <i class="swatch-primary"></i><strong>primary</strong><small>#087464</small>
+            </div>
+            <div class="swatch">
+              <i class="swatch-accent"></i><strong>accent</strong><small>#22C5B5</small>
+            </div>
+            <div class="swatch"><i class="swatch-ink"></i><strong>ink</strong><small>#0B0F10</small></div>
+            <div class="swatch"><i class="swatch-white"></i><strong>white</strong><small>#E8F1EF</small></div>
+            <div class="swatch"><i class="swatch-mist"></i><strong>mist</strong><small>#F3F7F6</small></div>
+          </div>
+          <p class="note">
+            Five core brand colours. Accent, hover and pressed shades are generated in OKLCH from the primary
+            hue, with chroma reduced when needed to fit sRGB. Functional colours remain fixed.
+          </p>
+        </div>
+
+        <div class="panel">
+          <h2>Typography / free for commercial use</h2>
+          <p class="note">
+            Pick one font for headings and one for body text to try them on this page. All 16 use the SIL Open
+            Font License 1.1: free for commercial websites, products, print and logos, with no credit
+            required. You may not sell the font files by themselves, and if you host the files yourself, keep
+            the licence file with them.
+          </p>
+          <div class="fonts">
+            <div class="font">
+              <div class="sample-inter">
+                <strong>Inter</strong>
+                <p>Artwork to print, 1234567890</p>
+              </div>
+              <small
+                >Neutral and very readable ·
+                <a
+                  href="https://github.com/google/fonts/blob/main/ofl/inter/OFL.txt"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Inter licence"
+                  >Licence</a
+                ></small
+              >
+              <div class="row">
+                <label class="check"
+                  ><input
+                    type="radio"
+                    name="heading-font"
+                    id="heading-inter"
+                    value="Inter"
+                    aria-label="Use Inter for headings"
+                    checked
+                  />
+                  Headings</label
+                ><label class="check"
+                  ><input
+                    type="radio"
+                    name="body-font"
+                    id="body-inter"
+                    value="Inter"
+                    aria-label="Use Inter for body text"
+                    checked
+                  />
+                  Body</label
+                >
+              </div>
+            </div>
+            <div class="font">
+              <div class="sample-spacegrotesk">
+                <strong>Space Grotesk</strong>
+                <p>Artwork to print, 1234567890</p>
+              </div>
+              <small
+                >Technical, distinctive headings ·
+                <a
+                  href="https://github.com/google/fonts/blob/main/ofl/spacegrotesk/OFL.txt"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Space Grotesk licence"
+                  >Licence</a
+                ></small
+              >
+              <div class="row">
+                <label class="check"
+                  ><input
+                    type="radio"
+                    name="heading-font"
+                    id="heading-spacegrotesk"
+                    value="Space Grotesk"
+                    aria-label="Use Space Grotesk for headings"
+                  />
+                  Headings</label
+                ><label class="check"
+                  ><input
+                    type="radio"
+                    name="body-font"
+                    id="body-spacegrotesk"
+                    value="Space Grotesk"
+                    aria-label="Use Space Grotesk for body text"
+                  />
+                  Body</label
+                >
+              </div>
+            </div>
+            <div class="font">
+              <div class="sample-montserrat">
+                <strong>Montserrat</strong>
+                <p>Artwork to print, 1234567890</p>
+              </div>
+              <small
+                >Wide, bold headlines ·
+                <a
+                  href="https://github.com/google/fonts/blob/main/ofl/montserrat/OFL.txt"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Montserrat licence"
+                  >Licence</a
+                ></small
+              >
+              <div class="row">
+                <label class="check"
+                  ><input
+                    type="radio"
+                    name="heading-font"
+                    id="heading-montserrat"
+                    value="Montserrat"
+                    aria-label="Use Montserrat for headings"
+                  />
+                  Headings</label
+                ><label class="check"
+                  ><input
+                    type="radio"
+                    name="body-font"
+                    id="body-montserrat"
+                    value="Montserrat"
+                    aria-label="Use Montserrat for body text"
+                  />
+                  Body</label
+                >
+              </div>
+            </div>
+            <div class="font">
+              <div class="sample-manrope">
+                <strong>Manrope</strong>
+                <p>Artwork to print, 1234567890</p>
+              </div>
+              <small
+                >Clean and modern ·
+                <a
+                  href="https://github.com/google/fonts/blob/main/ofl/manrope/OFL.txt"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Manrope licence"
+                  >Licence</a
+                ></small
+              >
+              <div class="row">
+                <label class="check"
+                  ><input
+                    type="radio"
+                    name="heading-font"
+                    id="heading-manrope"
+                    value="Manrope"
+                    aria-label="Use Manrope for headings"
+                  />
+                  Headings</label
+                ><label class="check"
+                  ><input
+                    type="radio"
+                    name="body-font"
+                    id="body-manrope"
+                    value="Manrope"
+                    aria-label="Use Manrope for body text"
+                  />
+                  Body</label
+                >
+              </div>
+            </div>
+            <div class="font">
+              <div class="sample-plusjakartasans">
+                <strong>Plus Jakarta Sans</strong>
+                <p>Artwork to print, 1234567890</p>
+              </div>
+              <small
+                >Friendly product look ·
+                <a
+                  href="https://github.com/google/fonts/blob/main/ofl/plusjakartasans/OFL.txt"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Plus Jakarta Sans licence"
+                  >Licence</a
+                ></small
+              >
+              <div class="row">
+                <label class="check"
+                  ><input
+                    type="radio"
+                    name="heading-font"
+                    id="heading-plusjakartasans"
+                    value="Plus Jakarta Sans"
+                    aria-label="Use Plus Jakarta Sans for headings"
+                  />
+                  Headings</label
+                ><label class="check"
+                  ><input
+                    type="radio"
+                    name="body-font"
+                    id="body-plusjakartasans"
+                    value="Plus Jakarta Sans"
+                    aria-label="Use Plus Jakarta Sans for body text"
+                  />
+                  Body</label
+                >
+              </div>
+            </div>
+            <div class="font">
+              <div class="sample-sora">
+                <strong>Sora</strong>
+                <p>Artwork to print, 1234567890</p>
+              </div>
+              <small
+                >Wide, tech-style headings ·
+                <a
+                  href="https://github.com/google/fonts/blob/main/ofl/sora/OFL.txt"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Sora licence"
+                  >Licence</a
+                ></small
+              >
+              <div class="row">
+                <label class="check"
+                  ><input
+                    type="radio"
+                    name="heading-font"
+                    id="heading-sora"
+                    value="Sora"
+                    aria-label="Use Sora for headings"
+                  />
+                  Headings</label
+                ><label class="check"
+                  ><input
+                    type="radio"
+                    name="body-font"
+                    id="body-sora"
+                    value="Sora"
+                    aria-label="Use Sora for body text"
+                  />
+                  Body</label
+                >
+              </div>
+            </div>
+            <div class="font">
+              <div class="sample-outfit">
+                <strong>Outfit</strong>
+                <p>Artwork to print, 1234567890</p>
+              </div>
+              <small
+                >Geometric and simple ·
+                <a
+                  href="https://github.com/google/fonts/blob/main/ofl/outfit/OFL.txt"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Outfit licence"
+                  >Licence</a
+                ></small
+              >
+              <div class="row">
+                <label class="check"
+                  ><input
+                    type="radio"
+                    name="heading-font"
+                    id="heading-outfit"
+                    value="Outfit"
+                    aria-label="Use Outfit for headings"
+                  />
+                  Headings</label
+                ><label class="check"
+                  ><input
+                    type="radio"
+                    name="body-font"
+                    id="body-outfit"
+                    value="Outfit"
+                    aria-label="Use Outfit for body text"
+                  />
+                  Body</label
+                >
+              </div>
+            </div>
+            <div class="font">
+              <div class="sample-urbanist">
+                <strong>Urbanist</strong>
+                <p>Artwork to print, 1234567890</p>
+              </div>
+              <small
+                >Light, geometric ·
+                <a
+                  href="https://github.com/google/fonts/blob/main/ofl/urbanist/OFL.txt"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Urbanist licence"
+                  >Licence</a
+                ></small
+              >
+              <div class="row">
+                <label class="check"
+                  ><input
+                    type="radio"
+                    name="heading-font"
+                    id="heading-urbanist"
+                    value="Urbanist"
+                    aria-label="Use Urbanist for headings"
+                  />
+                  Headings</label
+                ><label class="check"
+                  ><input
+                    type="radio"
+                    name="body-font"
+                    id="body-urbanist"
+                    value="Urbanist"
+                    aria-label="Use Urbanist for body text"
+                  />
+                  Body</label
+                >
+              </div>
+            </div>
+            <div class="font">
+              <div class="sample-bricolagegrotesque">
+                <strong>Bricolage Grotesque</strong>
+                <p>Artwork to print, 1234567890</p>
+              </div>
+              <small
+                >Headings with character ·
+                <a
+                  href="https://github.com/google/fonts/blob/main/ofl/bricolagegrotesque/OFL.txt"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Bricolage Grotesque licence"
+                  >Licence</a
+                ></small
+              >
+              <div class="row">
+                <label class="check"
+                  ><input
+                    type="radio"
+                    name="heading-font"
+                    id="heading-bricolagegrotesque"
+                    value="Bricolage Grotesque"
+                    aria-label="Use Bricolage Grotesque for headings"
+                  />
+                  Headings</label
+                ><label class="check"
+                  ><input
+                    type="radio"
+                    name="body-font"
+                    id="body-bricolagegrotesque"
+                    value="Bricolage Grotesque"
+                    aria-label="Use Bricolage Grotesque for body text"
+                  />
+                  Body</label
+                >
+              </div>
+            </div>
+            <div class="font">
+              <div class="sample-archivo">
+                <strong>Archivo</strong>
+                <p>Artwork to print, 1234567890</p>
+              </div>
+              <small
+                >Strong, print-style headings ·
+                <a
+                  href="https://github.com/google/fonts/blob/main/ofl/archivo/OFL.txt"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Archivo licence"
+                  >Licence</a
+                ></small
+              >
+              <div class="row">
+                <label class="check"
+                  ><input
+                    type="radio"
+                    name="heading-font"
+                    id="heading-archivo"
+                    value="Archivo"
+                    aria-label="Use Archivo for headings"
+                  />
+                  Headings</label
+                ><label class="check"
+                  ><input
+                    type="radio"
+                    name="body-font"
+                    id="body-archivo"
+                    value="Archivo"
+                    aria-label="Use Archivo for body text"
+                  />
+                  Body</label
+                >
+              </div>
+            </div>
+            <div class="font">
+              <div class="sample-dmsans">
+                <strong>DM Sans</strong>
+                <p>Artwork to print, 1234567890</p>
+              </div>
+              <small
+                >Soft, compact interface text ·
+                <a
+                  href="https://github.com/google/fonts/blob/main/ofl/dmsans/OFL.txt"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="DM Sans licence"
+                  >Licence</a
+                ></small
+              >
+              <div class="row">
+                <label class="check"
+                  ><input
+                    type="radio"
+                    name="heading-font"
+                    id="heading-dmsans"
+                    value="DM Sans"
+                    aria-label="Use DM Sans for headings"
+                  />
+                  Headings</label
+                ><label class="check"
+                  ><input
+                    type="radio"
+                    name="body-font"
+                    id="body-dmsans"
+                    value="DM Sans"
+                    aria-label="Use DM Sans for body text"
+                  />
+                  Body</label
+                >
+              </div>
+            </div>
+            <div class="font">
+              <div class="sample-figtree">
+                <strong>Figtree</strong>
+                <p>Artwork to print, 1234567890</p>
+              </div>
+              <small
+                >Friendly and clear ·
+                <a
+                  href="https://github.com/google/fonts/blob/main/ofl/figtree/OFL.txt"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Figtree licence"
+                  >Licence</a
+                ></small
+              >
+              <div class="row">
+                <label class="check"
+                  ><input
+                    type="radio"
+                    name="heading-font"
+                    id="heading-figtree"
+                    value="Figtree"
+                    aria-label="Use Figtree for headings"
+                  />
+                  Headings</label
+                ><label class="check"
+                  ><input
+                    type="radio"
+                    name="body-font"
+                    id="body-figtree"
+                    value="Figtree"
+                    aria-label="Use Figtree for body text"
+                  />
+                  Body</label
+                >
+              </div>
+            </div>
+            <div class="font">
+              <div class="sample-poppins">
+                <strong>Poppins</strong>
+                <p>Artwork to print, 1234567890</p>
+              </div>
+              <small
+                >Round and geometric ·
+                <a
+                  href="https://github.com/google/fonts/blob/main/ofl/poppins/OFL.txt"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Poppins licence"
+                  >Licence</a
+                ></small
+              >
+              <div class="row">
+                <label class="check"
+                  ><input
+                    type="radio"
+                    name="heading-font"
+                    id="heading-poppins"
+                    value="Poppins"
+                    aria-label="Use Poppins for headings"
+                  />
+                  Headings</label
+                ><label class="check"
+                  ><input
+                    type="radio"
+                    name="body-font"
+                    id="body-poppins"
+                    value="Poppins"
+                    aria-label="Use Poppins for body text"
+                  />
+                  Body</label
+                >
+              </div>
+            </div>
+            <div class="font">
+              <div class="sample-worksans">
+                <strong>Work Sans</strong>
+                <p>Artwork to print, 1234567890</p>
+              </div>
+              <small
+                >Comfortable body text ·
+                <a
+                  href="https://github.com/google/fonts/blob/main/ofl/worksans/OFL.txt"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Work Sans licence"
+                  >Licence</a
+                ></small
+              >
+              <div class="row">
+                <label class="check"
+                  ><input
+                    type="radio"
+                    name="heading-font"
+                    id="heading-worksans"
+                    value="Work Sans"
+                    aria-label="Use Work Sans for headings"
+                  />
+                  Headings</label
+                ><label class="check"
+                  ><input
+                    type="radio"
+                    name="body-font"
+                    id="body-worksans"
+                    value="Work Sans"
+                    aria-label="Use Work Sans for body text"
+                  />
+                  Body</label
+                >
+              </div>
+            </div>
+            <div class="font">
+              <div class="sample-ibmplexsans">
+                <strong>IBM Plex Sans</strong>
+                <p>Artwork to print, 1234567890</p>
+              </div>
+              <small
+                >Engineered, technical ·
+                <a
+                  href="https://github.com/google/fonts/blob/main/ofl/ibmplexsans/OFL.txt"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="IBM Plex Sans licence"
+                  >Licence</a
+                ></small
+              >
+              <div class="row">
+                <label class="check"
+                  ><input
+                    type="radio"
+                    name="heading-font"
+                    id="heading-ibmplexsans"
+                    value="IBM Plex Sans"
+                    aria-label="Use IBM Plex Sans for headings"
+                  />
+                  Headings</label
+                ><label class="check"
+                  ><input
+                    type="radio"
+                    name="body-font"
+                    id="body-ibmplexsans"
+                    value="IBM Plex Sans"
+                    aria-label="Use IBM Plex Sans for body text"
+                  />
+                  Body</label
+                >
+              </div>
+            </div>
+            <div class="font">
+              <div class="sample-publicsans">
+                <strong>Public Sans</strong>
+                <p>Artwork to print, 1234567890</p>
+              </div>
+              <small
+                >Plain and neutral ·
+                <a
+                  href="https://github.com/google/fonts/blob/main/ofl/publicsans/OFL.txt"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Public Sans licence"
+                  >Licence</a
+                ></small
+              >
+              <div class="row">
+                <label class="check"
+                  ><input
+                    type="radio"
+                    name="heading-font"
+                    id="heading-publicsans"
+                    value="Public Sans"
+                    aria-label="Use Public Sans for headings"
+                  />
+                  Headings</label
+                ><label class="check"
+                  ><input
+                    type="radio"
+                    name="body-font"
+                    id="body-publicsans"
+                    value="Public Sans"
+                    aria-label="Use Public Sans for body text"
+                  />
+                  Body</label
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="previews" class="previews">
+          <!-- Light theme preview -->
+          <article class="preview preview-light">
+            <svg class="previewDots" viewBox="0 0 300 220" aria-hidden="true">
+              <use href="#halftoneCorner" />
+            </svg>
+            <div class="row spread">
+              <span class="brand">Ink<span class="accent">Pilot</span></span
+              ><small class="chip">Light theme</small>
+            </div>
+            <h1>Press-ready separations.<br /><span class="accent">Without the hours.</span></h1>
+            <p>Registered films for every ink: vector, halftone or continuous tone, from one upload.</p>
+            <div class="row">
+              <button type="button" class="primary run">Try a free sample</button
+              ><button type="button" class="secondary processToggle">See the process</button>
+            </div>
+            <p class="process" hidden>Upload → Separate → Download</p>
+
+            <div class="surface">
+              <h2>Separation settings</h2>
+              <div class="fields">
+                <label class="field wide">Project name <input type="text" placeholder="My artwork" /></label>
+                <label class="field wide">Artwork (local demo) <input type="file" accept="image/*" /></label>
+              </div>
+              <div class="checks">
+                <label class="check"><input type="checkbox" class="toggle" checked /> Enable halftone</label>
+              </div>
+              <p>Lines per inch: <output class="lpiValue">47</output></p>
+              <input class="lpi" type="range" min="20" max="85" value="47" aria-label="Lines per inch" />
+              <div
+                class="track"
+                role="progressbar"
+                aria-label="Processing"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <div class="bar"></div>
+              </div>
+              <div class="status" aria-live="polite">Ready to process</div>
+            </div>
+
+            <div class="surface">
+              <h2>Form controls</h2>
+              <div class="fields">
+                <label class="field">Email <input type="email" placeholder="name@example.com" /></label>
+                <label class="field">Password <input type="password" placeholder="Password" /></label>
+                <label class="field">Search <input type="search" placeholder="Search projects" /></label>
+                <label class="field"
+                  >Number of colours <input type="number" min="1" max="16" value="6"
+                /></label>
+                <label class="field"
+                  >Output method
+                  <select>
+                    <option>Halftone</option>
+                    <option>Vector</option>
+                    <option>Continuous tone</option>
+                  </select></label
+                >
+                <label class="field">Ink colour <input type="color" value="#087464" /></label>
+                <label class="field">Delivery date <input type="date" /></label>
+                <label class="field">Print time <input type="time" /></label>
+                <label class="field">Website <input type="url" placeholder="https://example.com" /></label>
+                <label class="field">Phone <input type="tel" placeholder="+91" /></label>
+                <label class="field wide">Notes <textarea placeholder="Production notes"></textarea></label>
+                <label class="field">Disabled field <input type="text" disabled value="Unavailable" /></label>
+                <label class="field">Read-only field <input type="text" readonly value="IP-001" /></label>
+                <label class="field wide"
+                  >Invalid field <input type="text" aria-invalid="true" value="Invalid value" />
+                  <small>Please enter a valid value.</small></label
+                >
+              </div>
+              <div class="checks">
+                <label class="check"><input type="checkbox" checked /> Include underbase</label>
+                <label class="check"
+                  ><input type="radio" name="quality-light" checked /> Standard quality</label
+                >
+                <label class="check"><input type="radio" name="quality-light" /> High quality</label>
+                <label class="check"><input type="checkbox" class="switch" checked /> Auto processing</label>
+              </div>
+            </div>
+
+            <div class="surface">
+              <h2>Navigation and data</h2>
+              <p><a href="#paletteName">Home</a> / Projects / Artwork</p>
+              <div class="row" role="tablist">
+                <button type="button" class="secondary tab" role="tab" aria-selected="true">Overview</button
+                ><button type="button" class="secondary tab" role="tab" aria-selected="false">Layers</button>
+              </div>
+              <p class="tabContent">Artwork overview</p>
+              <div class="row">
+                <span class="chip">Halftone</span><span class="chip">6 colours</span
+                ><span class="chip">Draft</span>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Layer</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Underbase</td>
+                    <td>Ready</td>
+                  </tr>
+                  <tr>
+                    <td>Colour 1</td>
+                    <td>Queued</td>
+                  </tr>
+                </tbody>
+              </table>
+              <details>
+                <summary>Advanced settings</summary>
+                <p>Additional production settings.</p>
+              </details>
+              <div class="row">
+                <button type="button" class="secondary modalOpen">Open dialog</button
+                ><button type="button" class="secondary toastOpen">Show toast</button
+                ><button type="button" class="secondary" title="Example tooltip">Tooltip</button>
+              </div>
+              <dialog>
+                <h2>Confirm processing</h2>
+                <p>Start this local demonstration?</p>
+                <form method="dialog" class="row">
+                  <button class="primary">Confirm</button><button class="secondary">Cancel</button>
+                </form>
+              </dialog>
+              <div class="toastSlot" aria-live="polite"></div>
+              <h3>Loading states</h3>
+              <div><span class="spinner"></span> Loading preview</div>
+              <div class="skeleton"></div>
+              <div class="skeleton short"></div>
+            </div>
+
+            <h3>Button states</h3>
+            <div class="row">
+              <button type="button" class="primary">Default</button
+              ><button type="button" class="primary hover">Hover</button
+              ><button type="button" class="primary pressed">Pressed</button
+              ><button type="button" class="primary" disabled>Disabled</button>
+            </div>
+
+            <h3>Notifications</h3>
+            <div class="alert alert-success">
+              <strong>✓ Processing complete</strong><small>Your layers are ready to download.</small>
+            </div>
+            <div class="alert alert-warning">
+              <strong>⚠ Low resolution</strong><small>Higher DPI is recommended.</small>
+            </div>
+            <div class="alert alert-error">
+              <strong>× Processing failed</strong><small>Please try again.</small>
+            </div>
+            <div class="alert alert-info">
+              <strong>ⓘ Artwork queued</strong><small>Your job is waiting to start.</small>
+            </div>
+          </article>
+
+          <!-- Dark theme preview -->
+          <article class="preview preview-dark">
+            <svg class="previewDots" viewBox="0 0 300 220" aria-hidden="true">
+              <use href="#halftoneCorner" />
+            </svg>
+            <div class="row spread">
+              <span class="brand">Ink<span class="accent">Pilot</span></span
+              ><small class="chip">Dark theme</small>
+            </div>
+            <h1>Press-ready separations.<br /><span class="accent">Without the hours.</span></h1>
+            <p>Registered films for every ink: vector, halftone or continuous tone, from one upload.</p>
+            <div class="row">
+              <button type="button" class="primary run">Try a free sample</button
+              ><button type="button" class="secondary processToggle">See the process</button>
+            </div>
+            <p class="process" hidden>Upload → Separate → Download</p>
+
+            <div class="surface">
+              <h2>Separation settings</h2>
+              <div class="fields">
+                <label class="field wide">Project name <input type="text" placeholder="My artwork" /></label>
+                <label class="field wide">Artwork (local demo) <input type="file" accept="image/*" /></label>
+              </div>
+              <div class="checks">
+                <label class="check"><input type="checkbox" class="toggle" checked /> Enable halftone</label>
+              </div>
+              <p>Lines per inch: <output class="lpiValue">47</output></p>
+              <input class="lpi" type="range" min="20" max="85" value="47" aria-label="Lines per inch" />
+              <div
+                class="track"
+                role="progressbar"
+                aria-label="Processing"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <div class="bar"></div>
+              </div>
+              <div class="status" aria-live="polite">Ready to process</div>
+            </div>
+
+            <div class="surface">
+              <h2>Form controls</h2>
+              <div class="fields">
+                <label class="field">Email <input type="email" placeholder="name@example.com" /></label>
+                <label class="field">Password <input type="password" placeholder="Password" /></label>
+                <label class="field">Search <input type="search" placeholder="Search projects" /></label>
+                <label class="field"
+                  >Number of colours <input type="number" min="1" max="16" value="6"
+                /></label>
+                <label class="field"
+                  >Output method
+                  <select>
+                    <option>Halftone</option>
+                    <option>Vector</option>
+                    <option>Continuous tone</option>
+                  </select></label
+                >
+                <label class="field">Ink colour <input type="color" value="#087464" /></label>
+                <label class="field">Delivery date <input type="date" /></label>
+                <label class="field">Print time <input type="time" /></label>
+                <label class="field">Website <input type="url" placeholder="https://example.com" /></label>
+                <label class="field">Phone <input type="tel" placeholder="+91" /></label>
+                <label class="field wide">Notes <textarea placeholder="Production notes"></textarea></label>
+                <label class="field">Disabled field <input type="text" disabled value="Unavailable" /></label>
+                <label class="field">Read-only field <input type="text" readonly value="IP-001" /></label>
+                <label class="field wide"
+                  >Invalid field <input type="text" aria-invalid="true" value="Invalid value" />
+                  <small>Please enter a valid value.</small></label
+                >
+              </div>
+              <div class="checks">
+                <label class="check"><input type="checkbox" checked /> Include underbase</label>
+                <label class="check"
+                  ><input type="radio" name="quality-dark" checked /> Standard quality</label
+                >
+                <label class="check"><input type="radio" name="quality-dark" /> High quality</label>
+                <label class="check"><input type="checkbox" class="switch" checked /> Auto processing</label>
+              </div>
+            </div>
+
+            <div class="surface">
+              <h2>Navigation and data</h2>
+              <p><a href="#paletteName">Home</a> / Projects / Artwork</p>
+              <div class="row" role="tablist">
+                <button type="button" class="secondary tab" role="tab" aria-selected="true">Overview</button
+                ><button type="button" class="secondary tab" role="tab" aria-selected="false">Layers</button>
+              </div>
+              <p class="tabContent">Artwork overview</p>
+              <div class="row">
+                <span class="chip">Halftone</span><span class="chip">6 colours</span
+                ><span class="chip">Draft</span>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Layer</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Underbase</td>
+                    <td>Ready</td>
+                  </tr>
+                  <tr>
+                    <td>Colour 1</td>
+                    <td>Queued</td>
+                  </tr>
+                </tbody>
+              </table>
+              <details>
+                <summary>Advanced settings</summary>
+                <p>Additional production settings.</p>
+              </details>
+              <div class="row">
+                <button type="button" class="secondary modalOpen">Open dialog</button
+                ><button type="button" class="secondary toastOpen">Show toast</button
+                ><button type="button" class="secondary" title="Example tooltip">Tooltip</button>
+              </div>
+              <dialog>
+                <h2>Confirm processing</h2>
+                <p>Start this local demonstration?</p>
+                <form method="dialog" class="row">
+                  <button class="primary">Confirm</button><button class="secondary">Cancel</button>
+                </form>
+              </dialog>
+              <div class="toastSlot" aria-live="polite"></div>
+              <h3>Loading states</h3>
+              <div><span class="spinner"></span> Loading preview</div>
+              <div class="skeleton"></div>
+              <div class="skeleton short"></div>
+            </div>
+
+            <h3>Button states</h3>
+            <div class="row">
+              <button type="button" class="primary">Default</button
+              ><button type="button" class="primary hover">Hover</button
+              ><button type="button" class="primary pressed">Pressed</button
+              ><button type="button" class="primary" disabled>Disabled</button>
+            </div>
+
+            <h3>Notifications</h3>
+            <div class="alert alert-success">
+              <strong>✓ Processing complete</strong><small>Your layers are ready to download.</small>
+            </div>
+            <div class="alert alert-warning">
+              <strong>⚠ Low resolution</strong><small>Higher DPI is recommended.</small>
+            </div>
+            <div class="alert alert-error">
+              <strong>× Processing failed</strong><small>Please try again.</small>
+            </div>
+            <div class="alert alert-info">
+              <strong>ⓘ Artwork queued</strong><small>Your job is waiting to start.</small>
+            </div>
+          </article>
+        </div>
+
+        <div class="panel">
+          <h2>Contrast audit</h2>
+          <p class="note">
+            Calculated using WCAG relative luminance. AA normal text ≥ 4.5:1; large text ≥ 3:1. This checks
+            listed pairs, not full accessibility compliance.
+          </p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Theme / pair</th>
+                  <th>Ratio</th>
+                  <th>AA normal</th>
+                  <th>AA large</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Light / Body</td>
+                  <td>16.75:1</td>
+                  <td class="pass">Pass</td>
+                  <td class="pass">Pass</td>
+                </tr>
+                <tr>
+                  <td>Light / Muted</td>
+                  <td>5.75:1</td>
+                  <td class="pass">Pass</td>
+                  <td class="pass">Pass</td>
+                </tr>
+                <tr>
+                  <td>Light / Heading accent</td>
+                  <td>4.95:1</td>
+                  <td class="pass">Pass</td>
+                  <td class="pass">Pass</td>
+                </tr>
+                <tr>
+                  <td>Light / Primary button</td>
+                  <td>5.69:1</td>
+                  <td class="pass">Pass</td>
+                  <td class="pass">Pass</td>
+                </tr>
+                <tr>
+                  <td>Light / Hover button</td>
+                  <td>7.20:1</td>
+                  <td class="pass">Pass</td>
+                  <td class="pass">Pass</td>
+                </tr>
+                <tr>
+                  <td>Light / Pressed button</td>
+                  <td>8.78:1</td>
+                  <td class="pass">Pass</td>
+                  <td class="pass">Pass</td>
+                </tr>
+                <tr>
+                  <td>Light / Surface text</td>
+                  <td>17.84:1</td>
+                  <td class="pass">Pass</td>
+                  <td class="pass">Pass</td>
+                </tr>
+                <tr>
+                  <td>Light / Page text</td>
+                  <td>15.88:1</td>
+                  <td class="pass">Pass</td>
+                  <td class="pass">Pass</td>
+                </tr>
+                <tr>
+                  <td>Light / Muted on surface</td>
+                  <td>6.12:1</td>
+                  <td class="pass">Pass</td>
+                  <td class="pass">Pass</td>
+                </tr>
+                <tr>
+                  <td>Light / Control border</td>
+                  <td>1.66:1</td>
+                  <td class="fail">Fail</td>
+                  <td class="fail">Fail</td>
+                </tr>
+                <tr>
+                  <td>Light / success alert</td>
+                  <td>6.93:1</td>
+                  <td class="pass">Pass</td>
+                  <td class="pass">Pass</td>
+                </tr>
+                <tr>
+                  <td>Light / warning alert</td>
+                  <td>6.76:1</td>
+                  <td class="pass">Pass</td>
+                  <td class="pass">Pass</td>
+                </tr>
+                <tr>
+                  <td>Light / error alert</td>
+                  <td>8.38:1</td>
+                  <td class="pass">Pass</td>
+                  <td class="pass">Pass</td>
+                </tr>
+                <tr>
+                  <td>Light / info alert</td>
+                  <td>8.76:1</td>
+                  <td class="pass">Pass</td>
+                  <td class="pass">Pass</td>
+                </tr>
+                <tr>
+                  <td>Dark / Body</td>
+                  <td>16.75:1</td>
+                  <td class="pass">Pass</td>
+                  <td class="pass">Pass</td>
+                </tr>
+                <tr>
+                  <td>Dark / Muted</td>
+                  <td>7.41:1</td>
+                  <td class="pass">Pass</td>
+                  <td class="pass">Pass</td>
+                </tr>
+                <tr>
+                  <td>Dark / Heading accent</td>
+                  <td>8.92:1</td>
+                  <td class="pass">Pass</td>
+                  <td class="pass">Pass</td>
+                </tr>
+                <tr>
+                  <td>Dark / Primary button</td>
+                  <td>9.72:1</td>
+                  <td class="pass">Pass</td>
+                  <td class="pass">Pass</td>
+                </tr>
+                <tr>
+                  <td>Dark / Hover button</td>
+                  <td>11.40:1</td>
+                  <td class="pass">Pass</td>
+                  <td class="pass">Pass</td>
+                </tr>
+                <tr>
+                  <td>Dark / Pressed button</td>
+                  <td>7.91:1</td>
+                  <td class="pass">Pass</td>
+                  <td class="pass">Pass</td>
+                </tr>
+                <tr>
+                  <td>Dark / Surface text</td>
+                  <td>13.91:1</td>
+                  <td class="pass">Pass</td>
+                  <td class="pass">Pass</td>
+                </tr>
+                <tr>
+                  <td>Dark / Page text</td>
+                  <td>16.75:1</td>
+                  <td class="pass">Pass</td>
+                  <td class="pass">Pass</td>
+                </tr>
+                <tr>
+                  <td>Dark / Muted on surface</td>
+                  <td>6.15:1</td>
+                  <td class="pass">Pass</td>
+                  <td class="pass">Pass</td>
+                </tr>
+                <tr>
+                  <td>Dark / Control border</td>
+                  <td>1.92:1</td>
+                  <td class="fail">Fail</td>
+                  <td class="fail">Fail</td>
+                </tr>
+                <tr>
+                  <td>Dark / success alert</td>
+                  <td>8.25:1</td>
+                  <td class="pass">Pass</td>
+                  <td class="pass">Pass</td>
+                </tr>
+                <tr>
+                  <td>Dark / warning alert</td>
+                  <td>8.42:1</td>
+                  <td class="pass">Pass</td>
+                  <td class="pass">Pass</td>
+                </tr>
+                <tr>
+                  <td>Dark / error alert</td>
+                  <td>6.90:1</td>
+                  <td class="pass">Pass</td>
+                  <td class="pass">Pass</td>
+                </tr>
+                <tr>
+                  <td>Dark / info alert</td>
+                  <td>7.22:1</td>
+                  <td class="pass">Pass</td>
+                  <td class="pass">Pass</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Export design tokens</h2>
+          <div class="row needs-js">
+            <button type="button" id="css">Download CSS</button
+            ><button type="button" id="json">Download JSON</button
+            ><button type="button" id="copy">Copy CSS</button
+            ><span id="copyMessage" class="note" aria-live="polite"></span>
+          </div>
+          <textarea id="output" readonly aria-label="CSS design tokens">
+:root {
+  --primary: #087464;
+  --accent: #22c5b5;
+  --ink: #0B0F10;
+  --white: #E8F1EF;
+  --mist: #F3F7F6;
+  --success: #16A34A;
+  --warning: #D97706;
+  --error: #DC2626;
+  --info: #2563EB;
+  --neutral-0: #e8f1ef;
+  --neutral-1: #cfd8d6;
+  --neutral-2: #b7bfbd;
+  --neutral-3: #9ea6a5;
+  --neutral-4: #868d8c;
+  --neutral-5: #6d7373;
+  --neutral-6: #555a5a;
+  --neutral-7: #3c4142;
+  --neutral-8: #242829;
+  --neutral-9: #0b0f10;
+  --bg: #E8F1EF;
+  --fg: #0B0F10;
+  --surface: #F3F7F6;
+  --border: #b5bdbc;
+  --muted: #585e5e;
+  --canvas: #dfece9;
+  --action: #087464;
+  --hover: #006355;
+  --pressed: #005548;
+  --on-action: #FFFFFF;
+  --on-hover: #FFFFFF;
+  --on-pressed: #FFFFFF;
+  --font-heading: "Inter", sans-serif;
+  --font-family: "Inter", sans-serif;
+  --success-bg: #cfe8db;
+  --success-fg: #0b5526;
+  --warning-bg: #e6e2d3;
+  --warning-fg: #713e03;
+  --error-bg: #e7d9d7;
+  --error-fg: #721414;
+  --info-bg: #d1e0ef;
+  --info-fg: #13337a;
+}
+[data-theme="dark"] {
+  --bg: #0B0F10;
+  --fg: #E8F1EF;
+  --surface: #1A2326;
+  --border: #3e4343;
+  --muted: #9ba2a1;
+  --canvas: #0B0F10;
+  --action: #22c5b5;
+  --hover: #3cd4c3;
+  --pressed: #065C50;
+  --on-action: #000000;
+  --on-hover: #000000;
+  --on-pressed: #FFFFFF;
+  --success-bg: #0d281a;
+  --success-fg: #7fcc9b;
+  --warning-bg: #2e210e;
+  --warning-fg: #eab476;
+  --error-bg: #2f1314;
+  --error-fg: #ec8888;
+  --info-bg: #0f1d35;
+  --info-fg: #87a9f4;
+}</textarea
+          >
+        </div>
+      </section>
+    </main>
+
+    <!-- Halftone artwork used by the backdrop and preview cards -->
+    <svg class="sprite" aria-hidden="true">
+      <defs>
+        <linearGradient id="waveFade" gradientUnits="userSpaceOnUse" x1="150" y1="0" x2="1000" y2="0">
+          <stop offset="0" stop-color="currentColor" stop-opacity=".15" />
+          <stop offset="1" stop-color="currentColor" stop-opacity=".9" />
+        </linearGradient>
+        <linearGradient id="horizonFade" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="900" y2="0">
+          <stop offset="0" stop-color="currentColor" stop-opacity="0" />
+          <stop offset=".45" stop-color="currentColor" />
+          <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+        </linearGradient>
+        <filter id="horizonBlur" x="-20%" y="-100%" width="140%" height="300%">
+          <feGaussianBlur stdDeviation="13" />
+        </filter>
+        <g id="halftoneCorner" fill="none" stroke="currentColor" stroke-linecap="round">
+          <path
+            stroke-width="0.8"
+            d="M92 0h0M92 22.6h0M98.5 56.5h0M150.5 147h0M176.5 169.7h0M196 181h0M215.5 192.3h0M261 203.6h0M248 203.6h0"
+          />
+          <path
+            stroke-width="1.2"
+            d="M98.5 11.3h0M98.5 33.9h0M105 45.2h0M105 67.9h0M111.5 79.2h0M118 90.5h0M124.5 101.8h0M131 113.1h0M137.5 124.4h0M144 135.7h0M163.5 147h0M170 158.3h0M189.5 169.7h0M209 181h0M241.5 192.3h0M228.5 192.3h0M300 203.6h0M287 203.6h0M274 203.6h0"
+          />
+          <path
+            stroke-width="1.6"
+            d="M105 0h0M111.5 11.3h0M105 22.6h0M111.5 33.9h0M111.5 56.5h0M118 67.9h0M124.5 79.2h0M131 90.5h0M137.5 101.8h0M144 113.1h0M150.5 124.4h0M157 135.7h0M176.5 147h0M196 158.3h0M183 158.3h0M215.5 169.7h0M202.5 169.7h0M235 181h0M222 181h0M293.5 192.3h0M280.5 192.3h0M267.5 192.3h0M254.5 192.3h0"
+          />
+          <path
+            stroke-width="2.0"
+            d="M118 0h0M118 22.6h0M118 45.2h0M124.5 56.5h0M131 67.9h0M137.5 79.2h0M144 90.5h0M150.5 101.8h0M157 113.1h0M163.5 124.4h0M170 135.7h0M189.5 147h0M209 158.3h0M241.5 169.7h0M228.5 169.7h0M300 181h0M287 181h0M274 181h0M261 181h0M248 181h0"
+          />
+          <path
+            stroke-width="2.4"
+            d="M124.5 11.3h0M131 22.6h0M124.5 33.9h0M131 45.2h0M137.5 56.5h0M163.5 101.8h0M170 113.1h0M176.5 124.4h0M196 135.7h0M183 135.7h0M202.5 147h0M235 158.3h0M222 158.3h0M280.5 169.7h0M267.5 169.7h0M254.5 169.7h0"
+          />
+          <path
+            stroke-width="2.8"
+            d="M131 0h0M137.5 11.3h0M137.5 33.9h0M144 45.2h0M144 67.9h0M150.5 79.2h0M157 90.5h0M183 113.1h0M189.5 124.4h0M209 135.7h0M228.5 147h0M215.5 147h0M261 158.3h0M248 158.3h0M293.5 169.7h0"
+          />
+          <path
+            stroke-width="3.2"
+            d="M144 0h0M144 22.6h0M150.5 33.9h0M150.5 56.5h0M157 67.9h0M163.5 79.2h0M170 90.5h0M176.5 101.8h0M196 113.1h0M202.5 124.4h0M222 135.7h0M254.5 147h0M241.5 147h0M300 158.3h0M287 158.3h0M274 158.3h0"
+          />
+          <path
+            stroke-width="3.6"
+            d="M157 0h0M150.5 11.3h0M157 22.6h0M157 45.2h0M163.5 56.5h0M170 67.9h0M176.5 79.2h0M183 90.5h0M189.5 101.8h0M209 113.1h0M228.5 124.4h0M215.5 124.4h0M248 135.7h0M235 135.7h0M293.5 147h0M280.5 147h0M267.5 147h0"
+          />
+          <path
+            stroke-width="4.0"
+            d="M163.5 11.3h0M163.5 33.9h0M170 45.2h0M176.5 56.5h0M183 67.9h0M189.5 79.2h0M196 90.5h0M202.5 101.8h0M222 113.1h0M241.5 124.4h0M300 135.7h0M287 135.7h0M274 135.7h0M261 135.7h0"
+          />
+          <path
+            stroke-width="4.4"
+            d="M170 0h0M170 22.6h0M176.5 33.9h0M183 45.2h0M202.5 79.2h0M209 90.5h0M228.5 101.8h0M215.5 101.8h0M248 113.1h0M235 113.1h0M293.5 124.4h0M280.5 124.4h0M267.5 124.4h0M254.5 124.4h0"
+          />
+          <path
+            stroke-width="4.8"
+            d="M183 0h0M176.5 11.3h0M183 22.6h0M189.5 33.9h0M189.5 56.5h0M196 67.9h0M215.5 79.2h0M222 90.5h0M241.5 101.8h0M274 113.1h0M261 113.1h0"
+          />
+          <path
+            stroke-width="5.2"
+            d="M189.5 11.3h0M196 22.6h0M196 45.2h0M202.5 56.5h0M209 67.9h0M228.5 79.2h0M235 90.5h0M267.5 101.8h0M254.5 101.8h0M300 113.1h0M287 113.1h0"
+          />
+          <path
+            stroke-width="5.6"
+            d="M196 0h0M202.5 11.3h0M202.5 33.9h0M209 45.2h0M215.5 56.5h0M222 67.9h0M241.5 79.2h0M261 90.5h0M248 90.5h0M293.5 101.8h0M280.5 101.8h0"
+          />
+          <path
+            stroke-width="6.0"
+            d="M209 0h0M209 22.6h0M215.5 33.9h0M222 45.2h0M228.5 56.5h0M235 67.9h0M254.5 79.2h0M300 90.5h0M287 90.5h0M274 90.5h0"
+          />
+          <path
+            stroke-width="6.4"
+            d="M215.5 11.3h0M222 22.6h0M228.5 33.9h0M235 45.2h0M241.5 56.5h0M261 67.9h0M248 67.9h0M293.5 79.2h0M280.5 79.2h0M267.5 79.2h0"
+          />
+          <path stroke-width="6.8" d="M222 0h0M228.5 11.3h0M254.5 56.5h0M287 67.9h0M274 67.9h0" />
+          <path
+            stroke-width="7.2"
+            d="M235 0h0M235 22.6h0M241.5 33.9h0M248 45.2h0M280.5 56.5h0M267.5 56.5h0M300 67.9h0"
+          />
+          <path
+            stroke-width="7.6"
+            d="M248 0h0M241.5 11.3h0M248 22.6h0M254.5 33.9h0M274 45.2h0M261 45.2h0M293.5 56.5h0"
+          />
+          <path stroke-width="8.0" d="M254.5 11.3h0M261 22.6h0M267.5 33.9h0M300 45.2h0M287 45.2h0" />
+          <path stroke-width="8.4" d="M261 0h0M267.5 11.3h0M274 22.6h0M293.5 33.9h0M280.5 33.9h0" />
+          <path stroke-width="8.8" d="M274 0h0M287 22.6h0" />
+          <path stroke-width="9.2" d="M280.5 11.3h0M300 22.6h0" />
+          <path stroke-width="9.6" d="M287 0h0M293.5 11.3h0" />
+          <path stroke-width="10.0" d="M300 0h0" />
+        </g>
+        <g id="halftoneWave" fill="none" stroke="url(#waveFade)" stroke-linecap="round">
+          <path
+            stroke-width="0.8"
+            d="M615 89.9h0M604 89.2h0M593 88.6h0M582 88.2h0M497 100h0M485.5 101h0M442.3 117h0M430.1 118.6h0M418 120.5h0M397.3 135.6h0M384.7 137.7h0M364 154h0M350.8 156.4h0M330.1 173.5h0M310 191.3h0M305.4 207.1h0M287 225.8h0M268.5 262.3h0M254.5 300.5h0M245 340.6h0M240 382.6h0"
+          />
+          <path
+            stroke-width="1.2"
+            d="M769 117.4h0M758 114.6h0M747 111.8h0M736 109.2h0M725 106.7h0M714 104.4h0M703 102.1h0M692 100h0M681 98.1h0M670 96.3h0M659 94.7h0M648 93.2h0M637 92h0M626 90.8h0M624.2 102.2h0M612.7 101.1h0M601.1 100.1h0M589.5 99.3h0M578 98.7h0M566.4 98.3h0M554.8 98.1h0M543.3 98h0M531.7 98.2h0M520.2 98.6h0M508.6 99.2h0M539.3 111.2h0M527.1 111.2h0M515 111.4h0M502.9 111.8h0M490.8 112.4h0M478.6 113.3h0M466.5 114.3h0M454.4 115.6h0M473.5 127.2h0M460.8 128.1h0M448.1 129.2h0M435.4 130.5h0M422.7 132h0M410 133.7h0M430.3 145.1h0M417 146.5h0M403.8 148h0M390.5 149.8h0M377.3 151.8h0M399.2 163.3h0M385.3 164.9h0M371.5 166.8h0M357.7 168.8h0M343.9 171.1h0M381.9 180.8h0M367.5 182.5h0M353.1 184.4h0M338.8 186.5h0M324.4 188.8h0M350.2 200.7h0M335.3 202.6h0M320.3 204.7h0M333.5 219.4h0M318 221.3h0M302.5 223.5h0M317.3 238.6h0M301.3 240.5h0M285.2 242.6h0M318.4 256.5h0M301.8 258.2h0M285.1 260.1h0M303.9 276.6h0M286.7 278.2h0M269.5 280.1h0M290 297.1h0M272.3 298.6h0M276.7 317.9h0M258.3 319.4h0M282.8 338h0M263.9 339.2h0M271.1 359.7h0M251.7 360.7h0M260 381.7h0"
+          />
+          <path
+            stroke-width="1.6"
+            d="M923 163.2h0M912 159.9h0M901 156.5h0M890 153.1h0M879 149.7h0M868 146.3h0M857 143h0M846 139.6h0M835 136.2h0M824 132.9h0M813 129.7h0M802 126.5h0M791 123.4h0M780 120.4h0M739.8 123.4h0M728.3 120.6h0M716.7 118h0M705.2 115.5h0M693.6 113.1h0M682 110.9h0M670.5 108.8h0M658.9 106.9h0M647.3 105.2h0M635.8 103.6h0M636.3 118.9h0M624.1 117.2h0M612 115.7h0M599.9 114.5h0M587.8 113.4h0M575.6 112.5h0M563.5 111.9h0M551.4 111.4h0M562.3 127.4h0M549.6 126.7h0M536.9 126.2h0M524.2 126h0M511.5 125.9h0M498.8 126.1h0M486.2 126.6h0M509.8 141.9h0M496.5 141.8h0M483.3 142h0M470 142.4h0M456.8 143.1h0M443.5 144h0M468.2 158.8h0M454.4 159.2h0M440.6 159.9h0M426.8 160.8h0M413 161.9h0M439.4 176.7h0M425 177.4h0M410.6 178.3h0M396.3 179.4h0M410 195.5h0M395 196.4h0M380.1 197.6h0M365.2 199h0M380 215.2h0M364.5 216.3h0M349 217.7h0M365.5 234.4h0M349.5 235.5h0M333.4 236.9h0M351.6 254.1h0M335 255.2h0M338.3 274.3h0M321.1 275.3h0M325.5 294.9h0M307.8 295.8h0M313.3 315.9h0M295 316.7h0M301.6 337.3h0M290.5 359h0M300 380.9h0M280 381.2h0"
+          />
+          <path
+            stroke-width="2.0"
+            d="M1000 185h0M989 182.1h0M978 179.2h0M967 176.1h0M956 173h0M945 169.8h0M934 166.6h0M855.5 155.9h0M843.9 152.4h0M832.3 148.9h0M820.8 145.5h0M809.2 142.1h0M797.7 138.8h0M786.1 135.6h0M774.5 132.4h0M763 129.3h0M751.4 126.3h0M721.1 135.3h0M709 132.5h0M696.9 129.8h0M684.8 127.3h0M672.6 124.9h0M660.5 122.7h0M648.4 120.7h0M638.4 136.2h0M625.7 134.2h0M613 132.4h0M600.3 130.9h0M587.7 129.5h0M575 128.4h0M576 145.7h0M562.8 144.5h0M549.5 143.5h0M536.3 142.7h0M523 142.2h0M523.5 159.7h0M509.7 159.1h0M495.8 158.7h0M482 158.6h0M482.5 176.4h0M468.1 176.2h0M453.8 176.3h0M454.8 194.5h0M439.8 194.6h0M424.9 194.9h0M426.5 213.4h0M411 213.7h0M395.5 214.3h0M413.7 232.8h0M397.7 233h0M381.6 233.6h0M384.9 252.9h0M368.3 253.3h0M372.7 273.2h0M355.5 273.6h0M361 293.9h0M343.3 294.2h0M349.9 315.1h0M331.6 315.3h0M339.4 336.7h0M320.5 336.8h0M329.4 358.7h0M310 358.7h0M320 381h0"
+          />
+          <path
+            stroke-width="2.4"
+            d="M971.1 189.1h0M959.5 186h0M948 182.9h0M936.4 179.7h0M924.8 176.4h0M913.3 173.1h0M901.7 169.7h0M890.2 166.3h0M878.6 162.8h0M867 159.3h0M818.1 161.2h0M806 157.7h0M793.9 154.3h0M781.8 150.9h0M769.6 147.6h0M757.5 144.4h0M745.4 141.2h0M733.3 138.2h0M714.5 151.5h0M701.8 148.6h0M689.2 145.8h0M676.5 143.1h0M663.8 140.6h0M651.1 138.3h0M642.3 155.1h0M629 152.8h0M615.8 150.8h0M602.5 148.9h0M589.3 147.2h0M592.5 166.3h0M578.7 164.5h0M564.9 163h0M551.1 161.6h0M537.3 160.5h0M540 179.6h0M525.6 178.4h0M511.3 177.5h0M496.9 176.8h0M499.6 196h0M484.7 195.2h0M469.7 194.7h0M473 214.2h0M457.5 213.7h0M442 213.4h0M445.8 233.2h0M429.8 232.9h0M434.8 253.3h0M418.1 252.8h0M401.5 252.7h0M407 273.3h0M389.8 273.1h0M396.5 294.3h0M378.8 293.9h0M386.5 315.6h0M368.2 315.2h0M377.1 337.4h0M358.3 336.9h0M348.8 359h0M340 381.4h0"
+          />
+          <path
+            stroke-width="2.8"
+            d="M994.2 194.8h0M982.7 192h0M903 185.8h0M890.9 182.3h0M878.8 178.8h0M866.6 175.3h0M854.5 171.8h0M842.4 168.3h0M830.3 164.7h0M790.7 171.3h0M778 167.9h0M765.3 164.4h0M752.6 161.1h0M739.9 157.8h0M727.2 154.6h0M708.5 169h0M695.3 166h0M682 163h0M668.8 160.2h0M655.5 157.6h0M647.8 175.5h0M634 172.9h0M620.2 170.5h0M606.3 168.3h0M597.5 186.7h0M583.1 184.6h0M568.8 182.7h0M554.4 181h0M559.3 201.6h0M544.4 199.8h0M529.5 198.3h0M514.5 197h0M519.5 217.6h0M504 216.2h0M488.5 215.1h0M494 236h0M478 234.8h0M461.9 233.9h0M468 255.1h0M451.4 254h0M441.4 274.7h0M424.2 273.9h0M432 295.9h0M414.3 294.9h0M404.8 316.4h0M396 338.3h0M387.7 360.6h0M368.3 359.6h0M380 383.3h0M360 382.2h0"
+          />
+          <path
+            stroke-width="3.2"
+            d="M987.9 207.5h0M975.8 204.7h0M963.6 201.8h0M951.5 198.8h0M939.4 195.6h0M927.3 192.4h0M915.1 189.1h0M866.8 192.8h0M854.1 189.2h0M841.4 185.6h0M828.7 182.1h0M816 178.5h0M803.3 174.9h0M774.8 185.9h0M761.5 182.4h0M748.3 178.9h0M735 175.5h0M721.8 172.2h0M703 187.5h0M689.2 184.3h0M675.4 181.2h0M661.6 178.3h0M640.6 194.3h0M626.3 191.6h0M611.9 189.1h0M604.2 208.3h0M589.2 205.9h0M574.3 203.6h0M566 223.3h0M550.5 221.2h0M535 219.3h0M526.2 239.3h0M510.1 237.5h0M501.3 258h0M484.6 256.4h0M475.8 277.3h0M458.6 275.9h0M467.5 298.7h0M449.8 297.1h0M441.5 318.8h0M423.2 317.5h0M433.8 341h0M414.9 339.5h0M407.2 361.9h0M400 384.7h0"
+          />
+          <path
+            stroke-width="3.6"
+            d="M1000 210.1h0M942.9 212.8h0M930.2 209.7h0M917.5 206.5h0M904.8 203.1h0M892.2 199.8h0M879.5 196.3h0M841 204h0M827.8 200.4h0M814.5 196.8h0M801.3 193.2h0M788 189.5h0M758.3 201.3h0M744.5 197.7h0M730.7 194.2h0M716.8 190.8h0M698.1 206.8h0M683.8 203.5h0M669.4 200.3h0M655 197.2h0M649 216.9h0M634 213.9h0M619.1 211h0M612.5 231.1h0M597 228.3h0M581.5 225.7h0M574.3 246.1h0M558.3 243.6h0M542.2 241.3h0M551.1 264.5h0M534.5 262.1h0M517.9 259.9h0M510.2 281h0M493 279h0M503 302.6h0M485.3 300.5h0M478.1 322.5h0M459.8 320.5h0M452.6 342.8h0M446 365.4h0M426.6 363.5h0M420 386.4h0"
+          />
+          <path
+            stroke-width="4.0"
+            d="M993.7 223.9h0M981 221.3h0M968.3 218.6h0M955.6 215.8h0M894 218.1h0M880.8 214.7h0M867.5 211.2h0M854.3 207.6h0M813.5 215.9h0M799.7 212.3h0M785.9 208.6h0M772.1 204.9h0M755.6 221h0M741.3 217.3h0M726.9 213.7h0M712.5 210.2h0M693.8 226.8h0M678.8 223.3h0M663.9 220h0M643.5 237.2h0M628 234h0M606.5 251.7h0M590.4 248.8h0M584.4 269.9h0M567.8 267.1h0M544.5 285.8h0M527.3 283.3h0M520.8 305h0M514.7 327.2h0M496.4 324.7h0M490.4 347.1h0M471.5 344.8h0M465.5 367.6h0M460 390.7h0M440 388.4h0"
+          />
+          <path
+            stroke-width="4.4"
+            d="M960.3 233.4h0M947 230.6h0M933.8 227.6h0M920.5 224.6h0M907.3 221.4h0M868.8 230.2h0M855 226.8h0M841.2 223.2h0M827.3 219.6h0M798.8 232h0M784.4 228.3h0M770 224.6h0M738.6 237.5h0M723.7 233.9h0M708.7 230.3h0M690 247.3h0M674.5 243.8h0M659 240.4h0M654.7 261.4h0M638.6 258h0M622.5 254.8h0M617.6 276.1h0M601 272.9h0M578.9 291.4h0M561.7 288.5h0M556.3 310.4h0M538.5 307.6h0M533 329.9h0M509.3 349.7h0M504.3 372.6h0M484.9 370h0M480 393.2h0"
+          />
+          <path
+            stroke-width="4.8"
+            d="M1000 240.8h0M986.8 238.5h0M973.5 236h0M924 243.2h0M910.2 240.1h0M896.4 236.9h0M882.6 233.6h0M841.9 242.9h0M827.5 239.3h0M813.1 235.7h0M783.4 248.6h0M768.5 244.9h0M753.5 241.2h0M736.5 258.3h0M721 254.6h0M705.5 250.9h0M686.8 268.4h0M670.7 264.9h0M650.9 282.8h0M634.3 279.4h0M613.3 297.8h0M596.1 294.5h0M591.8 316.6h0M574 313.5h0M569.7 335.9h0M551.3 332.8h0M547 355.5h0M528.1 352.5h0M523.8 375.5h0M500 395.9h0"
+          />
+          <path
+            stroke-width="5.2"
+            d="M979.3 253.7h0M965.5 251.4h0M951.7 248.8h0M937.8 246.1h0M899.4 256.2h0M885 253.1h0M870.6 249.8h0M856.3 246.4h0M828.2 259.5h0M813.3 256h0M798.3 252.3h0M767.5 265.7h0M752 262h0M718.9 275.8h0M702.8 272.1h0M684.1 290h0M667.5 286.4h0M647.7 304.7h0M630.5 301.2h0M627.3 323.4h0M609.5 320h0M588 339.1h0M565.9 358.6h0M543.2 378.5h0M540 401.9h0M520 398.8h0"
+          />
+          <path
+            stroke-width="5.6"
+            d="M993.1 255.9h0M942.5 264.7h0M928.1 262.1h0M913.8 259.2h0M873 269.7h0M858.1 266.4h0M843.2 263h0M814 276.6h0M798.5 273h0M783 269.4h0M767.1 286.9h0M751 283.2h0M735 279.5h0M717.4 297.3h0M700.8 293.7h0M682 311.9h0M664.8 308.3h0M645 326.9h0M624.6 345.9h0M606.3 342.5h0M603.6 365.3h0M584.8 361.9h0M582.1 385h0M562.7 381.7h0M560 405.1h0"
+          />
+          <path
+            stroke-width="6.0"
+            d="M1000 273.4h0M985.6 271.6h0M971.3 269.5h0M956.9 267.2h0M917.8 278.5h0M902.9 275.7h0M888 272.8h0M860.5 286.7h0M845 283.4h0M829.5 280.1h0M799.2 294.1h0M783.2 290.5h0M750.6 304.7h0M734 301h0M716.4 319.2h0M699.2 315.6h0M680.5 334.2h0M662.8 330.5h0M661.2 353.1h0M642.9 349.5h0M622.5 368.8h0M601.5 388.4h0M580 408.4h0"
+          />
+          <path
+            stroke-width="6.4"
+            d="M962.7 285.7h0M947.7 283.5h0M932.8 281.1h0M891.5 292.7h0M876 289.8h0M831.3 300.9h0M815.3 297.5h0M783.9 311.9h0M767.3 308.3h0M750.8 326.5h0M733.6 322.9h0M716 341.4h0M698.3 337.8h0M679.5 356.7h0M660.3 375.8h0M641.4 372.3h0M621 391.9h0M600 411.7h0"
+          />
+          <path
+            stroke-width="6.8"
+            d="M992.5 289.3h0M977.6 287.6h0M938 300.2h0M922.5 297.9h0M907 295.4h0M879.5 310h0M863.5 307.1h0M847.4 304.1h0M817.1 318.6h0M800.5 315.3h0M785.2 333.4h0M768 330h0M751.5 348.4h0M733.8 345h0M716.2 363.8h0M697.8 360.2h0M679.1 379.4h0M659.8 398.8h0M640.4 395.3h0M620 415.1h0"
+          />
+          <path
+            stroke-width="7.2"
+            d="M969 304.1h0M953.5 302.3h0M911.7 315.1h0M895.6 312.6h0M850.4 324.8h0M833.8 321.8h0M819.5 339.8h0M802.3 336.7h0M769.3 351.8h0M734.5 367.2h0M698 382.8h0M679.3 402.2h0M660 421.9h0M640 418.5h0"
+          />
+          <path
+            stroke-width="7.6"
+            d="M1000 307h0M984.5 305.7h0M943.8 319.3h0M927.7 317.3h0M900.3 332.6h0M883.6 330.2h0M867 327.6h0M836.7 342.8h0M804.8 358.2h0M787 355.1h0M771.1 373.7h0M752.8 370.5h0M735.8 389.5h0M716.9 386.2h0M698.7 405.6h0M680 425.2h0"
+          />
+          <path
+            stroke-width="8.0"
+            d="M975.9 322.4h0M959.8 321h0M933.5 336.6h0M916.9 334.7h0M871.1 348.1h0M853.9 345.5h0M840.3 363.8h0M822.5 361.1h0M789.4 376.8h0M754.6 392.7h0M737.6 411.9h0M718.2 408.8h0M700 428.4h0"
+          />
+          <path
+            stroke-width="8.4"
+            d="M992 323.6h0M966.8 339.5h0M950.1 338.2h0M905.5 352.4h0M888.3 350.4h0M858 366.2h0M826 382.3h0M807.7 379.7h0M792.4 398.5h0M773.5 395.7h0M757 414.9h0M720 431.4h0"
+          />
+          <path
+            stroke-width="8.8"
+            d="M983.4 340.5h0M939.8 355.7h0M922.7 354.2h0M893.5 370.4h0M875.8 368.5h0M844.3 384.7h0M811.3 401.1h0M776.5 417.6h0M740 434.3h0"
+          />
+          <path
+            stroke-width="9.2"
+            d="M1000 341.3h0M974.2 357.8h0M957 356.9h0M911.3 372.1h0M881 388.8h0M862.7 386.9h0M830.1 403.5h0M795.9 420.2h0M780 439.5h0M760 437h0"
+          />
+          <path
+            stroke-width="9.6"
+            d="M991.4 358.4h0M946.8 374.6h0M929 373.5h0M899.3 390.4h0M867.9 407.4h0M849 405.6h0M834.8 424.5h0M815.3 422.5h0M800 441.7h0"
+          />
+          <path
+            stroke-width="10.0"
+            d="M982.3 375.9h0M964.5 375.4h0M935.9 392.7h0M917.6 391.7h0M886.8 408.9h0M854.2 426.3h0M820 443.7h0"
+          />
+          <path stroke-width="10.4" d="M1000 376h0M954.2 393.3h0M905.6 410.1h0M873.7 427.7h0M840 445.4h0" />
+          <path
+            stroke-width="10.8"
+            d="M990.8 393.7h0M972.5 393.7h0M943.4 411.6h0M924.5 411h0M893.1 428.8h0M860 446.8h0"
+          />
+          <path stroke-width="11.2" d="M962.3 411.8h0M932 430.2h0M912.5 429.7h0M880 447.9h0" />
+          <path stroke-width="11.6" d="M1000 411.3h0M981.1 411.8h0M951.4 430.3h0M920 449h0M900 448.6h0" />
+          <path stroke-width="12.0" d="M970.8 430.1h0M940 449.1h0" />
+          <path stroke-width="12.4" d="M990.3 429.6h0M960 448.8h0" />
+          <path stroke-width="12.8" d="M980 448.2h0" />
+          <path stroke-width="13.2" d="M1000 447.3h0" />
+        </g>
+        <g id="horizon" fill="none" stroke="url(#horizonFade)">
+          <path d="M60 262Q440 -8 900 170" stroke-width="22" opacity=".55" filter="url(#horizonBlur)" />
+          <path d="M60 262Q440 -8 900 170" stroke-width="1.6" />
+        </g>
+      </defs>
+    </svg>
+  </body>
+</html>
