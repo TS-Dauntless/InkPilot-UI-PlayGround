@@ -835,6 +835,84 @@
         opacity: 0.4;
       }
 
+      /* Phones: swipeable font strip, large tap targets and a live sample of the chosen pair */
+      .fontSample,
+      .swipeHint {
+        display: none;
+      }
+      @media (max-width: 767px) {
+        .fonts {
+          grid-template-columns: none;
+          grid-template-rows: repeat(2, auto);
+          grid-auto-flow: column;
+          grid-auto-columns: min(250px, 72vw);
+          gap: 10px;
+          margin: 0 -20px;
+          padding: 2px 20px 12px;
+          overflow-x: auto;
+          overscroll-behavior-x: contain;
+          scroll-snap-type: x proximity;
+          scroll-padding: 0 20px;
+        }
+        .font {
+          scroll-snap-align: start;
+          padding: 12px;
+        }
+        .font .row {
+          flex-wrap: nowrap;
+          gap: 8px;
+        }
+        .font .check {
+          flex: 1;
+          justify-content: center;
+          min-height: 44px;
+          padding: 0 8px;
+          border: 1px solid var(--border);
+          border-radius: 8px;
+        }
+        .font .check:has(:checked) {
+          border-color: var(--action);
+          background: color-mix(in srgb, var(--action) 18%, transparent);
+          font-weight: 600;
+        }
+        .font .check input {
+          margin: 0;
+        }
+        .font a {
+          display: inline-block;
+          padding: 6px 0;
+        }
+        .swipeHint {
+          display: block;
+        }
+        .fontSample {
+          display: block;
+          margin-top: 6px;
+          padding: 14px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          background: var(--bg);
+        }
+        .fontSample h3 {
+          margin: 0 0 6px;
+          font-size: 24px;
+          line-height: 1.15;
+          letter-spacing: -0.02em;
+        }
+        .fontSample p {
+          margin: 0;
+          color: var(--muted);
+        }
+        .fontSample small {
+          display: block;
+          margin-top: 10px;
+          color: var(--action);
+        }
+        /* The font variables are quoted names, so CSS can print the current choice */
+        .fontSample small::before {
+          content: "Headings: " var(--font-heading) " · Body: " var(--font);
+        }
+      }
       @media (max-width: 650px) {
         main {
           padding: 10px 10px min(300px, 30vw);
@@ -869,7 +947,7 @@
     <header>
       <h1>InkPilot / Brand Playground</h1>
       <p>01 — Colour palette · Typography and logo provisional</p>
-      <span class="buildVersion" title="Playground release version">v1.0.6</span>
+      <span class="buildVersion" title="Playground release version">v1.0.7</span>
     </header>
 
     <main>
@@ -901,6 +979,7 @@
             required. You may not sell the font files by themselves, and if you host the files yourself, keep
             the licence file with them.
           </p>
+          <p class="note swipeHint">Swipe sideways to see all 16 fonts →</p>
           <div class="fonts">
             <div class="font">
               <div class="sample-inter">
@@ -1496,6 +1575,11 @@
                 >
               </div>
             </div>
+          </div>
+          <div class="fontSample">
+            <h3>Press-ready separations. <span class="accent">Without the hours.</span></h3>
+            <p>Registered films for every ink: vector, halftone or continuous tone, from one upload.</p>
+            <small></small>
           </div>
         </div>
 
