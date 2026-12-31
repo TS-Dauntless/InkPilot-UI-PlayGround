@@ -688,6 +688,151 @@
         }
       }
 
+      /* Stacked sheets variations: extra colours for the full-colour versions */
+      .logos {
+        --logo-paper: #ffffff;
+        --logo-paperLine: none;
+        --logo-film: #11191b;
+        --logo-filmLine: #22c5b5;
+        --logo-spot: #22c5b5;
+        --logo-s0: #22c5b5;
+        --logo-s1: #2f9be8;
+        --logo-s2: #7a63f2;
+        --logo-s3: #de45ab;
+        --logo-s4: #ff6a4d;
+        --logo-s5: #ffb52e;
+        --logo-cyan: #00a6e0;
+        --logo-magenta: #e6007e;
+        --logo-yellow: #ffc800;
+        --logo-mDot: #e6007e;
+        --logo-yDot: #ffc800;
+      }
+      .logos:has(#logo-light:checked) {
+        --logo-paper: #ffffff;
+        --logo-paperLine: #087464;
+        --logo-film: #ffffff;
+        --logo-filmLine: #087464;
+        --logo-spot: #0b0f10;
+        --logo-s0: #22c5b5;
+        --logo-s1: #2f9be8;
+        --logo-s2: #7a63f2;
+        --logo-s3: #de45ab;
+        --logo-s4: #ff6a4d;
+        --logo-s5: #ffb52e;
+        --logo-cyan: #00a6e0;
+        --logo-magenta: #e6007e;
+        --logo-yellow: #ffc800;
+        --logo-mDot: #e6007e;
+        --logo-yDot: #ffc800;
+      }
+      .logos:has(#logo-mono:checked) {
+        --logo-paper: none;
+        --logo-paperLine: #0b0f10;
+        --logo-film: none;
+        --logo-filmLine: #0b0f10;
+        --logo-spot: #0b0f10;
+        --logo-s0: #0b0f10;
+        --logo-s1: #0b0f10;
+        --logo-s2: #0b0f10;
+        --logo-s3: #0b0f10;
+        --logo-s4: #0b0f10;
+        --logo-s5: #0b0f10;
+        --logo-cyan: #0b0f10;
+        --logo-magenta: #0b0f10;
+        --logo-yellow: #0b0f10;
+        --logo-mDot: #0b0f10;
+        --logo-yDot: #0b0f10;
+      }
+      .logo-thin {
+        fill: none;
+        stroke: var(--logo-line);
+        stroke-width: 4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .logo-mark {
+        fill: none;
+        stroke: var(--logo-line);
+        stroke-width: 1.4;
+      }
+      .logo-paper {
+        fill: var(--logo-paper);
+        stroke: var(--logo-paperLine);
+        stroke-width: 3;
+      }
+      .logo-film {
+        fill: var(--logo-film);
+        stroke: var(--logo-filmLine);
+        stroke-width: 3;
+      }
+      .logo-spot {
+        fill: var(--logo-spot);
+      }
+      .logo-bc {
+        fill: var(--logo-cyan);
+      }
+      .logo-bm {
+        fill: var(--logo-magenta);
+      }
+      .logo-by {
+        fill: var(--logo-yellow);
+      }
+      .logo-dc {
+        fill: var(--logo-cyan);
+      }
+      .logo-dm {
+        fill: var(--logo-mDot);
+      }
+      .logo-dy {
+        fill: var(--logo-yDot);
+      }
+      .logo-s0 {
+        fill: var(--logo-s0);
+      }
+      .logo-s1 {
+        fill: var(--logo-s1);
+      }
+      .logo-s2 {
+        fill: var(--logo-s2);
+      }
+      .logo-s3 {
+        fill: var(--logo-s3);
+      }
+      .logo-s4 {
+        fill: var(--logo-s4);
+      }
+      .logo-s5 {
+        fill: var(--logo-s5);
+      }
+      .logos h3 {
+        margin: 32px 0 4px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        font-size: 16px;
+      }
+      /* Second switch: plain labels for the same three radios */
+      .logoSwitch {
+        margin: 0 0 14px;
+      }
+      .logoSwitch label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        margin: 0;
+        padding: 0 14px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .logos:has(#logo-dark:checked) [for="logo-dark"],
+      .logos:has(#logo-light:checked) [for="logo-light"],
+      .logos:has(#logo-mono:checked) [for="logo-mono"] {
+        border-color: var(--action);
+        background: color-mix(in srgb, var(--action) 18%, transparent);
+        font-weight: 600;
+      }
+
       /* Preview cards */
       .preview {
         position: relative;
@@ -1152,7 +1297,7 @@
     <header>
       <h1>InkPilot / Brand Playground</h1>
       <p>01 — Colour palette · Typography and logo provisional</p>
-      <span class="buildVersion" title="Playground release version">v1.0.8</span>
+      <span class="buildVersion" title="Playground release version">v1.0.9</span>
     </header>
 
     <main>
@@ -2536,6 +2681,1110 @@
                   >Open SVG</a
                 ><svg class="logo" viewBox="0 0 240 240" width="38" height="38" aria-hidden="true">
                   <use href="#mark-app-icon" />
+                </svg>
+              </figcaption>
+            </figure>
+          </div>
+          <h3>06 Stacked sheets: eight variations</h3>
+          <p class="note">
+            Same idea with different sheet layouts and dot styles. Full colour and Spectrum go beyond the
+            brand palette on purpose.
+          </p>
+          <div class="row logoSwitch">
+            <label for="logo-dark">Dark</label><label for="logo-light">Light</label
+            ><label for="logo-mono">One colour</label>
+          </div>
+          <div class="logoGrid">
+            <!-- 06A Fine halftone -->
+            <figure class="logoCard">
+              <div class="logoStage">
+                <svg
+                  class="logo"
+                  viewBox="0 0 240 240"
+                  width="210"
+                  height="210"
+                  role="img"
+                  aria-label="Stacked sheets, Fine halftone logo concept"
+                >
+                  <g id="mark-sheets-fine">
+                    <defs>
+                      <clipPath id="mark-sheets-fine-c">
+                        <path
+                          d="M107 86C114.2 100.4 127 111.6 127 126A20 20 0 0 1 87 126C87 111.6 99.8 100.4 107 86Z"
+                        />
+                      </clipPath>
+                    </defs>
+                    <path
+                      class="logo-line"
+                      d="M93 34C97 53 143 53 147 34L170 41Q178 44 183 51L213 91Q216 96 211 100L193 113Q189 116 185 111L175 98V199Q175 208 166 208H74Q65 208 65 199V98L55 111Q51 116 47 113L29 100Q24 96 27 91L57 51Q62 44 70 41Z"
+                      stroke-width="8"
+                    />
+                    <path
+                      class="logo-l3"
+                      d="M155.5 107Q155.5 104 158.5 104L160 104Q163 104 163 107L163 177Q163 180 160 180L106 180Q103 180 103 177L103 175.5Q103 172.5 106 172.5L152.5 172.5Q155.5 172.5 155.5 169.5Z"
+                    />
+                    <path
+                      class="logo-l2"
+                      d="M142.5 94Q142.5 91 145.5 91L147 91Q150 91 150 94L150 164Q150 167 147 167L93 167Q90 167 90 164L90 162.5Q90 159.5 93 159.5L139.5 159.5Q142.5 159.5 142.5 156.5Z"
+                    />
+                    <path
+                      class="logo-top"
+                      d="M77 86Q77 78 85 78L129 78Q137 78 137 86L137 146Q137 154 129 154L85 154Q77 154 77 146Z"
+                    />
+                    <g clip-path="url(#mark-sheets-fine-c)">
+                      <g class="logo-ink">
+                        <circle cx="107" cy="88.76" r="2.62" />
+                        <circle cx="104.85" cy="92.49" r="2.62" />
+                        <circle cx="109.15" cy="92.49" r="2.62" />
+                        <circle cx="102.7" cy="96.21" r="2.52" />
+                        <circle cx="107" cy="96.21" r="2.52" />
+                        <circle cx="111.3" cy="96.21" r="2.52" />
+                        <circle cx="100.55" cy="99.93" r="2.4" />
+                        <circle cx="104.85" cy="99.93" r="2.4" />
+                        <circle cx="109.15" cy="99.93" r="2.4" />
+                        <circle cx="113.45" cy="99.93" r="2.4" />
+                        <circle cx="98.4" cy="103.66" r="2.27" />
+                        <circle cx="102.7" cy="103.66" r="2.27" />
+                        <circle cx="107" cy="103.66" r="2.27" />
+                        <circle cx="111.3" cy="103.66" r="2.27" />
+                        <circle cx="115.6" cy="103.66" r="2.27" />
+                        <circle cx="96.25" cy="107.38" r="2.15" />
+                        <circle cx="100.55" cy="107.38" r="2.15" />
+                        <circle cx="104.85" cy="107.38" r="2.15" />
+                        <circle cx="109.15" cy="107.38" r="2.15" />
+                        <circle cx="113.45" cy="107.38" r="2.15" />
+                        <circle cx="117.75" cy="107.38" r="2.15" />
+                        <circle cx="94.1" cy="111.1" r="2.03" />
+                        <circle cx="98.4" cy="111.1" r="2.03" />
+                        <circle cx="102.7" cy="111.1" r="2.03" />
+                        <circle cx="107" cy="111.1" r="2.03" />
+                        <circle cx="111.3" cy="111.1" r="2.03" />
+                        <circle cx="115.6" cy="111.1" r="2.03" />
+                        <circle cx="119.9" cy="111.1" r="2.03" />
+                        <circle cx="91.95" cy="114.83" r="1.9" />
+                        <circle cx="96.25" cy="114.83" r="1.9" />
+                        <circle cx="100.55" cy="114.83" r="1.9" />
+                        <circle cx="104.85" cy="114.83" r="1.9" />
+                        <circle cx="109.15" cy="114.83" r="1.9" />
+                        <circle cx="113.45" cy="114.83" r="1.9" />
+                        <circle cx="117.75" cy="114.83" r="1.9" />
+                        <circle cx="122.05" cy="114.83" r="1.9" />
+                        <circle cx="89.8" cy="118.55" r="1.78" />
+                        <circle cx="94.1" cy="118.55" r="1.78" />
+                        <circle cx="98.4" cy="118.55" r="1.78" />
+                        <circle cx="102.7" cy="118.55" r="1.78" />
+                        <circle cx="107" cy="118.55" r="1.78" />
+                        <circle cx="111.3" cy="118.55" r="1.78" />
+                        <circle cx="115.6" cy="118.55" r="1.78" />
+                        <circle cx="119.9" cy="118.55" r="1.78" />
+                        <circle cx="124.2" cy="118.55" r="1.78" />
+                        <circle cx="87.65" cy="122.28" r="1.66" />
+                        <circle cx="91.95" cy="122.28" r="1.66" />
+                        <circle cx="96.25" cy="122.28" r="1.66" />
+                        <circle cx="100.55" cy="122.28" r="1.66" />
+                        <circle cx="104.85" cy="122.28" r="1.66" />
+                        <circle cx="109.15" cy="122.28" r="1.66" />
+                        <circle cx="113.45" cy="122.28" r="1.66" />
+                        <circle cx="117.75" cy="122.28" r="1.66" />
+                        <circle cx="122.05" cy="122.28" r="1.66" />
+                        <circle cx="126.35" cy="122.28" r="1.66" />
+                        <circle cx="89.8" cy="126" r="1.53" />
+                        <circle cx="94.1" cy="126" r="1.53" />
+                        <circle cx="98.4" cy="126" r="1.53" />
+                        <circle cx="102.7" cy="126" r="1.53" />
+                        <circle cx="107" cy="126" r="1.53" />
+                        <circle cx="111.3" cy="126" r="1.53" />
+                        <circle cx="115.6" cy="126" r="1.53" />
+                        <circle cx="119.9" cy="126" r="1.53" />
+                        <circle cx="124.2" cy="126" r="1.53" />
+                        <circle cx="87.65" cy="129.72" r="1.41" />
+                        <circle cx="91.95" cy="129.72" r="1.41" />
+                        <circle cx="96.25" cy="129.72" r="1.41" />
+                        <circle cx="100.55" cy="129.72" r="1.41" />
+                        <circle cx="104.85" cy="129.72" r="1.41" />
+                        <circle cx="109.15" cy="129.72" r="1.41" />
+                        <circle cx="113.45" cy="129.72" r="1.41" />
+                        <circle cx="117.75" cy="129.72" r="1.41" />
+                        <circle cx="122.05" cy="129.72" r="1.41" />
+                        <circle cx="126.35" cy="129.72" r="1.41" />
+                        <circle cx="89.8" cy="133.45" r="1.29" />
+                        <circle cx="94.1" cy="133.45" r="1.29" />
+                        <circle cx="98.4" cy="133.45" r="1.29" />
+                        <circle cx="102.7" cy="133.45" r="1.29" />
+                        <circle cx="107" cy="133.45" r="1.29" />
+                        <circle cx="111.3" cy="133.45" r="1.29" />
+                        <circle cx="115.6" cy="133.45" r="1.29" />
+                        <circle cx="119.9" cy="133.45" r="1.29" />
+                        <circle cx="124.2" cy="133.45" r="1.29" />
+                        <circle cx="91.95" cy="137.17" r="1.16" />
+                        <circle cx="96.25" cy="137.17" r="1.16" />
+                        <circle cx="100.55" cy="137.17" r="1.16" />
+                        <circle cx="104.85" cy="137.17" r="1.16" />
+                        <circle cx="109.15" cy="137.17" r="1.16" />
+                        <circle cx="113.45" cy="137.17" r="1.16" />
+                        <circle cx="117.75" cy="137.17" r="1.16" />
+                        <circle cx="122.05" cy="137.17" r="1.16" />
+                        <circle cx="94.1" cy="140.9" r="1.04" />
+                        <circle cx="98.4" cy="140.9" r="1.04" />
+                        <circle cx="102.7" cy="140.9" r="1.04" />
+                        <circle cx="107" cy="140.9" r="1.04" />
+                        <circle cx="111.3" cy="140.9" r="1.04" />
+                        <circle cx="115.6" cy="140.9" r="1.04" />
+                        <circle cx="119.9" cy="140.9" r="1.04" />
+                        <circle cx="100.55" cy="144.62" r="0.92" />
+                        <circle cx="104.85" cy="144.62" r="0.92" />
+                        <circle cx="109.15" cy="144.62" r="0.92" />
+                        <circle cx="113.45" cy="144.62" r="0.92" />
+                      </g>
+                    </g>
+                  </g>
+                </svg>
+                <div class="wordmark">Ink<span>Pilot</span></div>
+              </div>
+              <figcaption>
+                <strong>06A Fine halftone</strong><small>Small dots that fade from solid to light</small
+                ><a
+                  class="file-dark"
+                  href="logos/stacked-sheets-fine-dark.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Stacked sheets Fine halftone SVG file"
+                  >Open SVG</a
+                ><a
+                  class="file-light"
+                  href="logos/stacked-sheets-fine-light.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Stacked sheets Fine halftone SVG file"
+                  >Open SVG</a
+                ><a
+                  class="file-mono"
+                  href="logos/stacked-sheets-fine-mono.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Stacked sheets Fine halftone SVG file"
+                  >Open SVG</a
+                ><svg class="logo" viewBox="0 0 240 240" width="38" height="38" aria-hidden="true">
+                  <use href="#mark-sheets-fine" />
+                </svg>
+              </figcaption>
+            </figure>
+            <!-- 06B Full colour -->
+            <figure class="logoCard">
+              <div class="logoStage">
+                <svg
+                  class="logo"
+                  viewBox="0 0 240 240"
+                  width="210"
+                  height="210"
+                  role="img"
+                  aria-label="Stacked sheets, Full colour logo concept"
+                >
+                  <g id="mark-sheets-full-colour">
+                    <defs>
+                      <clipPath id="mark-sheets-full-colour-c">
+                        <path
+                          d="M103 84C110.2 98.4 123 109.6 123 124A20 20 0 0 1 83 124C83 109.6 95.8 98.4 103 84Z"
+                        />
+                      </clipPath>
+                    </defs>
+                    <path
+                      class="logo-line"
+                      d="M93 34C97 53 143 53 147 34L170 41Q178 44 183 51L213 91Q216 96 211 100L193 113Q189 116 185 111L175 98V199Q175 208 166 208H74Q65 208 65 199V98L55 111Q51 116 47 113L29 100Q24 96 27 91L57 51Q62 44 70 41Z"
+                      stroke-width="8"
+                    />
+                    <path
+                      class="logo-by"
+                      d="M157.2 108.6Q157.2 106 159.8 106L160.4 106Q163 106 163 108.6L163 179.4Q163 182 160.4 182L105.6 182Q103 182 103 179.4L103 178.8Q103 176.2 105.6 176.2L154.6 176.2Q157.2 176.2 157.2 173.6Z"
+                    />
+                    <path
+                      class="logo-bm"
+                      d="M147.2 98.6Q147.2 96 149.8 96L150.4 96Q153 96 153 98.6L153 169.4Q153 172 150.4 172L95.6 172Q93 172 93 169.4L93 168.8Q93 166.2 95.6 166.2L144.6 166.2Q147.2 166.2 147.2 163.6Z"
+                    />
+                    <path
+                      class="logo-bc"
+                      d="M137.2 88.6Q137.2 86 139.8 86L140.4 86Q143 86 143 88.6L143 159.4Q143 162 140.4 162L85.6 162Q83 162 83 159.4L83 158.8Q83 156.2 85.6 156.2L134.6 156.2Q137.2 156.2 137.2 153.6Z"
+                    />
+                    <path
+                      class="logo-paper"
+                      d="M73 84Q73 76 81 76L125 76Q133 76 133 84L133 144Q133 152 125 152L81 152Q73 152 73 144Z"
+                    />
+                    <g clip-path="url(#mark-sheets-full-colour-c)">
+                      <g class="logo-dc">
+                        <circle cx="103" cy="87.63" r="1.85" />
+                        <circle cx="103" cy="94.9" r="1.92" />
+                        <circle cx="96.7" cy="98.54" r="2.11" />
+                        <circle cx="109.3" cy="98.54" r="1.74" />
+                        <circle cx="90.4" cy="102.18" r="2.18" />
+                        <circle cx="103" cy="102.18" r="1.97" />
+                        <circle cx="115.6" cy="102.18" r="1.52" />
+                        <circle cx="96.7" cy="105.81" r="2.19" />
+                        <circle cx="109.3" cy="105.81" r="1.74" />
+                        <circle cx="90.4" cy="109.45" r="2.2" />
+                        <circle cx="103" cy="109.45" r="1.96" />
+                        <circle cx="115.6" cy="109.45" r="1.49" />
+                        <circle cx="96.7" cy="113.09" r="2.17" />
+                        <circle cx="109.3" cy="113.09" r="1.71" />
+                        <circle cx="90.4" cy="116.73" r="2.16" />
+                        <circle cx="103" cy="116.73" r="1.92" />
+                        <circle cx="115.6" cy="116.73" r="1.46" />
+                        <circle cx="84.1" cy="120.36" r="1.92" />
+                        <circle cx="96.7" cy="120.36" r="2.07" />
+                        <circle cx="109.3" cy="120.36" r="1.67" />
+                        <circle cx="121.9" cy="120.36" r="1.45" />
+                        <circle cx="90.4" cy="124" r="2.02" />
+                        <circle cx="103" cy="124" r="1.85" />
+                        <circle cx="115.6" cy="124" r="1.45" />
+                        <circle cx="84.1" cy="127.64" r="1.83" />
+                        <circle cx="96.7" cy="127.64" r="1.93" />
+                        <circle cx="109.3" cy="127.64" r="1.61" />
+                        <circle cx="121.9" cy="127.64" r="1.45" />
+                        <circle cx="90.4" cy="131.27" r="1.87" />
+                        <circle cx="103" cy="131.27" r="1.74" />
+                        <circle cx="115.6" cy="131.27" r="1.45" />
+                        <circle cx="96.7" cy="134.91" r="1.79" />
+                        <circle cx="109.3" cy="134.91" r="1.52" />
+                        <circle cx="90.4" cy="138.55" r="1.72" />
+                        <circle cx="103" cy="138.55" r="1.62" />
+                        <circle cx="115.6" cy="138.55" r="1.45" />
+                        <circle cx="96.7" cy="142.19" r="1.64" />
+                        <circle cx="109.3" cy="142.19" r="1.45" />
+                        <circle cx="103" cy="145.82" r="1.48" />
+                      </g>
+                      <g class="logo-dm">
+                        <circle cx="100.9" cy="91.27" r="1.45" />
+                        <circle cx="107.2" cy="94.9" r="1.64" />
+                        <circle cx="100.9" cy="98.54" r="1.53" />
+                        <circle cx="94.6" cy="102.18" r="1.45" />
+                        <circle cx="107.2" cy="102.18" r="1.76" />
+                        <circle cx="88.3" cy="105.81" r="1.45" />
+                        <circle cx="100.9" cy="105.81" r="1.6" />
+                        <circle cx="113.5" cy="105.81" r="1.97" />
+                        <circle cx="94.6" cy="109.45" r="1.45" />
+                        <circle cx="107.2" cy="109.45" r="1.85" />
+                        <circle cx="119.8" cy="109.45" r="2.08" />
+                        <circle cx="88.3" cy="113.09" r="1.45" />
+                        <circle cx="100.9" cy="113.09" r="1.65" />
+                        <circle cx="113.5" cy="113.09" r="2.09" />
+                        <circle cx="94.6" cy="116.73" r="1.45" />
+                        <circle cx="107.2" cy="116.73" r="1.9" />
+                        <circle cx="119.8" cy="116.73" r="2.2" />
+                        <circle cx="88.3" cy="120.36" r="1.45" />
+                        <circle cx="100.9" cy="120.36" r="1.67" />
+                        <circle cx="113.5" cy="120.36" r="2.14" />
+                        <circle cx="82" cy="124" r="1.45" />
+                        <circle cx="94.6" cy="124" r="1.45" />
+                        <circle cx="107.2" cy="124" r="1.9" />
+                        <circle cx="119.8" cy="124" r="2.2" />
+                        <circle cx="88.3" cy="127.64" r="1.45" />
+                        <circle cx="100.9" cy="127.64" r="1.65" />
+                        <circle cx="113.5" cy="127.64" r="2.08" />
+                        <circle cx="94.6" cy="131.27" r="1.45" />
+                        <circle cx="107.2" cy="131.27" r="1.84" />
+                        <circle cx="119.8" cy="131.27" r="2.06" />
+                        <circle cx="88.3" cy="134.91" r="1.45" />
+                        <circle cx="100.9" cy="134.91" r="1.6" />
+                        <circle cx="113.5" cy="134.91" r="1.95" />
+                        <circle cx="94.6" cy="138.55" r="1.45" />
+                        <circle cx="107.2" cy="138.55" r="1.75" />
+                        <circle cx="100.9" cy="142.19" r="1.52" />
+                      </g>
+                      <g class="logo-dy">
+                        <circle cx="105.1" cy="91.27" r="1.45" />
+                        <circle cx="98.8" cy="94.9" r="1.45" />
+                        <circle cx="105.1" cy="98.54" r="1.45" />
+                        <circle cx="98.8" cy="102.18" r="1.45" />
+                        <circle cx="111.4" cy="102.18" r="1.45" />
+                        <circle cx="92.5" cy="105.81" r="1.45" />
+                        <circle cx="105.1" cy="105.81" r="1.52" />
+                        <circle cx="117.7" cy="105.81" r="1.45" />
+                        <circle cx="86.2" cy="109.45" r="1.45" />
+                        <circle cx="98.8" cy="109.45" r="1.58" />
+                        <circle cx="111.4" cy="109.45" r="1.54" />
+                        <circle cx="92.5" cy="113.09" r="1.57" />
+                        <circle cx="105.1" cy="113.09" r="1.67" />
+                        <circle cx="117.7" cy="113.09" r="1.48" />
+                        <circle cx="86.2" cy="116.73" r="1.48" />
+                        <circle cx="98.8" cy="116.73" r="1.72" />
+                        <circle cx="111.4" cy="116.73" r="1.67" />
+                        <circle cx="92.5" cy="120.36" r="1.69" />
+                        <circle cx="105.1" cy="120.36" r="1.81" />
+                        <circle cx="117.7" cy="120.36" r="1.58" />
+                        <circle cx="86.2" cy="124" r="1.57" />
+                        <circle cx="98.8" cy="124" r="1.86" />
+                        <circle cx="111.4" cy="124" r="1.79" />
+                        <circle cx="124" cy="124" r="1.45" />
+                        <circle cx="92.5" cy="127.64" r="1.8" />
+                        <circle cx="105.1" cy="127.64" r="1.95" />
+                        <circle cx="117.7" cy="127.64" r="1.68" />
+                        <circle cx="86.2" cy="131.27" r="1.65" />
+                        <circle cx="98.8" cy="131.27" r="2" />
+                        <circle cx="111.4" cy="131.27" r="1.9" />
+                        <circle cx="92.5" cy="134.91" r="1.89" />
+                        <circle cx="105.1" cy="134.91" r="2.1" />
+                        <circle cx="117.7" cy="134.91" r="1.75" />
+                        <circle cx="98.8" cy="138.55" r="2.12" />
+                        <circle cx="111.4" cy="138.55" r="1.99" />
+                        <circle cx="105.1" cy="142.19" r="2.2" />
+                      </g>
+                    </g>
+                  </g>
+                </svg>
+                <div class="wordmark">Ink<span>Pilot</span></div>
+              </div>
+              <figcaption>
+                <strong>06B Full colour</strong><small>Cyan, magenta and yellow dots build the drop</small
+                ><a
+                  class="file-dark"
+                  href="logos/stacked-sheets-full-colour-dark.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Stacked sheets Full colour SVG file"
+                  >Open SVG</a
+                ><a
+                  class="file-light"
+                  href="logos/stacked-sheets-full-colour-light.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Stacked sheets Full colour SVG file"
+                  >Open SVG</a
+                ><a
+                  class="file-mono"
+                  href="logos/stacked-sheets-full-colour-mono.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Stacked sheets Full colour SVG file"
+                  >Open SVG</a
+                ><svg class="logo" viewBox="0 0 240 240" width="38" height="38" aria-hidden="true">
+                  <use href="#mark-sheets-full-colour" />
+                </svg>
+              </figcaption>
+            </figure>
+            <!-- 06C Spectrum -->
+            <figure class="logoCard">
+              <div class="logoStage">
+                <svg
+                  class="logo"
+                  viewBox="0 0 240 240"
+                  width="210"
+                  height="210"
+                  role="img"
+                  aria-label="Stacked sheets, Spectrum logo concept"
+                >
+                  <g id="mark-sheets-spectrum">
+                    <defs>
+                      <clipPath id="mark-sheets-spectrum-c">
+                        <path
+                          d="M107 86C114.2 100.4 127 111.6 127 126A20 20 0 0 1 87 126C87 111.6 99.8 100.4 107 86Z"
+                        />
+                      </clipPath>
+                    </defs>
+                    <path
+                      class="logo-line"
+                      d="M93 34C97 53 143 53 147 34L170 41Q178 44 183 51L213 91Q216 96 211 100L193 113Q189 116 185 111L175 98V199Q175 208 166 208H74Q65 208 65 199V98L55 111Q51 116 47 113L29 100Q24 96 27 91L57 51Q62 44 70 41Z"
+                      stroke-width="8"
+                    />
+                    <path
+                      class="logo-l3"
+                      d="M155.5 107Q155.5 104 158.5 104L160 104Q163 104 163 107L163 177Q163 180 160 180L106 180Q103 180 103 177L103 175.5Q103 172.5 106 172.5L152.5 172.5Q155.5 172.5 155.5 169.5Z"
+                    />
+                    <path
+                      class="logo-l2"
+                      d="M142.5 94Q142.5 91 145.5 91L147 91Q150 91 150 94L150 164Q150 167 147 167L93 167Q90 167 90 164L90 162.5Q90 159.5 93 159.5L139.5 159.5Q142.5 159.5 142.5 156.5Z"
+                    />
+                    <path
+                      class="logo-film"
+                      d="M78.5 86.5Q78.5 79.5 85.5 79.5L128.5 79.5Q135.5 79.5 135.5 86.5L135.5 145.5Q135.5 152.5 128.5 152.5L85.5 152.5Q78.5 152.5 78.5 145.5Z"
+                    />
+                    <g clip-path="url(#mark-sheets-spectrum-c)">
+                      <g class="logo-s0">
+                        <circle cx="107" cy="88.76" r="2.3" />
+                        <circle cx="104.85" cy="92.49" r="2.3" />
+                      </g>
+                      <g class="logo-s1">
+                        <circle cx="109.15" cy="92.49" r="2.3" />
+                        <circle cx="102.7" cy="96.21" r="2.3" />
+                        <circle cx="107" cy="96.21" r="2.3" />
+                        <circle cx="111.3" cy="96.21" r="2.3" />
+                        <circle cx="100.55" cy="99.93" r="2.3" />
+                        <circle cx="104.85" cy="99.93" r="2.3" />
+                        <circle cx="109.15" cy="99.93" r="2.3" />
+                        <circle cx="113.45" cy="99.93" r="2.3" />
+                        <circle cx="98.4" cy="103.66" r="2.3" />
+                        <circle cx="102.7" cy="103.66" r="2.3" />
+                        <circle cx="107" cy="103.66" r="2.3" />
+                        <circle cx="96.25" cy="107.38" r="2.29" />
+                      </g>
+                      <g class="logo-s2">
+                        <circle cx="111.3" cy="103.66" r="2.3" />
+                        <circle cx="115.6" cy="103.66" r="2.3" />
+                        <circle cx="100.55" cy="107.38" r="2.29" />
+                        <circle cx="104.85" cy="107.38" r="2.29" />
+                        <circle cx="109.15" cy="107.38" r="2.29" />
+                        <circle cx="113.45" cy="107.38" r="2.29" />
+                        <circle cx="117.75" cy="107.38" r="2.29" />
+                        <circle cx="94.1" cy="111.1" r="2.21" />
+                        <circle cx="98.4" cy="111.1" r="2.21" />
+                        <circle cx="102.7" cy="111.1" r="2.21" />
+                        <circle cx="107" cy="111.1" r="2.21" />
+                        <circle cx="111.3" cy="111.1" r="2.21" />
+                        <circle cx="115.6" cy="111.1" r="2.21" />
+                        <circle cx="91.95" cy="114.83" r="2.13" />
+                        <circle cx="96.25" cy="114.83" r="2.13" />
+                        <circle cx="100.55" cy="114.83" r="2.13" />
+                        <circle cx="104.85" cy="114.83" r="2.13" />
+                        <circle cx="109.15" cy="114.83" r="2.13" />
+                        <circle cx="89.8" cy="118.55" r="2.05" />
+                        <circle cx="94.1" cy="118.55" r="2.05" />
+                        <circle cx="98.4" cy="118.55" r="2.05" />
+                        <circle cx="87.65" cy="122.28" r="1.97" />
+                        <circle cx="91.95" cy="122.28" r="1.97" />
+                      </g>
+                      <g class="logo-s3">
+                        <circle cx="119.9" cy="111.1" r="2.21" />
+                        <circle cx="113.45" cy="114.83" r="2.13" />
+                        <circle cx="117.75" cy="114.83" r="2.13" />
+                        <circle cx="122.05" cy="114.83" r="2.13" />
+                        <circle cx="102.7" cy="118.55" r="2.05" />
+                        <circle cx="107" cy="118.55" r="2.05" />
+                        <circle cx="111.3" cy="118.55" r="2.05" />
+                        <circle cx="115.6" cy="118.55" r="2.05" />
+                        <circle cx="119.9" cy="118.55" r="2.05" />
+                        <circle cx="124.2" cy="118.55" r="2.05" />
+                        <circle cx="96.25" cy="122.28" r="1.97" />
+                        <circle cx="100.55" cy="122.28" r="1.97" />
+                        <circle cx="104.85" cy="122.28" r="1.97" />
+                        <circle cx="109.15" cy="122.28" r="1.97" />
+                        <circle cx="113.45" cy="122.28" r="1.97" />
+                        <circle cx="117.75" cy="122.28" r="1.97" />
+                        <circle cx="89.8" cy="126" r="1.89" />
+                        <circle cx="94.1" cy="126" r="1.89" />
+                        <circle cx="98.4" cy="126" r="1.89" />
+                        <circle cx="102.7" cy="126" r="1.89" />
+                        <circle cx="107" cy="126" r="1.89" />
+                        <circle cx="87.65" cy="129.72" r="1.8" />
+                        <circle cx="91.95" cy="129.72" r="1.8" />
+                        <circle cx="96.25" cy="129.72" r="1.8" />
+                        <circle cx="100.55" cy="129.72" r="1.8" />
+                        <circle cx="89.8" cy="133.45" r="1.72" />
+                        <circle cx="94.1" cy="133.45" r="1.72" />
+                      </g>
+                      <g class="logo-s4">
+                        <circle cx="122.05" cy="122.28" r="1.97" />
+                        <circle cx="126.35" cy="122.28" r="1.97" />
+                        <circle cx="111.3" cy="126" r="1.89" />
+                        <circle cx="115.6" cy="126" r="1.89" />
+                        <circle cx="119.9" cy="126" r="1.89" />
+                        <circle cx="124.2" cy="126" r="1.89" />
+                        <circle cx="104.85" cy="129.72" r="1.8" />
+                        <circle cx="109.15" cy="129.72" r="1.8" />
+                        <circle cx="113.45" cy="129.72" r="1.8" />
+                        <circle cx="117.75" cy="129.72" r="1.8" />
+                        <circle cx="122.05" cy="129.72" r="1.8" />
+                        <circle cx="126.35" cy="129.72" r="1.8" />
+                        <circle cx="98.4" cy="133.45" r="1.72" />
+                        <circle cx="102.7" cy="133.45" r="1.72" />
+                        <circle cx="107" cy="133.45" r="1.72" />
+                        <circle cx="111.3" cy="133.45" r="1.72" />
+                        <circle cx="115.6" cy="133.45" r="1.72" />
+                        <circle cx="91.95" cy="137.17" r="1.64" />
+                        <circle cx="96.25" cy="137.17" r="1.64" />
+                        <circle cx="100.55" cy="137.17" r="1.64" />
+                        <circle cx="104.85" cy="137.17" r="1.64" />
+                        <circle cx="109.15" cy="137.17" r="1.64" />
+                        <circle cx="94.1" cy="140.9" r="1.56" />
+                        <circle cx="98.4" cy="140.9" r="1.56" />
+                        <circle cx="102.7" cy="140.9" r="1.56" />
+                      </g>
+                      <g class="logo-s5">
+                        <circle cx="119.9" cy="133.45" r="1.72" />
+                        <circle cx="124.2" cy="133.45" r="1.72" />
+                        <circle cx="113.45" cy="137.17" r="1.64" />
+                        <circle cx="117.75" cy="137.17" r="1.64" />
+                        <circle cx="122.05" cy="137.17" r="1.64" />
+                        <circle cx="107" cy="140.9" r="1.56" />
+                        <circle cx="111.3" cy="140.9" r="1.56" />
+                        <circle cx="115.6" cy="140.9" r="1.56" />
+                        <circle cx="119.9" cy="140.9" r="1.56" />
+                        <circle cx="100.55" cy="144.62" r="1.48" />
+                        <circle cx="104.85" cy="144.62" r="1.48" />
+                        <circle cx="109.15" cy="144.62" r="1.48" />
+                        <circle cx="113.45" cy="144.62" r="1.48" />
+                      </g>
+                    </g>
+                  </g>
+                </svg>
+                <div class="wordmark">Ink<span>Pilot</span></div>
+              </div>
+              <figcaption>
+                <strong>06C Spectrum</strong><small>Small dots run through the whole colour range</small
+                ><a
+                  class="file-dark"
+                  href="logos/stacked-sheets-spectrum-dark.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Stacked sheets Spectrum SVG file"
+                  >Open SVG</a
+                ><a
+                  class="file-light"
+                  href="logos/stacked-sheets-spectrum-light.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Stacked sheets Spectrum SVG file"
+                  >Open SVG</a
+                ><a
+                  class="file-mono"
+                  href="logos/stacked-sheets-spectrum-mono.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Stacked sheets Spectrum SVG file"
+                  >Open SVG</a
+                ><svg class="logo" viewBox="0 0 240 240" width="38" height="38" aria-hidden="true">
+                  <use href="#mark-sheets-spectrum" />
+                </svg>
+              </figcaption>
+            </figure>
+            <!-- 06D Centred stack -->
+            <figure class="logoCard">
+              <div class="logoStage">
+                <svg
+                  class="logo"
+                  viewBox="0 0 240 240"
+                  width="210"
+                  height="210"
+                  role="img"
+                  aria-label="Stacked sheets, Centred stack logo concept"
+                >
+                  <g id="mark-sheets-centred">
+                    <path
+                      class="logo-line"
+                      d="M93 34C97 53 143 53 147 34L170 41Q178 44 183 51L213 91Q216 96 211 100L193 113Q189 116 185 111L175 98V199Q175 208 166 208H74Q65 208 65 199V98L55 111Q51 116 47 113L29 100Q24 96 27 91L57 51Q62 44 70 41Z"
+                      stroke-width="8"
+                    />
+                    <path
+                      class="logo-l3"
+                      d="M98 77Q98 74 101 74L139 74Q142 74 142 77L142 77.5Q142 80.5 139 80.5L101 80.5Q98 80.5 98 77.5Z"
+                    />
+                    <path
+                      class="logo-l2"
+                      d="M90 88Q90 85 93 85L147 85Q150 85 150 88L150 88.5Q150 91.5 147 91.5L93 91.5Q90 91.5 90 88.5Z"
+                    />
+                    <path
+                      class="logo-top"
+                      d="M82 105Q82 96 91 96L149 96Q158 96 158 105L158 169Q158 178 149 178L91 178Q82 178 82 169Z"
+                    />
+                    <path
+                      class="logo-ink"
+                      d="M120 102C127.56 117.46 140.73 129.64 141.91 144.8H98.09C99.27 129.64 112.44 117.46 120 102Z"
+                    />
+                    <g class="logo-ink">
+                      <circle cx="101.79" cy="144.8" r="3.7" />
+                      <circle cx="107.86" cy="144.8" r="3.7" />
+                      <circle cx="113.93" cy="144.8" r="3.7" />
+                      <circle cx="120" cy="144.8" r="3.7" />
+                      <circle cx="126.07" cy="144.8" r="3.7" />
+                      <circle cx="132.14" cy="144.8" r="3.7" />
+                      <circle cx="138.21" cy="144.8" r="3.7" />
+                      <circle cx="101.5" cy="150.33" r="3.25" />
+                      <circle cx="108.9" cy="150.33" r="3.25" />
+                      <circle cx="116.3" cy="150.33" r="3.25" />
+                      <circle cx="123.7" cy="150.33" r="3.25" />
+                      <circle cx="131.1" cy="150.33" r="3.25" />
+                      <circle cx="138.5" cy="150.33" r="3.25" />
+                      <circle cx="102.66" cy="155.85" r="2.8" />
+                      <circle cx="111.33" cy="155.85" r="2.8" />
+                      <circle cx="120" cy="155.85" r="2.8" />
+                      <circle cx="128.67" cy="155.85" r="2.8" />
+                      <circle cx="137.34" cy="155.85" r="2.8" />
+                      <circle cx="105.7" cy="161.38" r="2.35" />
+                      <circle cx="115.23" cy="161.38" r="2.35" />
+                      <circle cx="124.77" cy="161.38" r="2.35" />
+                      <circle cx="134.3" cy="161.38" r="2.35" />
+                      <circle cx="112.54" cy="166.91" r="1.9" />
+                      <circle cx="120" cy="166.91" r="1.9" />
+                      <circle cx="127.46" cy="166.91" r="1.9" />
+                    </g>
+                  </g>
+                </svg>
+                <div class="wordmark">Ink<span>Pilot</span></div>
+              </div>
+              <figcaption>
+                <strong>06D Centred stack</strong
+                ><small>Sheets rise behind the front one, fully symmetrical</small
+                ><a
+                  class="file-dark"
+                  href="logos/stacked-sheets-centred-dark.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Stacked sheets Centred stack SVG file"
+                  >Open SVG</a
+                ><a
+                  class="file-light"
+                  href="logos/stacked-sheets-centred-light.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Stacked sheets Centred stack SVG file"
+                  >Open SVG</a
+                ><a
+                  class="file-mono"
+                  href="logos/stacked-sheets-centred-mono.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Stacked sheets Centred stack SVG file"
+                  >Open SVG</a
+                ><svg class="logo" viewBox="0 0 240 240" width="38" height="38" aria-hidden="true">
+                  <use href="#mark-sheets-centred" />
+                </svg>
+              </figcaption>
+            </figure>
+            <!-- 06E Fanned sheets -->
+            <figure class="logoCard">
+              <div class="logoStage">
+                <svg
+                  class="logo"
+                  viewBox="0 0 240 240"
+                  width="210"
+                  height="210"
+                  role="img"
+                  aria-label="Stacked sheets, Fanned sheets logo concept"
+                >
+                  <g id="mark-sheets-fan">
+                    <defs>
+                      <mask
+                        id="mark-sheets-fan-a"
+                        maskUnits="userSpaceOnUse"
+                        x="0"
+                        y="0"
+                        width="240"
+                        height="240"
+                      >
+                        <path fill="#fff" d="M0 0H240V240H0Z" />
+                        <path
+                          d="M94 98Q94 90 102 90L138 90Q146 90 146 98L146 160Q146 168 138 168L102 168Q94 168 94 160Z"
+                          stroke="#000"
+                          stroke-width="9"
+                        />
+                      </mask>
+                    </defs>
+                    <path
+                      class="logo-line"
+                      d="M93 34C97 53 143 53 147 34L170 41Q178 44 183 51L213 91Q216 96 211 100L193 113Q189 116 185 111L175 98V199Q175 208 166 208H74Q65 208 65 199V98L55 111Q51 116 47 113L29 100Q24 96 27 91L57 51Q62 44 70 41Z"
+                      stroke-width="8"
+                    />
+                    <g mask="url(#mark-sheets-fan-a)">
+                      <g transform="rotate(-12 120 205)">
+                        <path
+                          class="logo-l2"
+                          d="M97 103Q97 95 105 95L135 95Q143 95 143 103L143 155Q143 163 135 163L105 163Q97 163 97 155Z"
+                        />
+                      </g>
+                      <g transform="rotate(12 120 205)">
+                        <path
+                          class="logo-l3"
+                          d="M97 103Q97 95 105 95L135 95Q143 95 143 103L143 155Q143 163 135 163L105 163Q97 163 97 155Z"
+                        />
+                      </g>
+                    </g>
+                    <path
+                      class="logo-top"
+                      d="M94 98Q94 90 102 90L138 90Q146 90 146 98L146 160Q146 168 138 168L102 168Q94 168 94 160Z"
+                    />
+                    <path
+                      class="logo-ink"
+                      d="M120 99C126.54 113.12 137.96 124.24 138.93 138.1H101.07C102.04 124.24 113.46 113.12 120 99Z"
+                    />
+                    <g class="logo-ink">
+                      <circle cx="104.27" cy="138.1" r="3.2" />
+                      <circle cx="110.56" cy="138.1" r="3.2" />
+                      <circle cx="116.85" cy="138.1" r="3.2" />
+                      <circle cx="123.15" cy="138.1" r="3.2" />
+                      <circle cx="129.44" cy="138.1" r="3.2" />
+                      <circle cx="135.73" cy="138.1" r="3.2" />
+                      <circle cx="104.04" cy="142.86" r="2.83" />
+                      <circle cx="112.02" cy="142.86" r="2.83" />
+                      <circle cx="120" cy="142.86" r="2.83" />
+                      <circle cx="127.98" cy="142.86" r="2.83" />
+                      <circle cx="135.96" cy="142.86" r="2.83" />
+                      <circle cx="105.04" cy="147.62" r="2.45" />
+                      <circle cx="115.01" cy="147.62" r="2.45" />
+                      <circle cx="124.99" cy="147.62" r="2.45" />
+                      <circle cx="134.96" cy="147.62" r="2.45" />
+                      <circle cx="107.66" cy="152.37" r="2.08" />
+                      <circle cx="120" cy="152.37" r="2.08" />
+                      <circle cx="132.34" cy="152.37" r="2.08" />
+                      <circle cx="113.48" cy="157.13" r="1.7" />
+                      <circle cx="126.52" cy="157.13" r="1.7" />
+                    </g>
+                  </g>
+                </svg>
+                <div class="wordmark">Ink<span>Pilot</span></div>
+              </div>
+              <figcaption>
+                <strong>06E Fanned sheets</strong><small>Three films spread out like swatches</small
+                ><a
+                  class="file-dark"
+                  href="logos/stacked-sheets-fan-dark.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Stacked sheets Fanned sheets SVG file"
+                  >Open SVG</a
+                ><a
+                  class="file-light"
+                  href="logos/stacked-sheets-fan-light.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Stacked sheets Fanned sheets SVG file"
+                  >Open SVG</a
+                ><a
+                  class="file-mono"
+                  href="logos/stacked-sheets-fan-mono.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Stacked sheets Fanned sheets SVG file"
+                  >Open SVG</a
+                ><svg class="logo" viewBox="0 0 240 240" width="38" height="38" aria-hidden="true">
+                  <use href="#mark-sheets-fan" />
+                </svg>
+              </figcaption>
+            </figure>
+            <!-- 06F Reverse halftone -->
+            <figure class="logoCard">
+              <div class="logoStage">
+                <svg
+                  class="logo"
+                  viewBox="0 0 240 240"
+                  width="210"
+                  height="210"
+                  role="img"
+                  aria-label="Stacked sheets, Reverse halftone logo concept"
+                >
+                  <g id="mark-sheets-reverse">
+                    <path
+                      class="logo-line"
+                      d="M93 34C97 53 143 53 147 34L170 41Q178 44 183 51L213 91Q216 96 211 100L193 113Q189 116 185 111L175 98V199Q175 208 166 208H74Q65 208 65 199V98L55 111Q51 116 47 113L29 100Q24 96 27 91L57 51Q62 44 70 41Z"
+                      stroke-width="8"
+                    />
+                    <path
+                      class="logo-l3"
+                      d="M155.5 107Q155.5 104 158.5 104L160 104Q163 104 163 107L163 177Q163 180 160 180L106 180Q103 180 103 177L103 175.5Q103 172.5 106 172.5L152.5 172.5Q155.5 172.5 155.5 169.5Z"
+                    />
+                    <path
+                      class="logo-l2"
+                      d="M142.5 94Q142.5 91 145.5 91L147 91Q150 91 150 94L150 164Q150 167 147 167L93 167Q90 167 90 164L90 162.5Q90 159.5 93 159.5L139.5 159.5Q142.5 159.5 142.5 156.5Z"
+                    />
+                    <g class="logo-l2">
+                      <circle cx="79.6" cy="80.6" r="1.06" />
+                      <circle cx="85.2" cy="80.6" r="1.06" />
+                      <circle cx="90.8" cy="80.6" r="1.06" />
+                      <circle cx="96.4" cy="80.6" r="1.06" />
+                      <circle cx="102" cy="80.6" r="1.06" />
+                      <circle cx="107.6" cy="80.6" r="1.06" />
+                      <circle cx="113.2" cy="80.6" r="1.06" />
+                      <circle cx="118.8" cy="80.6" r="1.06" />
+                      <circle cx="124.4" cy="80.6" r="1.06" />
+                      <circle cx="130" cy="80.6" r="1.06" />
+                      <circle cx="82.4" cy="85.45" r="1.17" />
+                      <circle cx="88" cy="85.45" r="1.17" />
+                      <circle cx="93.6" cy="85.45" r="1.17" />
+                      <circle cx="99.2" cy="85.45" r="1.17" />
+                      <circle cx="104.8" cy="85.45" r="1.17" />
+                      <circle cx="110.4" cy="85.45" r="1.17" />
+                      <circle cx="116" cy="85.45" r="1.17" />
+                      <circle cx="121.6" cy="85.45" r="1.17" />
+                      <circle cx="127.2" cy="85.45" r="1.17" />
+                      <circle cx="132.8" cy="85.45" r="1.17" />
+                      <circle cx="79.6" cy="90.3" r="1.28" />
+                      <circle cx="85.2" cy="90.3" r="1.28" />
+                      <circle cx="90.8" cy="90.3" r="1.28" />
+                      <circle cx="96.4" cy="90.3" r="1.28" />
+                      <circle cx="102" cy="90.3" r="1.28" />
+                      <circle cx="113.2" cy="90.3" r="1.28" />
+                      <circle cx="118.8" cy="90.3" r="1.28" />
+                      <circle cx="124.4" cy="90.3" r="1.28" />
+                      <circle cx="130" cy="90.3" r="1.28" />
+                      <circle cx="82.4" cy="95.15" r="1.39" />
+                      <circle cx="88" cy="95.15" r="1.39" />
+                      <circle cx="93.6" cy="95.15" r="1.39" />
+                      <circle cx="99.2" cy="95.15" r="1.39" />
+                      <circle cx="116" cy="95.15" r="1.39" />
+                      <circle cx="121.6" cy="95.15" r="1.39" />
+                      <circle cx="127.2" cy="95.15" r="1.39" />
+                      <circle cx="132.8" cy="95.15" r="1.39" />
+                      <circle cx="79.6" cy="100" r="1.51" />
+                      <circle cx="85.2" cy="100" r="1.51" />
+                      <circle cx="90.8" cy="100" r="1.51" />
+                      <circle cx="96.4" cy="100" r="1.51" />
+                      <circle cx="118.8" cy="100" r="1.51" />
+                      <circle cx="124.4" cy="100" r="1.51" />
+                      <circle cx="130" cy="100" r="1.51" />
+                      <circle cx="82.4" cy="104.85" r="1.62" />
+                      <circle cx="88" cy="104.85" r="1.62" />
+                      <circle cx="121.6" cy="104.85" r="1.62" />
+                      <circle cx="127.2" cy="104.85" r="1.62" />
+                      <circle cx="132.8" cy="104.85" r="1.62" />
+                      <circle cx="79.6" cy="109.7" r="1.73" />
+                      <circle cx="85.2" cy="109.7" r="1.73" />
+                      <circle cx="124.4" cy="109.7" r="1.73" />
+                      <circle cx="130" cy="109.7" r="1.73" />
+                      <circle cx="82.4" cy="114.55" r="1.84" />
+                      <circle cx="127.2" cy="114.55" r="1.84" />
+                      <circle cx="132.8" cy="114.55" r="1.84" />
+                      <circle cx="79.6" cy="119.4" r="1.95" />
+                      <circle cx="85.2" cy="119.4" r="1.95" />
+                      <circle cx="130" cy="119.4" r="1.95" />
+                      <circle cx="82.4" cy="124.25" r="2.06" />
+                      <circle cx="132.8" cy="124.25" r="2.06" />
+                      <circle cx="79.6" cy="129.1" r="2.18" />
+                      <circle cx="85.2" cy="129.1" r="2.18" />
+                      <circle cx="130" cy="129.1" r="2.18" />
+                      <circle cx="82.4" cy="133.95" r="2.29" />
+                      <circle cx="88" cy="133.95" r="2.29" />
+                      <circle cx="127.2" cy="133.95" r="2.29" />
+                      <circle cx="132.8" cy="133.95" r="2.29" />
+                      <circle cx="79.6" cy="138.8" r="2.4" />
+                      <circle cx="85.2" cy="138.8" r="2.4" />
+                      <circle cx="90.8" cy="138.8" r="2.4" />
+                      <circle cx="96.4" cy="138.8" r="2.4" />
+                      <circle cx="118.8" cy="138.8" r="2.4" />
+                      <circle cx="124.4" cy="138.8" r="2.4" />
+                      <circle cx="130" cy="138.8" r="2.4" />
+                      <circle cx="82.4" cy="143.64" r="2.51" />
+                      <circle cx="88" cy="143.64" r="2.51" />
+                      <circle cx="93.6" cy="143.64" r="2.51" />
+                      <circle cx="99.2" cy="143.64" r="2.51" />
+                      <circle cx="116" cy="143.64" r="2.51" />
+                      <circle cx="121.6" cy="143.64" r="2.51" />
+                      <circle cx="127.2" cy="143.64" r="2.51" />
+                      <circle cx="132.8" cy="143.64" r="2.51" />
+                      <circle cx="79.6" cy="148.49" r="2.62" />
+                      <circle cx="85.2" cy="148.49" r="2.62" />
+                      <circle cx="90.8" cy="148.49" r="2.62" />
+                      <circle cx="96.4" cy="148.49" r="2.62" />
+                      <circle cx="102" cy="148.49" r="2.62" />
+                      <circle cx="107.6" cy="148.49" r="2.62" />
+                      <circle cx="113.2" cy="148.49" r="2.62" />
+                      <circle cx="118.8" cy="148.49" r="2.62" />
+                      <circle cx="124.4" cy="148.49" r="2.62" />
+                      <circle cx="130" cy="148.49" r="2.62" />
+                    </g>
+                    <path
+                      class="logo-ink"
+                      d="M107 88C113.12 100.6 124 110.4 124 123A17 17 0 0 1 90 123C90 110.4 100.88 100.6 107 88Z"
+                    />
+                  </g>
+                </svg>
+                <div class="wordmark">Ink<span>Pilot</span></div>
+              </div>
+              <figcaption>
+                <strong>06F Reverse halftone</strong
+                ><small>The sheet is made of dots and the drop stays solid</small
+                ><a
+                  class="file-dark"
+                  href="logos/stacked-sheets-reverse-dark.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Stacked sheets Reverse halftone SVG file"
+                  >Open SVG</a
+                ><a
+                  class="file-light"
+                  href="logos/stacked-sheets-reverse-light.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Stacked sheets Reverse halftone SVG file"
+                  >Open SVG</a
+                ><a
+                  class="file-mono"
+                  href="logos/stacked-sheets-reverse-mono.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Stacked sheets Reverse halftone SVG file"
+                  >Open SVG</a
+                ><svg class="logo" viewBox="0 0 240 240" width="38" height="38" aria-hidden="true">
+                  <use href="#mark-sheets-reverse" />
+                </svg>
+              </figcaption>
+            </figure>
+            <!-- 06G Film positive -->
+            <figure class="logoCard">
+              <div class="logoStage">
+                <svg
+                  class="logo"
+                  viewBox="0 0 240 240"
+                  width="210"
+                  height="210"
+                  role="img"
+                  aria-label="Stacked sheets, Film positive logo concept"
+                >
+                  <g id="mark-sheets-film">
+                    <path
+                      class="logo-line"
+                      d="M93 34C97 53 143 53 147 34L170 41Q178 44 183 51L213 91Q216 96 211 100L193 113Q189 116 185 111L175 98V199Q175 208 166 208H74Q65 208 65 199V98L55 111Q51 116 47 113L29 100Q24 96 27 91L57 51Q62 44 70 41Z"
+                      stroke-width="8"
+                    />
+                    <path class="logo-thin" d="M161 104V170Q161 178 153 178H103" />
+                    <path class="logo-thin" d="M148 91V157Q148 165 140 165H90" />
+                    <path
+                      class="logo-thin"
+                      d="M79 87Q79 80 86 80L128 80Q135 80 135 87L135 145Q135 152 128 152L86 152Q79 152 79 145Z"
+                    />
+                    <path class="logo-mark" d="M83 89H93M88 84V94" />
+                    <circle class="logo-mark" cx="88" cy="89" r="2.8" />
+                    <path class="logo-mark" d="M121 89H131M126 84V94" />
+                    <circle class="logo-mark" cx="126" cy="89" r="2.8" />
+                    <path
+                      class="logo-spot"
+                      d="M107 93C112.84 105.03 123.02 114.5 123.93 126.3H90.07C90.98 114.5 101.16 105.03 107 93Z"
+                    />
+                    <g class="logo-spot">
+                      <circle cx="93.17" cy="126.3" r="3.1" />
+                      <circle cx="98.7" cy="126.3" r="3.1" />
+                      <circle cx="104.23" cy="126.3" r="3.1" />
+                      <circle cx="109.77" cy="126.3" r="3.1" />
+                      <circle cx="115.3" cy="126.3" r="3.1" />
+                      <circle cx="120.83" cy="126.3" r="3.1" />
+                      <circle cx="92.92" cy="130.53" r="2.73" />
+                      <circle cx="99.96" cy="130.53" r="2.73" />
+                      <circle cx="107" cy="130.53" r="2.73" />
+                      <circle cx="114.04" cy="130.53" r="2.73" />
+                      <circle cx="121.08" cy="130.53" r="2.73" />
+                      <circle cx="93.76" cy="134.77" r="2.35" />
+                      <circle cx="102.59" cy="134.77" r="2.35" />
+                      <circle cx="111.41" cy="134.77" r="2.35" />
+                      <circle cx="120.24" cy="134.77" r="2.35" />
+                      <circle cx="96.02" cy="139" r="1.98" />
+                      <circle cx="107" cy="139" r="1.98" />
+                      <circle cx="117.98" cy="139" r="1.98" />
+                      <circle cx="101.07" cy="143.24" r="1.6" />
+                      <circle cx="112.93" cy="143.24" r="1.6" />
+                    </g>
+                  </g>
+                </svg>
+                <div class="wordmark">Ink<span>Pilot</span></div>
+              </div>
+              <figcaption>
+                <strong>06G Film positive</strong><small>Outlined films with registration marks</small
+                ><a
+                  class="file-dark"
+                  href="logos/stacked-sheets-film-dark.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Stacked sheets Film positive SVG file"
+                  >Open SVG</a
+                ><a
+                  class="file-light"
+                  href="logos/stacked-sheets-film-light.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Stacked sheets Film positive SVG file"
+                  >Open SVG</a
+                ><a
+                  class="file-mono"
+                  href="logos/stacked-sheets-film-mono.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Stacked sheets Film positive SVG file"
+                  >Open SVG</a
+                ><svg class="logo" viewBox="0 0 240 240" width="38" height="38" aria-hidden="true">
+                  <use href="#mark-sheets-film" />
+                </svg>
+              </figcaption>
+            </figure>
+            <!-- 06H Solid garment -->
+            <figure class="logoCard">
+              <div class="logoStage">
+                <svg
+                  class="logo"
+                  viewBox="0 0 240 240"
+                  width="210"
+                  height="210"
+                  role="img"
+                  aria-label="Stacked sheets, Solid garment logo concept"
+                >
+                  <g id="mark-sheets-solid">
+                    <defs>
+                      <mask
+                        id="mark-sheets-solid-m"
+                        maskUnits="userSpaceOnUse"
+                        x="0"
+                        y="0"
+                        width="240"
+                        height="240"
+                      >
+                        <path fill="#fff" d="M0 0H240V240H0Z" />
+                        <path
+                          d="M77 86Q77 78 85 78L129 78Q137 78 137 86L137 146Q137 154 129 154L85 154Q77 154 77 146Z"
+                        />
+                        <path
+                          d="M142.5 94Q142.5 91 145.5 91L147 91Q150 91 150 94L150 164Q150 167 147 167L93 167Q90 167 90 164L90 162.5Q90 159.5 93 159.5L139.5 159.5Q142.5 159.5 142.5 156.5Z"
+                        />
+                        <path
+                          d="M155.5 107Q155.5 104 158.5 104L160 104Q163 104 163 107L163 177Q163 180 160 180L106 180Q103 180 103 177L103 175.5Q103 172.5 106 172.5L152.5 172.5Q155.5 172.5 155.5 169.5Z"
+                        />
+                      </mask>
+                    </defs>
+                    <g mask="url(#mark-sheets-solid-m)">
+                      <path
+                        class="logo-fill"
+                        d="M93 34C97 53 143 53 147 34L170 41Q178 44 183 51L213 91Q216 96 211 100L193 113Q189 116 185 111L175 98V199Q175 208 166 208H74Q65 208 65 199V98L55 111Q51 116 47 113L29 100Q24 96 27 91L57 51Q62 44 70 41Z"
+                        stroke-width="8"
+                      />
+                    </g>
+                    <path
+                      class="logo-fillonly"
+                      d="M107 87C113.54 100.76 124.93 111.6 125.93 125.1H88.07C89.07 111.6 100.46 100.76 107 87Z"
+                    />
+                    <g class="logo-fillonly">
+                      <circle cx="91.47" cy="125.1" r="3.4" />
+                      <circle cx="97.68" cy="125.1" r="3.4" />
+                      <circle cx="103.89" cy="125.1" r="3.4" />
+                      <circle cx="110.11" cy="125.1" r="3.4" />
+                      <circle cx="116.32" cy="125.1" r="3.4" />
+                      <circle cx="122.53" cy="125.1" r="3.4" />
+                      <circle cx="91.21" cy="129.83" r="3" />
+                      <circle cx="99.11" cy="129.83" r="3" />
+                      <circle cx="107" cy="129.83" r="3" />
+                      <circle cx="114.89" cy="129.83" r="3" />
+                      <circle cx="122.79" cy="129.83" r="3" />
+                      <circle cx="92.17" cy="134.56" r="2.6" />
+                      <circle cx="102.06" cy="134.56" r="2.6" />
+                      <circle cx="111.94" cy="134.56" r="2.6" />
+                      <circle cx="121.83" cy="134.56" r="2.6" />
+                      <circle cx="94.71" cy="139.29" r="2.2" />
+                      <circle cx="107" cy="139.29" r="2.2" />
+                      <circle cx="119.29" cy="139.29" r="2.2" />
+                      <circle cx="100.35" cy="144.02" r="1.8" />
+                      <circle cx="113.65" cy="144.02" r="1.8" />
+                    </g>
+                  </g>
+                </svg>
+                <div class="wordmark">Ink<span>Pilot</span></div>
+              </div>
+              <figcaption>
+                <strong>06H Solid garment</strong
+                ><small>Sheets cut out of a filled tee, works in one colour</small
+                ><a
+                  class="file-dark"
+                  href="logos/stacked-sheets-solid-dark.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Stacked sheets Solid garment SVG file"
+                  >Open SVG</a
+                ><a
+                  class="file-light"
+                  href="logos/stacked-sheets-solid-light.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Stacked sheets Solid garment SVG file"
+                  >Open SVG</a
+                ><a
+                  class="file-mono"
+                  href="logos/stacked-sheets-solid-mono.svg"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open Stacked sheets Solid garment SVG file"
+                  >Open SVG</a
+                ><svg class="logo" viewBox="0 0 240 240" width="38" height="38" aria-hidden="true">
+                  <use href="#mark-sheets-solid" />
                 </svg>
               </figcaption>
             </figure>
