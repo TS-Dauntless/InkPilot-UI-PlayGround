@@ -755,6 +755,16 @@
         width: 100%;
         height: auto;
       }
+      .printGrid .withIcon {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+      .logoCard .mini {
+        grid-area: 1/2 / span 3;
+        width: 38px;
+        padding: 3px;
+        border-radius: 6px;
+        background: var(--logo-bg);
+      }
       @media (max-width: 1000px) {
         .printGrid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2712,74 +2722,39 @@
                     aria-label="Blended sheets logo concept"
                   >
                     <g id="mark-blended-sheets">
-                      <defs>
-                        <clipPath id="mark-blended-sheets-c">
-                          <path d="M93.24 99.33Q94.07 91.37 102.03 92.21L140.82 96.28Q148.77 97.12 147.94 105.07L141.66 164.75Q140.83 172.7 132.87 171.87L94.09 167.79Q86.13 166.95 86.97 159Z" />
-                        </clipPath>
-                        <clipPath id="mark-blended-sheets-m">
-                          <path d="M112.99 88.54Q114.93 80.77 122.69 82.71L160.53 92.14Q168.3 94.08 166.36 101.84L151.84 160.06Q149.91 167.82 142.15 165.89L104.31 156.45Q96.54 154.52 98.48 146.75Z" />
-                        </clipPath>
-                        <mask id="mark-blended-sheets-d" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240">
-                          <path fill="#fff" d="M0 0H240V240H0Z" />
-                          <path d="M136.92 106.25C139.61 120.19 146.53 132.35 144.53 144.18L112.39 136.16C116.18 124.78 128 117.3 136.92 106.25Z" />
-                          <circle cx="115.87" cy="137.03" r="3.59" />
-                          <circle cx="122.17" cy="138.60" r="3.59" />
-                          <circle cx="128.46" cy="140.17" r="3.59" />
-                          <circle cx="134.75" cy="141.74" r="3.59" />
-                          <circle cx="141.05" cy="143.31" r="3.59" />
-                          <circle cx="113.18" cy="142.52" r="3.22" />
-                          <circle cx="122.40" cy="144.82" r="3.22" />
-                          <circle cx="131.63" cy="147.12" r="3.22" />
-                          <circle cx="140.85" cy="149.42" r="3.22" />
-                          <circle cx="115.86" cy="148.88" r="2.67" />
-                          <circle cx="125.68" cy="151.33" r="2.67" />
-                          <circle cx="135.50" cy="153.78" r="2.67" />
-                          <circle cx="119.59" cy="154.84" r="2.02" />
-                          <circle cx="129.41" cy="157.28" r="2.02" />
-                        </mask>
-                        <mask id="mark-blended-sheets-g" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240">
-                          <path fill="#fff" d="M0 0H240V240H0Z" />
-                          <path stroke="#000" stroke-width="7" d="M112.99 88.54Q114.93 80.77 122.69 82.71L160.53 92.14Q168.3 94.08 166.36 101.84L151.84 160.06Q149.91 167.82 142.15 165.89L104.31 156.45Q96.54 154.52 98.48 146.75Z" />
-                        </mask>
-                      </defs>
                       <path class="logo-fillonly" fill-rule="evenodd" d="M6.09 84.63Q26.33 61.17 55.47 37.86Q60.07 35.56 80 30.5L118.33 20.53Q121.09 19.77 123.24 21.61Q135.2 32.49 152.83 32.49Q164.33 32.34 171.23 26.36Q172.31 25.59 173.84 26.51L204.2 42.31Q213.4 47.37 218 57.64Q224.13 74.2 233.33 91.99Q234.56 95.97 231.8 97.97L191.47 118.21Q182.73 163.13 178.44 191.04L25.87 219.87Q49.33 160.07 66.97 118.36L63.9 122.04Q49.33 112.53 37.07 110.69Q26.33 108.85 6.09 108.55L14.83 91.07Q41.67 83.4 65.43 78.8Q43.2 88 17.9 100.73Q34 101.03 44.73 104.1Q53.93 106.71 64.21 111.61L91.5 75.27Q75.4 127.87 34.77 214.5L167.86 182.45Q181.2 123.27 201.13 72.67L196.07 105.63L225.67 93.21Q218 77.27 210.64 59.63Q207.27 52.73 201.13 49.36L176.6 36.63Q168.17 54.57 149.77 54.57Q126 53.96 117.57 30.19L83.07 37.4Q68.5 40.16 64.67 42.31Q46.27 55.8 26.03 72.36Q55.47 65 86.59 59.17Q70.8 67.3 61.6 70.37Q49.33 73.89 6.09 86.47ZM125.23 32.03Q133.67 47.37 149 47.98Q161.27 47.83 167.86 38.17Q142.87 45.07 125.23 32.03Z" />
                       <g class="logo-blend">
-                        <path fill="#00b8c4" d="M93.24 99.33Q94.07 91.37 102.03 92.21L140.82 96.28Q148.77 97.12 147.94 105.07L141.66 164.75Q140.83 172.7 132.87 171.87L94.09 167.79Q86.13 166.95 86.97 159Z" />
-                        <path fill="#ffc400" d="M127.74 100.04Q130.74 92.62 138.16 95.62L174.32 110.23Q181.73 113.23 178.74 120.64L156.26 176.27Q153.26 183.69 145.85 180.69L109.69 166.08Q102.27 163.09 105.27 155.67Z" />
-                        <path fill="#e0127c" d="M112.99 88.54Q114.93 80.77 122.69 82.71L160.53 92.14Q168.3 94.08 166.36 101.84L151.84 160.06Q149.91 167.82 142.15 165.89L104.31 156.45Q96.54 154.52 98.48 146.75Z" />
+                        <defs>
+                          <clipPath id="mark-blended-sheets-c">
+                            <path d="M90.18 98.39Q90.87 90.42 98.84 91.11L132.72 94.08Q140.68 94.77 139.99 102.74L135.11 158.53Q134.41 166.5 126.44 165.8L92.57 162.84Q84.6 162.14 85.3 154.17Z" />
+                          </clipPath>
+                          <clipPath id="mark-blended-sheets-m">
+                            <path d="M114.94 89.08Q116.87 81.32 124.63 83.25L157.62 91.48Q165.39 93.41 163.45 101.18L149.9 155.51Q147.97 163.28 140.21 161.34L107.22 153.12Q99.45 151.18 101.39 143.42Z" />
+                          </clipPath>
+                          <clipPath id="mark-blended-sheets-y">
+                            <path d="M134.92 101.48Q138.04 94.12 145.41 97.24L176.7 110.53Q184.07 113.65 180.94 121.02L159.06 172.56Q155.93 179.93 148.57 176.8L117.27 163.52Q109.91 160.39 113.04 153.03Z" />
+                          </clipPath>
+                        </defs>
+                        <path fill="#00b8c4" d="M90.18 98.39Q90.87 90.42 98.84 91.11L132.72 94.08Q140.68 94.77 139.99 102.74L135.11 158.53Q134.41 166.5 126.44 165.8L92.57 162.84Q84.6 162.14 85.3 154.17Z" />
+                        <path fill="#e0127c" d="M114.94 89.08Q116.87 81.32 124.63 83.25L157.62 91.48Q165.39 93.41 163.45 101.18L149.9 155.51Q147.97 163.28 140.21 161.34L107.22 153.12Q99.45 151.18 101.39 143.42Z" />
+                        <path fill="#ffc400" d="M134.92 101.48Q138.04 94.12 145.41 97.24L176.7 110.53Q184.07 113.65 180.94 121.02L159.06 172.56Q155.93 179.93 148.57 176.8L117.27 163.52Q109.91 160.39 113.04 153.03Z" />
                         <g clip-path="url(#mark-blended-sheets-c)">
-                          <path fill="#4fc46a" d="M127.74 100.04Q130.74 92.62 138.16 95.62L174.32 110.23Q181.73 113.23 178.74 120.64L156.26 176.27Q153.26 183.69 145.85 180.69L109.69 166.08Q102.27 163.09 105.27 155.67Z" />
-                          <path fill="#5b3fc0" d="M112.99 88.54Q114.93 80.77 122.69 82.71L160.53 92.14Q168.3 94.08 166.36 101.84L151.84 160.06Q149.91 167.82 142.15 165.89L104.31 156.45Q96.54 154.52 98.48 146.75Z" />
+                          <path fill="#5b3fc0" d="M114.94 89.08Q116.87 81.32 124.63 83.25L157.62 91.48Q165.39 93.41 163.45 101.18L149.9 155.51Q147.97 163.28 140.21 161.34L107.22 153.12Q99.45 151.18 101.39 143.42Z" />
+                        </g>
+                        <g clip-path="url(#mark-blended-sheets-c)">
+                          <path fill="#4fc46a" d="M134.92 101.48Q138.04 94.12 145.41 97.24L176.7 110.53Q184.07 113.65 180.94 121.02L159.06 172.56Q155.93 179.93 148.57 176.8L117.27 163.52Q109.91 160.39 113.04 153.03Z" />
                         </g>
                         <g clip-path="url(#mark-blended-sheets-m)">
-                          <path fill="#ff6238" d="M127.74 100.04Q130.74 92.62 138.16 95.62L174.32 110.23Q181.73 113.23 178.74 120.64L156.26 176.27Q153.26 183.69 145.85 180.69L109.69 166.08Q102.27 163.09 105.27 155.67Z" />
-                          <g clip-path="url(#mark-blended-sheets-c)">
-                            <path fill="#17123a" d="M127.74 100.04Q130.74 92.62 138.16 95.62L174.32 110.23Q181.73 113.23 178.74 120.64L156.26 176.27Q153.26 183.69 145.85 180.69L109.69 166.08Q102.27 163.09 105.27 155.67Z" />
-                          </g>
+                          <path fill="#ff6238" d="M134.92 101.48Q138.04 94.12 145.41 97.24L176.7 110.53Q184.07 113.65 180.94 121.02L159.06 172.56Q155.93 179.93 148.57 176.8L117.27 163.52Q109.91 160.39 113.04 153.03Z" />
                         </g>
-                        <g fill="#ffffff">
-                          <path d="M136.92 106.25C139.61 120.19 146.53 132.35 144.53 144.18L112.39 136.16C116.18 124.78 128 117.3 136.92 106.25Z" />
-                          <circle cx="115.87" cy="137.03" r="3.59" />
-                          <circle cx="122.17" cy="138.60" r="3.59" />
-                          <circle cx="128.46" cy="140.17" r="3.59" />
-                          <circle cx="134.75" cy="141.74" r="3.59" />
-                          <circle cx="141.05" cy="143.31" r="3.59" />
-                          <circle cx="113.18" cy="142.52" r="3.22" />
-                          <circle cx="122.40" cy="144.82" r="3.22" />
-                          <circle cx="131.63" cy="147.12" r="3.22" />
-                          <circle cx="140.85" cy="149.42" r="3.22" />
-                          <circle cx="115.86" cy="148.88" r="2.67" />
-                          <circle cx="125.68" cy="151.33" r="2.67" />
-                          <circle cx="135.50" cy="153.78" r="2.67" />
-                          <circle cx="119.59" cy="154.84" r="2.02" />
-                          <circle cx="129.41" cy="157.28" r="2.02" />
+                        <g clip-path="url(#mark-blended-sheets-m)">
+                          <g clip-path="url(#mark-blended-sheets-c)">
+                            <path fill="#241a63" d="M134.92 101.48Q138.04 94.12 145.41 97.24L176.7 110.53Q184.07 113.65 180.94 121.02L159.06 172.56Q155.93 179.93 148.57 176.8L117.27 163.52Q109.91 160.39 113.04 153.03Z" />
+                          </g>
                         </g>
                       </g>
                       <g class="logo-flip">
-                        <g fill="#0b0f10">
-                          <path mask="url(#mark-blended-sheets-g)" d="M93.24 99.33Q94.07 91.37 102.03 92.21L140.82 96.28Q148.77 97.12 147.94 105.07L141.66 164.75Q140.83 172.7 132.87 171.87L94.09 167.79Q86.13 166.95 86.97 159ZM127.74 100.04Q130.74 92.62 138.16 95.62L174.32 110.23Q181.73 113.23 178.74 120.64L156.26 176.27Q153.26 183.69 145.85 180.69L109.69 166.08Q102.27 163.09 105.27 155.67Z" />
-                          <path mask="url(#mark-blended-sheets-d)" d="M112.99 88.54Q114.93 80.77 122.69 82.71L160.53 92.14Q168.3 94.08 166.36 101.84L151.84 160.06Q149.91 167.82 142.15 165.89L104.31 156.45Q96.54 154.52 98.48 146.75Z" />
-                        </g>
+                        <path fill="#0b0f10" fill-rule="evenodd" d="M90.18 98.39Q90.87 90.42 98.84 91.11L132.72 94.08Q140.68 94.77 139.99 102.74L135.11 158.53Q134.41 166.5 126.44 165.8L92.57 162.84Q84.6 162.14 85.3 154.17ZM114.94 89.08Q116.87 81.32 124.63 83.25L157.62 91.48Q165.39 93.41 163.45 101.18L149.9 155.51Q147.97 163.28 140.21 161.34L107.22 153.12Q99.45 151.18 101.39 143.42ZM134.92 101.48Q138.04 94.12 145.41 97.24L176.7 110.53Q184.07 113.65 180.94 121.02L159.06 172.56Q155.93 179.93 148.57 176.8L117.27 163.52Q109.91 160.39 113.04 153.03Z" />
                       </g>
                     </g>
                   </svg>
@@ -3925,6 +3900,1015 @@
             </div>
           </div>
           <div class="logoSet">
+            <h3>09 Blended sheets: six variations</h3>
+            <p class="note">
+              Same idea with different sheet layouts. Colours mix where sheets overlap; in one colour, each
+              overlap flips between solid and clear.
+            </p>
+            <fieldset class="logoModes" aria-label="Blended sheets colours">
+              <div class="row">
+                <label class="check"><input type="radio" name="blend-mode" value="dark" checked /> Dark</label
+                ><label class="check"><input type="radio" name="blend-mode" value="light" /> Light</label
+                ><label class="check"><input type="radio" name="blend-mode" value="mono" /> One colour</label>
+              </div>
+            </fieldset>
+            <div class="logoGrid printGrid">
+              <!-- 09A Cascade -->
+              <figure class="logoCard">
+                <div class="logoStage">
+                  <img
+                    class="print file-dark"
+                    src="logos/blended-sheets-cascade-dark.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Blended sheets, Cascade logo concept"
+                  />
+                  <img
+                    class="print file-light"
+                    src="logos/blended-sheets-cascade-light.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Blended sheets, Cascade logo concept"
+                  />
+                  <img
+                    class="print file-mono"
+                    src="logos/blended-sheets-cascade-mono.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Blended sheets, Cascade logo concept"
+                  />
+                  <div class="wordmark">Ink<span>Pilot</span></div>
+                </div>
+                <figcaption class="withIcon">
+                  <strong>09A Cascade</strong><small>Sheets stepping down across the chest</small
+                  ><a
+                    class="file-dark"
+                    href="logos/blended-sheets-cascade-dark.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Blended sheets Cascade SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-light"
+                    href="logos/blended-sheets-cascade-light.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Blended sheets Cascade SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-mono"
+                    href="logos/blended-sheets-cascade-mono.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Blended sheets Cascade SVG file"
+                    >Open SVG</a
+                  >
+                  <img
+                    class="print mini file-dark"
+                    src="logos/blended-sheets-cascade-dark.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                  <img
+                    class="print mini file-light"
+                    src="logos/blended-sheets-cascade-light.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                  <img
+                    class="print mini file-mono"
+                    src="logos/blended-sheets-cascade-mono.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                </figcaption>
+              </figure>
+              <!-- 09B Flat layers -->
+              <figure class="logoCard">
+                <div class="logoStage">
+                  <img
+                    class="print file-dark"
+                    src="logos/blended-sheets-layers-dark.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Blended sheets, Flat layers logo concept"
+                  />
+                  <img
+                    class="print file-light"
+                    src="logos/blended-sheets-layers-light.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Blended sheets, Flat layers logo concept"
+                  />
+                  <img
+                    class="print file-mono"
+                    src="logos/blended-sheets-layers-mono.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Blended sheets, Flat layers logo concept"
+                  />
+                  <div class="wordmark">Ink<span>Pilot</span></div>
+                </div>
+                <figcaption class="withIcon">
+                  <strong>09B Flat layers</strong><small>Ink layers stacked one above another</small
+                  ><a
+                    class="file-dark"
+                    href="logos/blended-sheets-layers-dark.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Blended sheets Flat layers SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-light"
+                    href="logos/blended-sheets-layers-light.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Blended sheets Flat layers SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-mono"
+                    href="logos/blended-sheets-layers-mono.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Blended sheets Flat layers SVG file"
+                    >Open SVG</a
+                  >
+                  <img
+                    class="print mini file-dark"
+                    src="logos/blended-sheets-layers-dark.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                  <img
+                    class="print mini file-light"
+                    src="logos/blended-sheets-layers-light.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                  <img
+                    class="print mini file-mono"
+                    src="logos/blended-sheets-layers-mono.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                </figcaption>
+              </figure>
+              <!-- 09C Wide fan -->
+              <figure class="logoCard">
+                <div class="logoStage">
+                  <img
+                    class="print file-dark"
+                    src="logos/blended-sheets-wide-dark.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Blended sheets, Wide fan logo concept"
+                  />
+                  <img
+                    class="print file-light"
+                    src="logos/blended-sheets-wide-light.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Blended sheets, Wide fan logo concept"
+                  />
+                  <img
+                    class="print file-mono"
+                    src="logos/blended-sheets-wide-mono.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Blended sheets, Wide fan logo concept"
+                  />
+                  <div class="wordmark">Ink<span>Pilot</span></div>
+                </div>
+                <figcaption class="withIcon">
+                  <strong>09C Wide fan</strong><small>Slim sheets spread like swatches</small
+                  ><a
+                    class="file-dark"
+                    href="logos/blended-sheets-wide-dark.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Blended sheets Wide fan SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-light"
+                    href="logos/blended-sheets-wide-light.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Blended sheets Wide fan SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-mono"
+                    href="logos/blended-sheets-wide-mono.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Blended sheets Wide fan SVG file"
+                    >Open SVG</a
+                  >
+                  <img
+                    class="print mini file-dark"
+                    src="logos/blended-sheets-wide-dark.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                  <img
+                    class="print mini file-light"
+                    src="logos/blended-sheets-wide-light.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                  <img
+                    class="print mini file-mono"
+                    src="logos/blended-sheets-wide-mono.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                </figcaption>
+              </figure>
+              <!-- 09D Four sheets -->
+              <figure class="logoCard">
+                <div class="logoStage">
+                  <img
+                    class="print file-dark"
+                    src="logos/blended-sheets-four-dark.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Blended sheets, Four sheets logo concept"
+                  />
+                  <img
+                    class="print file-light"
+                    src="logos/blended-sheets-four-light.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Blended sheets, Four sheets logo concept"
+                  />
+                  <img
+                    class="print file-mono"
+                    src="logos/blended-sheets-four-mono.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Blended sheets, Four sheets logo concept"
+                  />
+                  <div class="wordmark">Ink<span>Pilot</span></div>
+                </div>
+                <figcaption class="withIcon">
+                  <strong>09D Four sheets</strong><small>Four inks meeting in the middle</small
+                  ><a
+                    class="file-dark"
+                    href="logos/blended-sheets-four-dark.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Blended sheets Four sheets SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-light"
+                    href="logos/blended-sheets-four-light.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Blended sheets Four sheets SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-mono"
+                    href="logos/blended-sheets-four-mono.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Blended sheets Four sheets SVG file"
+                    >Open SVG</a
+                  >
+                  <img
+                    class="print mini file-dark"
+                    src="logos/blended-sheets-four-dark.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                  <img
+                    class="print mini file-light"
+                    src="logos/blended-sheets-four-light.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                  <img
+                    class="print mini file-mono"
+                    src="logos/blended-sheets-four-mono.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                </figcaption>
+              </figure>
+              <!-- 09E Two sheets -->
+              <figure class="logoCard">
+                <div class="logoStage">
+                  <img
+                    class="print file-dark"
+                    src="logos/blended-sheets-two-dark.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Blended sheets, Two sheets logo concept"
+                  />
+                  <img
+                    class="print file-light"
+                    src="logos/blended-sheets-two-light.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Blended sheets, Two sheets logo concept"
+                  />
+                  <img
+                    class="print file-mono"
+                    src="logos/blended-sheets-two-mono.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Blended sheets, Two sheets logo concept"
+                  />
+                  <div class="wordmark">Ink<span>Pilot</span></div>
+                </div>
+                <figcaption class="withIcon">
+                  <strong>09E Two sheets</strong><small>Two inks, one mix: the simplest mark</small
+                  ><a
+                    class="file-dark"
+                    href="logos/blended-sheets-two-dark.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Blended sheets Two sheets SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-light"
+                    href="logos/blended-sheets-two-light.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Blended sheets Two sheets SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-mono"
+                    href="logos/blended-sheets-two-mono.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Blended sheets Two sheets SVG file"
+                    >Open SVG</a
+                  >
+                  <img
+                    class="print mini file-dark"
+                    src="logos/blended-sheets-two-dark.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                  <img
+                    class="print mini file-light"
+                    src="logos/blended-sheets-two-light.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                  <img
+                    class="print mini file-mono"
+                    src="logos/blended-sheets-two-mono.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                </figcaption>
+              </figure>
+              <!-- 09F Halftone sheets -->
+              <figure class="logoCard">
+                <div class="logoStage">
+                  <img
+                    class="print file-dark"
+                    src="logos/blended-sheets-dots-dark.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Blended sheets, Halftone sheets logo concept"
+                  />
+                  <img
+                    class="print file-light"
+                    src="logos/blended-sheets-dots-light.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Blended sheets, Halftone sheets logo concept"
+                  />
+                  <img
+                    class="print file-mono"
+                    src="logos/blended-sheets-dots-mono.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Blended sheets, Halftone sheets logo concept"
+                  />
+                  <div class="wordmark">Ink<span>Pilot</span></div>
+                </div>
+                <figcaption class="withIcon">
+                  <strong>09F Halftone sheets</strong><small>The cascade printed in halftone dots</small
+                  ><a
+                    class="file-dark"
+                    href="logos/blended-sheets-dots-dark.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Blended sheets Halftone sheets SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-light"
+                    href="logos/blended-sheets-dots-light.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Blended sheets Halftone sheets SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-mono"
+                    href="logos/blended-sheets-dots-mono.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Blended sheets Halftone sheets SVG file"
+                    >Open SVG</a
+                  >
+                  <img
+                    class="print mini file-dark"
+                    src="logos/blended-sheets-dots-dark.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                  <img
+                    class="print mini file-light"
+                    src="logos/blended-sheets-dots-light.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                  <img
+                    class="print mini file-mono"
+                    src="logos/blended-sheets-dots-mono.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="logoSet">
+            <h3>Final logo, 09B Flat layers: nine colour options</h3>
+            <p class="note">
+              The shape is final and only the colours change. The one-colour version is the same for every
+              option, so it stays with 09B above.
+            </p>
+            <fieldset class="logoModes" aria-label="Flat layers colours">
+              <div class="row">
+                <label class="check"><input type="radio" name="flat-mode" value="dark" checked /> Dark</label
+                ><label class="check"><input type="radio" name="flat-mode" value="light" /> Light</label>
+              </div>
+            </fieldset>
+            <div class="logoGrid printGrid">
+              <!-- 09B-1 Brand teal -->
+              <figure class="logoCard">
+                <div class="logoStage">
+                  <img
+                    class="print file-dark"
+                    src="logos/flat-layers-teal-dark.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Flat layers, Brand teal logo colours"
+                  />
+                  <img
+                    class="print file-light"
+                    src="logos/flat-layers-teal-light.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Flat layers, Brand teal logo colours"
+                  />
+                  <div class="wordmark">Ink<span>Pilot</span></div>
+                </div>
+                <figcaption class="withIcon">
+                  <strong>09B-1 Brand teal</strong><small>Your teal only, in three depths</small
+                  ><a
+                    class="file-dark"
+                    href="logos/flat-layers-teal-dark.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Flat layers Brand teal SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-light"
+                    href="logos/flat-layers-teal-light.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Flat layers Brand teal SVG file"
+                    >Open SVG</a
+                  >
+                  <img
+                    class="print mini file-dark"
+                    src="logos/flat-layers-teal-dark.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                  <img
+                    class="print mini file-light"
+                    src="logos/flat-layers-teal-light.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                </figcaption>
+              </figure>
+              <!-- 09B-2 Teal and gold -->
+              <figure class="logoCard">
+                <div class="logoStage">
+                  <img
+                    class="print file-dark"
+                    src="logos/flat-layers-accent-dark.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Flat layers, Teal and gold logo colours"
+                  />
+                  <img
+                    class="print file-light"
+                    src="logos/flat-layers-accent-light.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Flat layers, Teal and gold logo colours"
+                  />
+                  <div class="wordmark">Ink<span>Pilot</span></div>
+                </div>
+                <figcaption class="withIcon">
+                  <strong>09B-2 Teal and gold</strong><small>Brand teal with one gold accent</small
+                  ><a
+                    class="file-dark"
+                    href="logos/flat-layers-accent-dark.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Flat layers Teal and gold SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-light"
+                    href="logos/flat-layers-accent-light.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Flat layers Teal and gold SVG file"
+                    >Open SVG</a
+                  >
+                  <img
+                    class="print mini file-dark"
+                    src="logos/flat-layers-accent-dark.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                  <img
+                    class="print mini file-light"
+                    src="logos/flat-layers-accent-light.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                </figcaption>
+              </figure>
+              <!-- 09B-3 Teal and coral -->
+              <figure class="logoCard">
+                <div class="logoStage">
+                  <img
+                    class="print file-dark"
+                    src="logos/flat-layers-coral-dark.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Flat layers, Teal and coral logo colours"
+                  />
+                  <img
+                    class="print file-light"
+                    src="logos/flat-layers-coral-light.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Flat layers, Teal and coral logo colours"
+                  />
+                  <div class="wordmark">Ink<span>Pilot</span></div>
+                </div>
+                <figcaption class="withIcon">
+                  <strong>09B-3 Teal and coral</strong><small>Cool to warm, soft contrast</small
+                  ><a
+                    class="file-dark"
+                    href="logos/flat-layers-coral-dark.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Flat layers Teal and coral SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-light"
+                    href="logos/flat-layers-coral-light.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Flat layers Teal and coral SVG file"
+                    >Open SVG</a
+                  >
+                  <img
+                    class="print mini file-dark"
+                    src="logos/flat-layers-coral-dark.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                  <img
+                    class="print mini file-light"
+                    src="logos/flat-layers-coral-light.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                </figcaption>
+              </figure>
+              <!-- 09B-4 Sunset -->
+              <figure class="logoCard">
+                <div class="logoStage">
+                  <img
+                    class="print file-dark"
+                    src="logos/flat-layers-sunset-dark.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Flat layers, Sunset logo colours"
+                  />
+                  <img
+                    class="print file-light"
+                    src="logos/flat-layers-sunset-light.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Flat layers, Sunset logo colours"
+                  />
+                  <div class="wordmark">Ink<span>Pilot</span></div>
+                </div>
+                <figcaption class="withIcon">
+                  <strong>09B-4 Sunset</strong><small>Warm inks from gold to violet</small
+                  ><a
+                    class="file-dark"
+                    href="logos/flat-layers-sunset-dark.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Flat layers Sunset SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-light"
+                    href="logos/flat-layers-sunset-light.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Flat layers Sunset SVG file"
+                    >Open SVG</a
+                  >
+                  <img
+                    class="print mini file-dark"
+                    src="logos/flat-layers-sunset-dark.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                  <img
+                    class="print mini file-light"
+                    src="logos/flat-layers-sunset-light.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                </figcaption>
+              </figure>
+              <!-- 09B-5 Ocean -->
+              <figure class="logoCard">
+                <div class="logoStage">
+                  <img
+                    class="print file-dark"
+                    src="logos/flat-layers-ocean-dark.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Flat layers, Ocean logo colours"
+                  />
+                  <img
+                    class="print file-light"
+                    src="logos/flat-layers-ocean-light.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Flat layers, Ocean logo colours"
+                  />
+                  <div class="wordmark">Ink<span>Pilot</span></div>
+                </div>
+                <figcaption class="withIcon">
+                  <strong>09B-5 Ocean</strong><small>Cool inks from aqua to indigo</small
+                  ><a
+                    class="file-dark"
+                    href="logos/flat-layers-ocean-dark.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Flat layers Ocean SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-light"
+                    href="logos/flat-layers-ocean-light.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Flat layers Ocean SVG file"
+                    >Open SVG</a
+                  >
+                  <img
+                    class="print mini file-dark"
+                    src="logos/flat-layers-ocean-dark.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                  <img
+                    class="print mini file-light"
+                    src="logos/flat-layers-ocean-light.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                </figcaption>
+              </figure>
+              <!-- 09B-6 Neon -->
+              <figure class="logoCard">
+                <div class="logoStage">
+                  <img
+                    class="print file-dark"
+                    src="logos/flat-layers-neon-dark.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Flat layers, Neon logo colours"
+                  />
+                  <img
+                    class="print file-light"
+                    src="logos/flat-layers-neon-light.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Flat layers, Neon logo colours"
+                  />
+                  <div class="wordmark">Ink<span>Pilot</span></div>
+                </div>
+                <figcaption class="withIcon">
+                  <strong>09B-6 Neon</strong><small>Fluorescent inks for dark shirts</small
+                  ><a
+                    class="file-dark"
+                    href="logos/flat-layers-neon-dark.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Flat layers Neon SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-light"
+                    href="logos/flat-layers-neon-light.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Flat layers Neon SVG file"
+                    >Open SVG</a
+                  >
+                  <img
+                    class="print mini file-dark"
+                    src="logos/flat-layers-neon-dark.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                  <img
+                    class="print mini file-light"
+                    src="logos/flat-layers-neon-light.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                </figcaption>
+              </figure>
+              <!-- 09B-7 Retro print -->
+              <figure class="logoCard">
+                <div class="logoStage">
+                  <img
+                    class="print file-dark"
+                    src="logos/flat-layers-retro-dark.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Flat layers, Retro print logo colours"
+                  />
+                  <img
+                    class="print file-light"
+                    src="logos/flat-layers-retro-light.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Flat layers, Retro print logo colours"
+                  />
+                  <div class="wordmark">Ink<span>Pilot</span></div>
+                </div>
+                <figcaption class="withIcon">
+                  <strong>09B-7 Retro print</strong><small>Faded poster inks</small
+                  ><a
+                    class="file-dark"
+                    href="logos/flat-layers-retro-dark.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Flat layers Retro print SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-light"
+                    href="logos/flat-layers-retro-light.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Flat layers Retro print SVG file"
+                    >Open SVG</a
+                  >
+                  <img
+                    class="print mini file-dark"
+                    src="logos/flat-layers-retro-dark.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                  <img
+                    class="print mini file-light"
+                    src="logos/flat-layers-retro-light.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                </figcaption>
+              </figure>
+              <!-- 09B-8 CMY, neutral tee -->
+              <figure class="logoCard">
+                <div class="logoStage">
+                  <img
+                    class="print file-dark"
+                    src="logos/flat-layers-neutral-dark.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Flat layers, CMY, neutral tee logo colours"
+                  />
+                  <img
+                    class="print file-light"
+                    src="logos/flat-layers-neutral-light.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Flat layers, CMY, neutral tee logo colours"
+                  />
+                  <div class="wordmark">Ink<span>Pilot</span></div>
+                </div>
+                <figcaption class="withIcon">
+                  <strong>09B-8 CMY, neutral tee</strong><small>Original inks with a white or black outline</small
+                  ><a
+                    class="file-dark"
+                    href="logos/flat-layers-neutral-dark.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Flat layers CMY, neutral tee SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-light"
+                    href="logos/flat-layers-neutral-light.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Flat layers CMY, neutral tee SVG file"
+                    >Open SVG</a
+                  >
+                  <img
+                    class="print mini file-dark"
+                    src="logos/flat-layers-neutral-dark.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                  <img
+                    class="print mini file-light"
+                    src="logos/flat-layers-neutral-light.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                </figcaption>
+              </figure>
+              <!-- 09B-9 High contrast -->
+              <figure class="logoCard">
+                <div class="logoStage">
+                  <img
+                    class="print file-dark"
+                    src="logos/flat-layers-contrast-dark.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Flat layers, High contrast logo colours"
+                  />
+                  <img
+                    class="print file-light"
+                    src="logos/flat-layers-contrast-light.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Flat layers, High contrast logo colours"
+                  />
+                  <div class="wordmark">Ink<span>Pilot</span></div>
+                </div>
+                <figcaption class="withIcon">
+                  <strong>09B-9 High contrast</strong><small>Teal between white or black sheets</small
+                  ><a
+                    class="file-dark"
+                    href="logos/flat-layers-contrast-dark.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Flat layers High contrast SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-light"
+                    href="logos/flat-layers-contrast-light.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Flat layers High contrast SVG file"
+                    >Open SVG</a
+                  >
+                  <img
+                    class="print mini file-dark"
+                    src="logos/flat-layers-contrast-dark.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                  <img
+                    class="print mini file-light"
+                    src="logos/flat-layers-contrast-light.svg"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    alt=""
+                  />
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="logoSet">
             <h3>10 Pilot prints: six variations</h3>
             <p class="note">
               Pilots and planes built entirely from halftone dots. These are detailed print artwork, so use
@@ -4264,6 +5248,351 @@
                     target="_blank"
                     rel="noopener"
                     aria-label="Open Above the clouds SVG file"
+                    >Open SVG</a
+                  >
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="logoSet">
+            <h3>10D Warbird: six simple variations</h3>
+            <p class="note">
+              Just the plane in halftone dots: no background, markings or panel lines.
+            </p>
+            <fieldset class="logoModes" aria-label="Warbird colours">
+              <div class="row">
+                <label class="check"><input type="radio" name="warbird-mode" value="dark" checked /> Dark</label
+                ><label class="check"><input type="radio" name="warbird-mode" value="light" /> Light</label
+                ><label class="check"><input type="radio" name="warbird-mode" value="mono" /> One colour</label>
+              </div>
+            </fieldset>
+            <div class="logoGrid printGrid">
+              <!-- 10D-1 Climbing -->
+              <figure class="logoCard">
+                <div class="logoStage">
+                  <img
+                    class="print file-dark"
+                    src="logos/warbird-climb-dark.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Warbird Climbing halftone tee"
+                  />
+                  <img
+                    class="print file-light"
+                    src="logos/warbird-climb-light.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Warbird Climbing halftone tee"
+                  />
+                  <img
+                    class="print file-mono"
+                    src="logos/warbird-climb-mono.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Warbird Climbing halftone tee"
+                  />
+                  <div class="wordmark">Ink<span>Pilot</span></div>
+                </div>
+                <figcaption>
+                  <strong>10D-1 Climbing</strong><small>Three-quarter view, heading up</small
+                  ><a
+                    class="file-dark"
+                    href="logos/warbird-climb-dark.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Warbird Climbing SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-light"
+                    href="logos/warbird-climb-light.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Warbird Climbing SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-mono"
+                    href="logos/warbird-climb-mono.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Warbird Climbing SVG file"
+                    >Open SVG</a
+                  >
+                </figcaption>
+              </figure>
+              <!-- 10D-2 Nose close-up -->
+              <figure class="logoCard">
+                <div class="logoStage">
+                  <img
+                    class="print file-dark"
+                    src="logos/warbird-nose-dark.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Warbird Nose close-up halftone tee"
+                  />
+                  <img
+                    class="print file-light"
+                    src="logos/warbird-nose-light.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Warbird Nose close-up halftone tee"
+                  />
+                  <img
+                    class="print file-mono"
+                    src="logos/warbird-nose-mono.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Warbird Nose close-up halftone tee"
+                  />
+                  <div class="wordmark">Ink<span>Pilot</span></div>
+                </div>
+                <figcaption>
+                  <strong>10D-2 Nose close-up</strong><small>Engine and propeller, wings fading out</small
+                  ><a
+                    class="file-dark"
+                    href="logos/warbird-nose-dark.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Warbird Nose close-up SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-light"
+                    href="logos/warbird-nose-light.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Warbird Nose close-up SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-mono"
+                    href="logos/warbird-nose-mono.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Warbird Nose close-up SVG file"
+                    >Open SVG</a
+                  >
+                </figcaption>
+              </figure>
+              <!-- 10D-3 Side view -->
+              <figure class="logoCard">
+                <div class="logoStage">
+                  <img
+                    class="print file-dark"
+                    src="logos/warbird-side-dark.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Warbird Side view halftone tee"
+                  />
+                  <img
+                    class="print file-light"
+                    src="logos/warbird-side-light.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Warbird Side view halftone tee"
+                  />
+                  <img
+                    class="print file-mono"
+                    src="logos/warbird-side-mono.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Warbird Side view halftone tee"
+                  />
+                  <div class="wordmark">Ink<span>Pilot</span></div>
+                </div>
+                <figcaption>
+                  <strong>10D-3 Side view</strong><small>Clean profile in a steep climb</small
+                  ><a
+                    class="file-dark"
+                    href="logos/warbird-side-dark.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Warbird Side view SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-light"
+                    href="logos/warbird-side-light.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Warbird Side view SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-mono"
+                    href="logos/warbird-side-mono.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Warbird Side view SVG file"
+                    >Open SVG</a
+                  >
+                </figcaption>
+              </figure>
+              <!-- 10D-4 From above -->
+              <figure class="logoCard">
+                <div class="logoStage">
+                  <img
+                    class="print file-dark"
+                    src="logos/warbird-top-dark.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Warbird From above halftone tee"
+                  />
+                  <img
+                    class="print file-light"
+                    src="logos/warbird-top-light.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Warbird From above halftone tee"
+                  />
+                  <img
+                    class="print file-mono"
+                    src="logos/warbird-top-mono.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Warbird From above halftone tee"
+                  />
+                  <div class="wordmark">Ink<span>Pilot</span></div>
+                </div>
+                <figcaption>
+                  <strong>10D-4 From above</strong><small>Full wing shape, the simplest outline</small
+                  ><a
+                    class="file-dark"
+                    href="logos/warbird-top-dark.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Warbird From above SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-light"
+                    href="logos/warbird-top-light.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Warbird From above SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-mono"
+                    href="logos/warbird-top-mono.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Warbird From above SVG file"
+                    >Open SVG</a
+                  >
+                </figcaption>
+              </figure>
+              <!-- 10D-5 Banking -->
+              <figure class="logoCard">
+                <div class="logoStage">
+                  <img
+                    class="print file-dark"
+                    src="logos/warbird-bank-dark.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Warbird Banking halftone tee"
+                  />
+                  <img
+                    class="print file-light"
+                    src="logos/warbird-bank-light.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Warbird Banking halftone tee"
+                  />
+                  <img
+                    class="print file-mono"
+                    src="logos/warbird-bank-mono.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Warbird Banking halftone tee"
+                  />
+                  <div class="wordmark">Ink<span>Pilot</span></div>
+                </div>
+                <figcaption>
+                  <strong>10D-5 Banking</strong><small>Rolling into a turn</small
+                  ><a
+                    class="file-dark"
+                    href="logos/warbird-bank-dark.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Warbird Banking SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-light"
+                    href="logos/warbird-bank-light.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Warbird Banking SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-mono"
+                    href="logos/warbird-bank-mono.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Warbird Banking SVG file"
+                    >Open SVG</a
+                  >
+                </figcaption>
+              </figure>
+              <!-- 10D-6 Flyover -->
+              <figure class="logoCard">
+                <div class="logoStage">
+                  <img
+                    class="print file-dark"
+                    src="logos/warbird-below-dark.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Warbird Flyover halftone tee"
+                  />
+                  <img
+                    class="print file-light"
+                    src="logos/warbird-below-light.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Warbird Flyover halftone tee"
+                  />
+                  <img
+                    class="print file-mono"
+                    src="logos/warbird-below-mono.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Warbird Flyover halftone tee"
+                  />
+                  <div class="wordmark">Ink<span>Pilot</span></div>
+                </div>
+                <figcaption>
+                  <strong>10D-6 Flyover</strong><small>Seen from the ground</small
+                  ><a
+                    class="file-dark"
+                    href="logos/warbird-below-dark.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Warbird Flyover SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-light"
+                    href="logos/warbird-below-light.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Warbird Flyover SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-mono"
+                    href="logos/warbird-below-mono.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Warbird Flyover SVG file"
                     >Open SVG</a
                   >
                 </figcaption>
