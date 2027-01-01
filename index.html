@@ -743,6 +743,44 @@
         --logo-mDot: #0b0f10;
         --logo-yDot: #0b0f10;
       }
+      /* Pilot prints: larger cards so the halftone dots stay visible */
+      .printGrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .printGrid figcaption {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .logoCard .print {
+        display: none;
+        width: 100%;
+        height: auto;
+      }
+      @media (max-width: 1000px) {
+        .printGrid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 480px) {
+        .printGrid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      /* Blended sheets: mixed colours, or separate solid sheets in one colour */
+      .logoSet {
+        --logo-blend: inline;
+        --logo-flip: none;
+      }
+      .logoSet:has([value="mono"]:checked) {
+        --logo-blend: none;
+        --logo-flip: inline;
+      }
+      .logo-blend {
+        display: var(--logo-blend);
+      }
+      .logo-flip {
+        display: var(--logo-flip);
+      }
       .logo-thin {
         fill: none;
         stroke: var(--logo-line);
@@ -1913,7 +1951,7 @@
         <div class="panel logos">
           <h2>Logo concepts</h2>
           <p class="note">
-            Eight combinations of one idea: a tee, separation layers inside it, and ink breaking into halftone
+            Nine combinations of one idea: a tee, separation layers inside it, and ink breaking into halftone
             dots on the top layer. The small version beside each name shows how it holds up at icon size.
           </p>
           <div class="logoSet">
@@ -2659,6 +2697,119 @@
                     >Open SVG</a
                   ><svg class="logo" viewBox="0 0 240 240" width="38" height="38" aria-hidden="true">
                     <use href="#mark-app-icon" />
+                  </svg>
+                </figcaption>
+              </figure>
+              <!-- Blended sheets -->
+              <figure class="logoCard">
+                <div class="logoStage">
+                  <svg
+                    class="logo"
+                    viewBox="0 0 240 240"
+                    width="210"
+                    height="210"
+                    role="img"
+                    aria-label="Blended sheets logo concept"
+                  >
+                    <g id="mark-blended-sheets">
+                      <defs>
+                        <clipPath id="mark-blended-sheets-c">
+                          <path d="M93.24 99.33Q94.07 91.37 102.03 92.21L140.82 96.28Q148.77 97.12 147.94 105.07L141.66 164.75Q140.83 172.7 132.87 171.87L94.09 167.79Q86.13 166.95 86.97 159Z" />
+                        </clipPath>
+                        <clipPath id="mark-blended-sheets-m">
+                          <path d="M112.99 88.54Q114.93 80.77 122.69 82.71L160.53 92.14Q168.3 94.08 166.36 101.84L151.84 160.06Q149.91 167.82 142.15 165.89L104.31 156.45Q96.54 154.52 98.48 146.75Z" />
+                        </clipPath>
+                        <mask id="mark-blended-sheets-d" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240">
+                          <path fill="#fff" d="M0 0H240V240H0Z" />
+                          <path d="M136.92 106.25C139.61 120.19 146.53 132.35 144.53 144.18L112.39 136.16C116.18 124.78 128 117.3 136.92 106.25Z" />
+                          <circle cx="115.87" cy="137.03" r="3.59" />
+                          <circle cx="122.17" cy="138.60" r="3.59" />
+                          <circle cx="128.46" cy="140.17" r="3.59" />
+                          <circle cx="134.75" cy="141.74" r="3.59" />
+                          <circle cx="141.05" cy="143.31" r="3.59" />
+                          <circle cx="113.18" cy="142.52" r="3.22" />
+                          <circle cx="122.40" cy="144.82" r="3.22" />
+                          <circle cx="131.63" cy="147.12" r="3.22" />
+                          <circle cx="140.85" cy="149.42" r="3.22" />
+                          <circle cx="115.86" cy="148.88" r="2.67" />
+                          <circle cx="125.68" cy="151.33" r="2.67" />
+                          <circle cx="135.50" cy="153.78" r="2.67" />
+                          <circle cx="119.59" cy="154.84" r="2.02" />
+                          <circle cx="129.41" cy="157.28" r="2.02" />
+                        </mask>
+                        <mask id="mark-blended-sheets-g" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240">
+                          <path fill="#fff" d="M0 0H240V240H0Z" />
+                          <path stroke="#000" stroke-width="7" d="M112.99 88.54Q114.93 80.77 122.69 82.71L160.53 92.14Q168.3 94.08 166.36 101.84L151.84 160.06Q149.91 167.82 142.15 165.89L104.31 156.45Q96.54 154.52 98.48 146.75Z" />
+                        </mask>
+                      </defs>
+                      <path class="logo-fillonly" fill-rule="evenodd" d="M6.09 84.63Q26.33 61.17 55.47 37.86Q60.07 35.56 80 30.5L118.33 20.53Q121.09 19.77 123.24 21.61Q135.2 32.49 152.83 32.49Q164.33 32.34 171.23 26.36Q172.31 25.59 173.84 26.51L204.2 42.31Q213.4 47.37 218 57.64Q224.13 74.2 233.33 91.99Q234.56 95.97 231.8 97.97L191.47 118.21Q182.73 163.13 178.44 191.04L25.87 219.87Q49.33 160.07 66.97 118.36L63.9 122.04Q49.33 112.53 37.07 110.69Q26.33 108.85 6.09 108.55L14.83 91.07Q41.67 83.4 65.43 78.8Q43.2 88 17.9 100.73Q34 101.03 44.73 104.1Q53.93 106.71 64.21 111.61L91.5 75.27Q75.4 127.87 34.77 214.5L167.86 182.45Q181.2 123.27 201.13 72.67L196.07 105.63L225.67 93.21Q218 77.27 210.64 59.63Q207.27 52.73 201.13 49.36L176.6 36.63Q168.17 54.57 149.77 54.57Q126 53.96 117.57 30.19L83.07 37.4Q68.5 40.16 64.67 42.31Q46.27 55.8 26.03 72.36Q55.47 65 86.59 59.17Q70.8 67.3 61.6 70.37Q49.33 73.89 6.09 86.47ZM125.23 32.03Q133.67 47.37 149 47.98Q161.27 47.83 167.86 38.17Q142.87 45.07 125.23 32.03Z" />
+                      <g class="logo-blend">
+                        <path fill="#00b8c4" d="M93.24 99.33Q94.07 91.37 102.03 92.21L140.82 96.28Q148.77 97.12 147.94 105.07L141.66 164.75Q140.83 172.7 132.87 171.87L94.09 167.79Q86.13 166.95 86.97 159Z" />
+                        <path fill="#ffc400" d="M127.74 100.04Q130.74 92.62 138.16 95.62L174.32 110.23Q181.73 113.23 178.74 120.64L156.26 176.27Q153.26 183.69 145.85 180.69L109.69 166.08Q102.27 163.09 105.27 155.67Z" />
+                        <path fill="#e0127c" d="M112.99 88.54Q114.93 80.77 122.69 82.71L160.53 92.14Q168.3 94.08 166.36 101.84L151.84 160.06Q149.91 167.82 142.15 165.89L104.31 156.45Q96.54 154.52 98.48 146.75Z" />
+                        <g clip-path="url(#mark-blended-sheets-c)">
+                          <path fill="#4fc46a" d="M127.74 100.04Q130.74 92.62 138.16 95.62L174.32 110.23Q181.73 113.23 178.74 120.64L156.26 176.27Q153.26 183.69 145.85 180.69L109.69 166.08Q102.27 163.09 105.27 155.67Z" />
+                          <path fill="#5b3fc0" d="M112.99 88.54Q114.93 80.77 122.69 82.71L160.53 92.14Q168.3 94.08 166.36 101.84L151.84 160.06Q149.91 167.82 142.15 165.89L104.31 156.45Q96.54 154.52 98.48 146.75Z" />
+                        </g>
+                        <g clip-path="url(#mark-blended-sheets-m)">
+                          <path fill="#ff6238" d="M127.74 100.04Q130.74 92.62 138.16 95.62L174.32 110.23Q181.73 113.23 178.74 120.64L156.26 176.27Q153.26 183.69 145.85 180.69L109.69 166.08Q102.27 163.09 105.27 155.67Z" />
+                          <g clip-path="url(#mark-blended-sheets-c)">
+                            <path fill="#17123a" d="M127.74 100.04Q130.74 92.62 138.16 95.62L174.32 110.23Q181.73 113.23 178.74 120.64L156.26 176.27Q153.26 183.69 145.85 180.69L109.69 166.08Q102.27 163.09 105.27 155.67Z" />
+                          </g>
+                        </g>
+                        <g fill="#ffffff">
+                          <path d="M136.92 106.25C139.61 120.19 146.53 132.35 144.53 144.18L112.39 136.16C116.18 124.78 128 117.3 136.92 106.25Z" />
+                          <circle cx="115.87" cy="137.03" r="3.59" />
+                          <circle cx="122.17" cy="138.60" r="3.59" />
+                          <circle cx="128.46" cy="140.17" r="3.59" />
+                          <circle cx="134.75" cy="141.74" r="3.59" />
+                          <circle cx="141.05" cy="143.31" r="3.59" />
+                          <circle cx="113.18" cy="142.52" r="3.22" />
+                          <circle cx="122.40" cy="144.82" r="3.22" />
+                          <circle cx="131.63" cy="147.12" r="3.22" />
+                          <circle cx="140.85" cy="149.42" r="3.22" />
+                          <circle cx="115.86" cy="148.88" r="2.67" />
+                          <circle cx="125.68" cy="151.33" r="2.67" />
+                          <circle cx="135.50" cy="153.78" r="2.67" />
+                          <circle cx="119.59" cy="154.84" r="2.02" />
+                          <circle cx="129.41" cy="157.28" r="2.02" />
+                        </g>
+                      </g>
+                      <g class="logo-flip">
+                        <g fill="#0b0f10">
+                          <path mask="url(#mark-blended-sheets-g)" d="M93.24 99.33Q94.07 91.37 102.03 92.21L140.82 96.28Q148.77 97.12 147.94 105.07L141.66 164.75Q140.83 172.7 132.87 171.87L94.09 167.79Q86.13 166.95 86.97 159ZM127.74 100.04Q130.74 92.62 138.16 95.62L174.32 110.23Q181.73 113.23 178.74 120.64L156.26 176.27Q153.26 183.69 145.85 180.69L109.69 166.08Q102.27 163.09 105.27 155.67Z" />
+                          <path mask="url(#mark-blended-sheets-d)" d="M112.99 88.54Q114.93 80.77 122.69 82.71L160.53 92.14Q168.3 94.08 166.36 101.84L151.84 160.06Q149.91 167.82 142.15 165.89L104.31 156.45Q96.54 154.52 98.48 146.75Z" />
+                        </g>
+                      </g>
+                    </g>
+                  </svg>
+                  <div class="wordmark">Ink<span>Pilot</span></div>
+                </div>
+                <figcaption>
+                  <strong>09 Blended sheets</strong><small>Ink colours mix where the sheets overlap</small
+                  ><a
+                    class="file-dark"
+                    href="logos/blended-sheets-dark.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Blended sheets SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-light"
+                    href="logos/blended-sheets-light.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Blended sheets SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-mono"
+                    href="logos/blended-sheets-mono.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Blended sheets SVG file"
+                    >Open SVG</a
+                  ><svg class="logo" viewBox="0 0 240 240" width="38" height="38" aria-hidden="true">
+                    <use href="#mark-blended-sheets" />
                   </svg>
                 </figcaption>
               </figure>
@@ -3769,6 +3920,352 @@
                   ><svg class="logo" viewBox="0 0 240 240" width="38" height="38" aria-hidden="true">
                     <use href="#mark-sheets-solid" />
                   </svg>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="logoSet">
+            <h3>10 Pilot prints: six variations</h3>
+            <p class="note">
+              Pilots and planes built entirely from halftone dots. These are detailed print artwork, so use
+              them large and keep a simpler mark for icons.
+            </p>
+            <fieldset class="logoModes" aria-label="Pilot print colours">
+              <div class="row">
+                <label class="check"><input type="radio" name="pilot-mode" value="dark" checked /> Dark</label
+                ><label class="check"><input type="radio" name="pilot-mode" value="light" /> Light</label
+                ><label class="check"><input type="radio" name="pilot-mode" value="mono" /> One colour</label>
+              </div>
+            </fieldset>
+            <div class="logoGrid printGrid">
+              <!-- 10A Fighter helmet -->
+              <figure class="logoCard">
+                <div class="logoStage">
+                  <img
+                    class="print file-dark"
+                    src="logos/pilot-helmet-dark.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Fighter helmet halftone tee"
+                  />
+                  <img
+                    class="print file-light"
+                    src="logos/pilot-helmet-light.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Fighter helmet halftone tee"
+                  />
+                  <img
+                    class="print file-mono"
+                    src="logos/pilot-helmet-mono.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Fighter helmet halftone tee"
+                  />
+                  <div class="wordmark">Ink<span>Pilot</span></div>
+                </div>
+                <figcaption>
+                  <strong>10A Fighter helmet</strong><small>Oxygen mask and a full-colour visor</small
+                  ><a
+                    class="file-dark"
+                    href="logos/pilot-helmet-dark.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Fighter helmet SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-light"
+                    href="logos/pilot-helmet-light.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Fighter helmet SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-mono"
+                    href="logos/pilot-helmet-mono.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Fighter helmet SVG file"
+                    >Open SVG</a
+                  >
+                </figcaption>
+              </figure>
+              <!-- 10B Vintage ace -->
+              <figure class="logoCard">
+                <div class="logoStage">
+                  <img
+                    class="print file-dark"
+                    src="logos/pilot-ace-dark.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Vintage ace halftone tee"
+                  />
+                  <img
+                    class="print file-light"
+                    src="logos/pilot-ace-light.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Vintage ace halftone tee"
+                  />
+                  <img
+                    class="print file-mono"
+                    src="logos/pilot-ace-mono.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Vintage ace halftone tee"
+                  />
+                  <div class="wordmark">Ink<span>Pilot</span></div>
+                </div>
+                <figcaption>
+                  <strong>10B Vintage ace</strong><small>Leather helmet, goggles and scarf</small
+                  ><a
+                    class="file-dark"
+                    href="logos/pilot-ace-dark.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Vintage ace SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-light"
+                    href="logos/pilot-ace-light.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Vintage ace SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-mono"
+                    href="logos/pilot-ace-mono.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Vintage ace SVG file"
+                    >Open SVG</a
+                  >
+                </figcaption>
+              </figure>
+              <!-- 10C Captain -->
+              <figure class="logoCard">
+                <div class="logoStage">
+                  <img
+                    class="print file-dark"
+                    src="logos/pilot-captain-dark.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Captain halftone tee"
+                  />
+                  <img
+                    class="print file-light"
+                    src="logos/pilot-captain-light.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Captain halftone tee"
+                  />
+                  <img
+                    class="print file-mono"
+                    src="logos/pilot-captain-mono.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Captain halftone tee"
+                  />
+                  <div class="wordmark">Ink<span>Pilot</span></div>
+                </div>
+                <figcaption>
+                  <strong>10C Captain</strong><small>Peaked cap, wings badge and aviators</small
+                  ><a
+                    class="file-dark"
+                    href="logos/pilot-captain-dark.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Captain SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-light"
+                    href="logos/pilot-captain-light.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Captain SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-mono"
+                    href="logos/pilot-captain-mono.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Captain SVG file"
+                    >Open SVG</a
+                  >
+                </figcaption>
+              </figure>
+              <!-- 10D Warbird -->
+              <figure class="logoCard">
+                <div class="logoStage">
+                  <img
+                    class="print file-dark"
+                    src="logos/pilot-prop-dark.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Warbird halftone tee"
+                  />
+                  <img
+                    class="print file-light"
+                    src="logos/pilot-prop-light.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Warbird halftone tee"
+                  />
+                  <img
+                    class="print file-mono"
+                    src="logos/pilot-prop-mono.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Warbird halftone tee"
+                  />
+                  <div class="wordmark">Ink<span>Pilot</span></div>
+                </div>
+                <figcaption>
+                  <strong>10D Warbird</strong><small>Propeller plane in front of the sun</small
+                  ><a
+                    class="file-dark"
+                    href="logos/pilot-prop-dark.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Warbird SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-light"
+                    href="logos/pilot-prop-light.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Warbird SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-mono"
+                    href="logos/pilot-prop-mono.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Warbird SVG file"
+                    >Open SVG</a
+                  >
+                </figcaption>
+              </figure>
+              <!-- 10E Jet -->
+              <figure class="logoCard">
+                <div class="logoStage">
+                  <img
+                    class="print file-dark"
+                    src="logos/pilot-jet-dark.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Jet halftone tee"
+                  />
+                  <img
+                    class="print file-light"
+                    src="logos/pilot-jet-light.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Jet halftone tee"
+                  />
+                  <img
+                    class="print file-mono"
+                    src="logos/pilot-jet-mono.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Jet halftone tee"
+                  />
+                  <div class="wordmark">Ink<span>Pilot</span></div>
+                </div>
+                <figcaption>
+                  <strong>10E Jet</strong><small>Fighter climbing out of the clouds</small
+                  ><a
+                    class="file-dark"
+                    href="logos/pilot-jet-dark.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Jet SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-light"
+                    href="logos/pilot-jet-light.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Jet SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-mono"
+                    href="logos/pilot-jet-mono.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Jet SVG file"
+                    >Open SVG</a
+                  >
+                </figcaption>
+              </figure>
+              <!-- 10F Above the clouds -->
+              <figure class="logoCard">
+                <div class="logoStage">
+                  <img
+                    class="print file-dark"
+                    src="logos/pilot-liner-dark.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Above the clouds halftone tee"
+                  />
+                  <img
+                    class="print file-light"
+                    src="logos/pilot-liner-light.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Above the clouds halftone tee"
+                  />
+                  <img
+                    class="print file-mono"
+                    src="logos/pilot-liner-mono.svg"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    alt="Above the clouds halftone tee"
+                  />
+                  <div class="wordmark">Ink<span>Pilot</span></div>
+                </div>
+                <figcaption>
+                  <strong>10F Above the clouds</strong><small>Sunset print across the whole tee</small
+                  ><a
+                    class="file-dark"
+                    href="logos/pilot-liner-dark.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Above the clouds SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-light"
+                    href="logos/pilot-liner-light.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Above the clouds SVG file"
+                    >Open SVG</a
+                  ><a
+                    class="file-mono"
+                    href="logos/pilot-liner-mono.svg"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open Above the clouds SVG file"
+                    >Open SVG</a
+                  >
                 </figcaption>
               </figure>
             </div>
